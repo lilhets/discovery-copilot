@@ -8,6 +8,7 @@
       "category": "feature",
       "statement": "Collect sensor data (temperature, vibration, spindle load) from the machines across the 3 plants.",
       "evidence_quote": "The machines already have sensors, temperature, vibration, spindle load",
+      "evidence_lines": ["L8"],
       "confidence": {
         "level": "high",
         "reason": "Sensors listed explicitly; collecting the data is the core of the project."
@@ -19,6 +20,7 @@
       "category": "feature",
       "statement": "Predict machine failures a few days in advance and alert maintenance teams.",
       "evidence_quote": "If we could predict a failure a few days before it happens",
+      "evidence_lines": ["L6"],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly as the main goal."
@@ -30,6 +32,7 @@
       "category": "feature",
       "statement": "Dashboards per plant and one consolidated group dashboard.",
       "evidence_quote": "a dashboard per plant and one for the whole group",
+      "evidence_lines": ["L10"],
       "confidence": {
         "level": "high",
         "reason": "Asked for explicitly by the Director of Operations."
@@ -41,6 +44,7 @@
       "category": "feature",
       "statement": "Automatically create maintenance work orders in the on-premises SAP ERP.",
       "evidence_quote": "The SAP ERP, to create maintenance work orders automatically",
+      "evidence_lines": ["L38"],
       "confidence": {
         "level": "medium",
         "reason": "Need is clear but the SAP interface is unknown."
@@ -52,6 +56,7 @@
       "category": "feature",
       "statement": "Read from the on-premises MES which batch runs on which machine.",
       "evidence_quote": "the MES, to know which batch is running on which machine",
+      "evidence_lines": ["L38"],
       "confidence": {
         "level": "medium",
         "reason": "Need is clear but the MES interface is unknown."
@@ -63,6 +68,7 @@
       "category": "latency",
       "statement": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant.",
       "evidence_quote": "That has to react in under 10 milliseconds, and it has to work even if the internet connection is down.",
+      "evidence_lines": ["L24"],
       "confidence": {
         "level": "high",
         "reason": "Explicit numeric target and explicit offline constraint."
@@ -74,6 +80,7 @@
       "category": "other",
       "statement": "Reduce unplanned machine downtime by 30%.",
       "evidence_quote": "reducing unplanned downtime by 30% would be a real success",
+      "evidence_lines": ["L6"],
       "confidence": {
         "level": "high",
         "reason": "Explicit business target."
@@ -85,6 +92,7 @@
       "category": "users",
       "statement": "About 50 internal users (maintenance teams, plant managers, operations director).",
       "evidence_quote": "So maybe 50 users, all internal.",
+      "evidence_lines": ["L16"],
       "confidence": {
         "level": "high",
         "reason": "Figure given explicitly, even if approximate."
@@ -96,6 +104,7 @@
       "category": "scale",
       "statement": "Around 400 machines sending readings every second.",
       "evidence_quote": "Around 400 across the three plants. Each one could send sensor readings every second.",
+      "evidence_lines": ["L18"],
       "confidence": {
         "level": "medium",
         "reason": "Machine count is clear but the size of a reading is unknown."
@@ -107,6 +116,7 @@
       "category": "scale",
       "statement": "Add a fourth plant in Toulouse in about two years.",
       "evidence_quote": "We're opening a fourth plant in Toulouse in about two years.",
+      "evidence_lines": ["L20"],
       "confidence": {
         "level": "medium",
         "reason": "Plant announced but no figure for its machines."
@@ -118,6 +128,7 @@
       "category": "latency",
       "statement": "Predictive alerts visible to maintenance within one to two minutes.",
       "evidence_quote": "Within a minute or two is fine.",
+      "evidence_lines": ["L22"],
       "confidence": {
         "level": "high",
         "reason": "Explicit target."
@@ -129,6 +140,7 @@
       "category": "availability",
       "statement": "Dashboards tolerate outages as long as the local safety stop keeps working.",
       "evidence_quote": "Nothing dramatic, as long as the local safety stop keeps working.",
+      "evidence_lines": ["L26"],
       "confidence": {
         "level": "medium",
         "reason": "Tolerance is clear but no downtime figure was given."
@@ -140,6 +152,7 @@
       "category": "data",
       "statement": "Keep at least two years of sensor history for model training.",
       "evidence_quote": "they need at least two years of history to train the models properly",
+      "evidence_lines": ["L28"],
       "confidence": {
         "level": "high",
         "reason": "Retention stated explicitly."
@@ -151,6 +164,7 @@
       "category": "compliance",
       "statement": "Technical drawings and machining programs for defense customers never leave the company's sites.",
       "evidence_quote": "Technical drawings and machining programs for our defense customers must never leave our sites.",
+      "evidence_lines": ["L32"],
       "confidence": {
         "level": "high",
         "reason": "Stated as non-negotiable."
@@ -162,6 +176,7 @@
       "category": "compliance",
       "statement": "All other data stays in France.",
       "evidence_quote": "For everything else, the data must stay in France.",
+      "evidence_lines": ["L34"],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly by the security officer."
@@ -173,6 +188,7 @@
       "category": "compliance",
       "statement": "Authentication through the existing on-premises Active Directory, no separate accounts.",
       "evidence_quote": "I don't want a separate set of accounts for this project.",
+      "evidence_lines": ["L36"],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -184,6 +200,7 @@
       "category": "other",
       "statement": "Prefer managed services; team of 5 with Windows and VMware skills, little cloud experience.",
       "evidence_quote": "Managed, clearly. We don't have the people to run complex infrastructure.",
+      "evidence_lines": ["L44"],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly as a preference."
@@ -195,6 +212,7 @@
       "category": "timeline",
       "statement": "Pilot on 20 machines in the Bourges plant within six months, other plants next year.",
       "evidence_quote": "A pilot on 20 machines in the Bourges plant within six months.",
+      "evidence_lines": ["L46"],
       "confidence": {
         "level": "high",
         "reason": "Scope and date given explicitly."

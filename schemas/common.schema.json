@@ -18,6 +18,11 @@
       "type": "string",
       "pattern": "^Q[1-9][0-9]*$"
     },
+    "line_id": {
+      "description": "Speaker turn in the numbered transcript: L1, L2, ...",
+      "type": "string",
+      "pattern": "^L[1-9][0-9]*$"
+    },
     "confidence": {
       "type": "object",
       "required": ["level", "reason"],

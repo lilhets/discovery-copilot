@@ -1,10 +1,12 @@
-"""Step output checks: JSON schema, unique IDs, verbatim quotes."""
+"""Step output checks: JSON schema, unique IDs, cited lines."""
 import json
 import re
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+from transcript import PRESALES
 
 SCHEMAS_DIR = Path(__file__).resolve().parents[1] / "schemas"
 _EDGE_CHARS = " .,;:!?\"'«»()[]-…"
@@ -29,7 +31,7 @@ def quote_in_transcript(quote, transcript):
     return bool(q) and q in _normalize(transcript)
 
 
-def validate_requirements(data, transcript):
+def validate_requirements(data, lines):
     schema = json.loads((SCHEMAS_DIR / "requirements.schema.json").read_text())
     validator = Draft202012Validator(schema, registry=_registry())
     errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
@@ -41,6 +43,10 @@ def validate_requirements(data, transcript):
     if duplicates:
         errors.append(f"duplicate ids: {', '.join(duplicates)}")
     for r in data["requirements"]:
-        if not quote_in_transcript(r["evidence_quote"], transcript):
-            errors.append(f"{r['id']}: evidence_quote not found verbatim in transcript")
+        missing = [i for i in r["evidence_lines"] if i not in lines]
+        for line_id in missing:
+            errors.append(f"{r['id']}: {line_id} does not exist in the transcript")
+        if not missing and all(lines[i][0] == PRESALES for i in r["evidence_lines"]):
+            cited = ", ".join(r["evidence_lines"])
+            errors.append(f"{r['id']}: cites only presales lines ({cited}), no customer line")
     return errors

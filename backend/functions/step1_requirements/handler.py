@@ -8,20 +8,26 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from llm import call_llm, extract_json  # noqa: E402
+from transcript import number_turns, quote_from_lines  # noqa: E402
 from validation import validate_requirements  # noqa: E402
 
-PROMPT_VERSION = "step1_requirements.v2"
+PROMPT_VERSION = "step1_requirements.v3"
 
 def run_step1(transcript):
     system = (ROOT / "prompts" / f"{PROMPT_VERSION}.md").read_text()
-    user = f"<transcript>\n{transcript}\n</transcript>"
+    numbered, lines = number_turns(transcript)
+    user = f"<transcript>\n{numbered}\n</transcript>"
     result = call_llm(system, user)
 
     try:
         output = extract_json(result.text)
-        errors = validate_requirements(output, transcript)
+        errors = validate_requirements(output, lines)
     except json.JSONDecodeError as e:
         output, errors = None, [f"invalid JSON: {e}"]
+
+    if output and not errors:
+        for r in output["requirements"]:
+            r["evidence_quote"] = quote_from_lines(r["evidence_lines"], lines)
 
     return {
         "step": "step1_requirements",

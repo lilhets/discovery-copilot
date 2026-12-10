@@ -14,7 +14,7 @@
   "$defs": {
     "requirement": {
       "type": "object",
-      "required": ["id", "type", "category", "statement", "evidence_quote", "confidence"],
+      "required": ["id", "type", "category", "statement", "evidence_lines", "confidence"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/requirement_id" },
@@ -23,8 +23,15 @@
           "enum": ["feature", "users", "scale", "latency", "availability", "data", "compliance", "budget", "timeline", "other"]
         },
         "statement": { "type": "string", "minLength": 1 },
+        "evidence_lines": {
+          "description": "Customer turns in the numbered transcript that support the statement.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/line_id" }
+        },
         "evidence_quote": {
-          "description": "Verbatim quote from the transcript that supports the statement.",
+          "description": "Filled by code from evidence_lines, never by the model.",
           "type": "string",
           "minLength": 1
         },

@@ -8,6 +8,7 @@
       "category": "feature",
       "statement": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
       "evidence_quote": "If they could ask a chatbot on their phone, it would free up a lot of our time.",
+      "evidence_lines": ["L7"],
       "confidence": {
         "level": "medium",
         "reason": "Use case is clear but the content the chatbot relies on is not defined."
@@ -19,6 +20,7 @@
       "category": "feature",
       "statement": "Host the transport management software, accounting and shared files without an on-premises server.",
       "evidence_quote": "I want to get rid of the server room completely.",
+      "evidence_lines": ["L19"],
       "confidence": {
         "level": "medium",
         "reason": "Clear wish, but it conflicts with the data location statement."
@@ -30,6 +32,7 @@
       "category": "users",
       "statement": "About 80 drivers using the chatbot and about 15 office staff.",
       "evidence_quote": "The drivers, about 80 of them. And the office staff, maybe 15 people",
+      "evidence_lines": ["L21"],
       "confidence": {
         "level": "high",
         "reason": "Figures given explicitly."
@@ -41,6 +44,7 @@
       "category": "scale",
       "statement": "Peak usage early morning, 5 am to 8 am.",
       "evidence_quote": "Early morning, from 5 to 8, when the tours start.",
+      "evidence_lines": ["L23"],
       "confidence": {
         "level": "high",
         "reason": "Time window given explicitly."
@@ -52,6 +56,7 @@
       "category": "availability",
       "statement": "Must be available during morning departures; no usage at night.",
       "evidence_quote": "The mornings are what matters.",
+      "evidence_lines": ["L27"],
       "confidence": {
         "level": "medium",
         "reason": "Critical period is clear but the CEO and office manager disagree on the rest."
@@ -63,6 +68,7 @@
       "category": "other",
       "statement": "Chatbot wrong answers have a real cost (wrong dock, misplaced pallet), so answers must be reliable.",
       "evidence_quote": "A driver goes to the wrong dock or leaves a pallet in the wrong place.",
+      "evidence_lines": ["L11"],
       "confidence": {
         "level": "medium",
         "reason": "Impact of errors is clear but no accuracy target was given."
@@ -74,6 +80,7 @@
       "category": "other",
       "statement": "Operated by a non-technical office manager with occasional help from a local IT company.",
       "evidence_quote": "I'm not technical, I learned on the job.",
+      "evidence_lines": ["L39"],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -85,6 +92,7 @@
       "category": "timeline",
       "statement": "Server warranty ends in June (to be confirmed), a natural deadline for the migration.",
       "evidence_quote": "The server warranty ends in June, I think.",
+      "evidence_lines": ["L43"],
       "confidence": {
         "level": "low",
         "reason": "Date given with uncertainty (\"I think\")."
