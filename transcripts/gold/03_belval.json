@@ -54,12 +54,12 @@
       "id": "R5",
       "type": "non_functional",
       "category": "availability",
-      "statement": "Must be available during morning departures; no usage at night.",
+      "statement": "Availability: the CEO says it must always work; the office manager says only the morning departures matter and nobody uses it at night.",
       "evidence_quote": "The mornings are what matters.",
-      "evidence_lines": ["L27"],
+      "evidence_lines": ["L25", "L27"],
       "confidence": {
         "level": "medium",
-        "reason": "Critical period is clear but the CEO and office manager disagree on the rest."
+        "reason": "The critical period is clear, but the CEO and the office manager disagree on the rest (C3)."
       }
     },
     {
@@ -96,6 +96,54 @@
       "confidence": {
         "level": "low",
         "reason": "Date given with uncertainty (\"I think\")."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "No data loss accepted; conflicts with the lowest-cost requirement (R10).",
+      "evidence_quote": "We cannot lose any data. Ever.",
+      "evidence_lines": ["L29"],
+      "confidence": {
+        "level": "low",
+        "reason": "Stated by the CEO, but contradicts the cost constraint (C2); a realistic RPO is still to agree (M4)."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "As cheap as possible; no budget envelope or figure given.",
+      "evidence_quote": "But it has to be as cheap as possible, we're a small company.",
+      "evidence_lines": ["L31", "L45"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Stated twice by the CEO, with no figure."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data must stay in the company's offices; conflicts with removing the on-premises server (R2).",
+      "evidence_quote": "Our data must stay here, in our offices.",
+      "evidence_lines": ["L35"],
+      "confidence": {
+        "level": "low",
+        "reason": "Stated by the CEO, but contradicts R2 (C1); the reason behind it is still to clarify (M5)."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Handles customer addresses, delivery details, driver information and accounting data, including personal data.",
+      "evidence_quote": "Customer addresses, delivery details, driver information, and the accounting.",
+      "evidence_lines": ["L33"],
+      "confidence": {
+        "level": "high",
+        "reason": "Listed explicitly by the office manager."
       }
     }
   ],
@@ -157,10 +205,12 @@
       "blocking": false
     }
   ],
-  "should_not_extract": [],
-  "constraints": [
-    "Very limited internal IT skills",
-    "Transport management software vendor and cloud support unknown"
+  "should_not_extract": [
+    {
+      "item": "AI as a goal on its own",
+      "reason": "No task or decision attached; the concrete need is the drivers' chatbot (R1).",
+      "evidence_quote": "And I want AI."
+    }
   ],
   "planted_issues": [
     {

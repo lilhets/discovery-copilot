@@ -17,14 +17,22 @@ def similarity(a, b):
     return len(wa & wb) / len(wa | wb) if wa | wb else 0.0
 
 
+def shared_lines(a, b):
+    return sorted(set(a.get("evidence_lines", [])) & set(b.get("evidence_lines", [])))
+
+
 def suggest(predicted, gold):
     matches = {}
     for p in predicted:
-        best = max(gold, key=lambda g: similarity(p, g), default=None)
+        same_line = [g for g in gold if shared_lines(p, g)]
+        pool = same_line or gold
+        best = max(pool, key=lambda g: similarity(p, g), default=None)
         score = similarity(p, best) if best else 0.0
+        matched = best is not None and (bool(same_line) or score >= 0.2)
         matches[p["id"]] = {
-            "gold_id": best["id"] if best and score >= 0.2 else None,
+            "gold_id": best["id"] if matched else None,
             "similarity": round(score, 2),
+            "shared_lines": shared_lines(p, best) if best else [],
             "predicted": p["statement"],
             "gold": best["statement"] if best else None,
         }

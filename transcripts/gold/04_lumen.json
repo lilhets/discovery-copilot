@@ -145,6 +145,54 @@
         "level": "medium",
         "reason": "Integration is clear but the file format and volume are unknown."
       }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Other recurring peaks: winter and summer sales (a bit lower than Black Friday) and a small spike with each newsletter.",
+      "evidence_quote": "The winter and summer sales, a bit lower than Black Friday. And each newsletter creates a small spike.",
+      "evidence_lines": ["L18"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Keep the integrations with the payment provider and the emailing tool.",
+      "evidence_quote": "The payment provider, our emailing tool",
+      "evidence_lines": ["L41"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Integrations named, but how they connect is unknown."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Card data never touches the shop's servers; payments stay with the external payment provider.",
+      "evidence_quote": "the card data never touches our servers",
+      "evidence_lines": ["L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R16",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Stores orders and customer accounts, including personal data (names, addresses, emails).",
+      "evidence_quote": "Orders and customer accounts, so names, addresses, emails.",
+      "evidence_lines": ["L35"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
     }
   ],
   "missing_info": [
@@ -208,9 +256,13 @@
       "item": "Application rewrite",
       "reason": "Mentioned as a possible later step, not for this project.",
       "evidence_quote": "Maybe later."
+    },
+    {
+      "item": "Budget approval process",
+      "reason": "About what the proposal must show the CEO, not a requirement on the system.",
+      "evidence_quote": "He'll want a monthly cost and a comparison with what we pay the hoster today."
     }
   ],
-  "constraints": [],
   "expected_risks": [
     "Single database server, no redundancy",
     "Manual FTP deployments, no CI/CD",

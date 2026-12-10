@@ -139,6 +139,11 @@
       "item": "Mobile app",
       "reason": "Mentioned as a future idea, explicitly out of scope for this project.",
       "evidence_quote": "But that's really not for now, it's more an idea for later."
+    },
+    {
+      "item": "Later modernisation",
+      "reason": "Mentioned as a possible later step, not for this project.",
+      "evidence_quote": "Maybe we'll modernise some parts later"
     }
   ]
 }

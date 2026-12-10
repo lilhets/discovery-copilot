@@ -217,6 +217,18 @@
         "level": "high",
         "reason": "Scope and date given explicitly."
       }
+    },
+    {
+      "id": "R19",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Each plant has a single 100 Mbps internet link, with no backup link.",
+      "evidence_quote": "Each plant has a 100 megabit fiber link to the internet. There's no backup link.",
+      "evidence_lines": ["L40"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
     }
   ],
   "missing_info": [
@@ -269,14 +281,12 @@
       "item": "Changes to the MES",
       "reason": "Explicitly out of scope.",
       "evidence_quote": "And the MES stays as it is."
+    },
+    {
+      "item": "Costing request from the CFO",
+      "reason": "About what the proposal must show, not a requirement on the system.",
+      "evidence_quote": "Our CFO will want to see the cost of the pilot and what a full deployment would cost."
     }
-  ],
-  "constraints": [
-    "Safety stop must run locally in each plant and work without internet",
-    "Drawings and machining programs stay on-premises",
-    "Data residency: France",
-    "SAP ERP and MES are on-premises in the main plant's data center",
-    "Each plant has a single 100 Mbps internet link"
   ],
   "expected_risks": [
     "Single internet link per plant: a link failure cuts data flow to the cloud (needs local buffering or a backup link)",
