@@ -1,4 +1,8 @@
-"""Score a step 1 run against its gold file (recall, precision)."""
+"""Score a step 1 run against its gold file (recall, precision).
+
+Relaxed matching: a predicted requirement can cover several gold requirements (gold_ids),
+and several predictions can cover the same gold requirement.
+"""
 import json
 import re
 import sys
@@ -29,8 +33,9 @@ def suggest(predicted, gold):
         best = max(pool, key=lambda g: similarity(p, g), default=None)
         score = similarity(p, best) if best else 0.0
         matched = best is not None and (bool(same_line) or score >= 0.2)
+        extra = [g["id"] for g in same_line if g is not best and similarity(p, g) >= 0.2] if matched else []
         matches[p["id"]] = {
-            "gold_id": best["id"] if matched else None,
+            "gold_ids": [best["id"]] + extra if matched else [],
             "similarity": round(score, 2),
             "shared_lines": shared_lines(p, best) if best else [],
             "predicted": p["statement"],
@@ -39,23 +44,26 @@ def suggest(predicted, gold):
     return matches
 
 
+def gold_ids_of(match):
+    if "gold_ids" in match:
+        return match["gold_ids"]
+    return [match["gold_id"]] if match.get("gold_id") else []
+
+
 def score(matches, gold):
     gold_ids = [g["id"] for g in gold]
-    found = set()
-    true_positives = 0
-    for m in matches.values():
-        if m["gold_id"] in gold_ids and m["gold_id"] not in found:
-            found.add(m["gold_id"])
-            true_positives += 1
+    covered = {i for m in matches.values() for i in gold_ids_of(m) if i in gold_ids}
+    correct = [pid for pid, m in matches.items() if any(i in gold_ids for i in gold_ids_of(m))]
     n_pred = len(matches)
     return {
         "gold": len(gold_ids),
         "predicted": n_pred,
-        "true_positives": true_positives,
-        "recall": round(len(found) / len(gold_ids), 2) if gold_ids else None,
-        "precision": round(true_positives / n_pred, 2) if n_pred else None,
-        "missed": [i for i in gold_ids if i not in found],
-        "unmatched_predictions": [pid for pid, m in matches.items() if m["gold_id"] not in gold_ids],
+        "gold_covered": len(covered),
+        "correct_predictions": len(correct),
+        "recall": round(len(covered) / len(gold_ids), 2) if gold_ids else None,
+        "precision": round(len(correct) / n_pred, 2) if n_pred else None,
+        "missed": [i for i in gold_ids if i not in covered],
+        "unmatched_predictions": [pid for pid in matches if pid not in correct],
     }
 
 
