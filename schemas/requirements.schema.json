@@ -20,7 +20,7 @@
         "id": { "$ref": "common.schema.json#/$defs/requirement_id" },
         "type": { "enum": ["functional", "non_functional"] },
         "category": {
-          "enum": ["feature", "users", "scale", "latency", "availability", "data", "compliance", "budget", "timeline", "other"]
+          "enum": ["feature", "integration", "users", "scale", "latency", "availability", "data", "compliance", "budget", "timeline", "other"]
         },
         "statement": { "type": "string", "minLength": 1 },
         "evidence_lines": {

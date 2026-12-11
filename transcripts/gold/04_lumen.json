@@ -137,7 +137,7 @@
     {
       "id": "R12",
       "type": "functional",
-      "category": "feature",
+      "category": "integration",
       "statement": "Keep the nightly file export to the warehouse software working.",
       "evidence_quote": "the warehouse software through a file export every night",
       "evidence_lines": ["L41"],
@@ -161,7 +161,7 @@
     {
       "id": "R14",
       "type": "functional",
-      "category": "feature",
+      "category": "integration",
       "statement": "Keep the integrations with the payment provider and the emailing tool.",
       "evidence_quote": "The payment provider, our emailing tool",
       "evidence_lines": ["L41"],
@@ -192,6 +192,30 @@
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R17",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "The catalog holds about 12,000 products.",
+      "evidence_quote": "About 12,000 products.",
+      "evidence_lines": ["L24"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly; database size still unknown (M2)."
+      }
+    },
+    {
+      "id": "R18",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Customers log in with email and password, managed directly in the application.",
+      "evidence_quote": "Email and password, managed directly in the application.",
+      "evidence_lines": ["L39"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly; relevant to a migration as is."
       }
     }
   ],

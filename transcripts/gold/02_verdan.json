@@ -41,7 +41,7 @@
     {
       "id": "R4",
       "type": "functional",
-      "category": "feature",
+      "category": "integration",
       "statement": "Automatically create maintenance work orders in the on-premises SAP ERP.",
       "evidence_quote": "The SAP ERP, to create maintenance work orders automatically",
       "evidence_lines": ["L38"],
@@ -53,7 +53,7 @@
     {
       "id": "R5",
       "type": "functional",
-      "category": "feature",
+      "category": "integration",
       "statement": "Read from the on-premises MES which batch runs on which machine.",
       "evidence_quote": "the MES, to know which batch is running on which machine",
       "evidence_lines": ["L38"],

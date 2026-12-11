@@ -11,7 +11,7 @@ from llm import call_llm, extract_json  # noqa: E402
 from transcript import number_turns, quote_from_lines  # noqa: E402
 from validation import validate_requirements  # noqa: E402
 
-PROMPT_VERSION = "step1_requirements.v3"
+PROMPT_VERSION = "step1_requirements.v5"
 
 def run_step1(transcript):
     system = (ROOT / "prompts" / f"{PROMPT_VERSION}.md").read_text()
