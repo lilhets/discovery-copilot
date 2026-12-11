@@ -6,6 +6,7 @@ Switches (environment variables), for the ablation study:
   RETRY              1 = one retry with the validation errors (default 0)
   SAMPLES            number of extractions merged (default 1)
   TEMPERATURE        default 0, or 0.5 when SAMPLES > 1
+  REPAIR             1 = deterministic fixes before validation, see backend/repair.py (default 1)
 """
 import json
 import os
@@ -18,6 +19,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from llm import call_llm, extract_json  # noqa: E402
 from merge import merge_samples  # noqa: E402
+from repair import repair_requirements  # noqa: E402
 from transcript import number_turns, quote_from_lines  # noqa: E402
 from validation import validate_requirements  # noqa: E402
 
@@ -30,15 +32,20 @@ def config_from_env():
         "retry": os.environ.get("RETRY", "0") == "1",
         "samples": samples,
         "temperature": float(os.environ.get("TEMPERATURE", "0.5" if samples > 1 else "0")),
+        "repair": os.environ.get("REPAIR", "1") == "1",
     }
 
 
-def parse_and_check(text, lines):
+def parse_and_check(text, lines, repair=False, repairs=None):
     try:
         output = extract_json(text)
-        return output, validate_requirements(output, lines)
     except json.JSONDecodeError as e:
         return None, [f"invalid JSON: {e}"]
+    if repair:
+        output, log = repair_requirements(output, lines)
+        if repairs is not None:
+            repairs.extend(log)
+    return output, validate_requirements(output, lines)
 
 
 def extract_once(system, user, lines, cfg, schema, totals):
@@ -51,7 +58,7 @@ def extract_once(system, user, lines, cfg, schema, totals):
         totals["latency_s"] += result.latency_s
         totals["calls"] += 1
         totals["model"] = result.model
-        output, errors = parse_and_check(result.text, lines)
+        output, errors = parse_and_check(result.text, lines, cfg.get("repair"), totals["repairs"])
         if not errors or not cfg["retry"] or attempt == 2:
             return output, errors, result.text, attempt
         feedback = "Your answer has these errors:\n- " + "\n- ".join(errors)
@@ -67,7 +74,7 @@ def run_step1(transcript, cfg=None):
     numbered, lines = number_turns(transcript)
     user = f"<transcript>\n{numbered}\n</transcript>"
 
-    totals = {"input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "calls": 0, "model": None}
+    totals = {"input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "calls": 0, "model": None, "repairs": []}
     samples = [extract_once(system, user, lines, cfg, schema, totals) for _ in range(cfg["samples"])]
 
     valid_outputs = [out for out, errs, _, _ in samples if not errs]
@@ -89,6 +96,7 @@ def run_step1(transcript, cfg=None):
         "usage": {"input_tokens": totals["input_tokens"], "output_tokens": totals["output_tokens"]},
         "latency_s": round(totals["latency_s"], 2),
         "calls": totals["calls"],
+        "repairs": totals["repairs"],
         "samples": [{"valid": not errs, "errors": errs, "attempts": attempts} for _, errs, _, attempts in samples],
         "valid": not errors,
         "errors": errors,
@@ -114,6 +122,6 @@ if __name__ == "__main__":
     c = run["config"]
     print(f"valid={run['valid']} calls={run['calls']} tokens in/out={run['usage']['input_tokens']}/{run['usage']['output_tokens']} "
           f"latency={run['latency_s']}s [{c['prompt_version'][-2:]} so={int(c['structured_output'])} retry={int(c['retry'])} "
-          f"samples={c['samples']}] -> {out.relative_to(ROOT)}")
+          f"samples={c['samples']} repair={int(c.get('repair', 0))}] repairs={len(run['repairs'])} -> {out.relative_to(ROOT)}")
     for e in run["errors"]:
         print("  -", e)
