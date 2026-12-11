@@ -1,5 +1,14 @@
-"""Step 1: extract requirements from a transcript."""
+"""Step 1: extract requirements from a transcript.
+
+Switches (environment variables), for the ablation study:
+  PROMPT_VERSION     prompt file in prompts/ (default step1_requirements.v5)
+  STRUCTURED_OUTPUT  1 = Bedrock enforces the JSON schema (default 0)
+  RETRY              1 = one retry with the validation errors (default 0)
+  SAMPLES            number of extractions merged (default 1)
+  TEMPERATURE        default 0, or 0.5 when SAMPLES > 1
+"""
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,38 +17,83 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from llm import call_llm, extract_json  # noqa: E402
+from merge import merge_samples  # noqa: E402
 from transcript import number_turns, quote_from_lines  # noqa: E402
 from validation import validate_requirements  # noqa: E402
 
-PROMPT_VERSION = "step1_requirements.v5"
 
-def run_step1(transcript):
-    system = (ROOT / "prompts" / f"{PROMPT_VERSION}.md").read_text()
+def config_from_env():
+    samples = int(os.environ.get("SAMPLES", "1"))
+    return {
+        "prompt_version": os.environ.get("PROMPT_VERSION", "step1_requirements.v5"),
+        "structured_output": os.environ.get("STRUCTURED_OUTPUT", "0") == "1",
+        "retry": os.environ.get("RETRY", "0") == "1",
+        "samples": samples,
+        "temperature": float(os.environ.get("TEMPERATURE", "0.5" if samples > 1 else "0")),
+    }
+
+
+def parse_and_check(text, lines):
+    try:
+        output = extract_json(text)
+        return output, validate_requirements(output, lines)
+    except json.JSONDecodeError as e:
+        return None, [f"invalid JSON: {e}"]
+
+
+def extract_once(system, user, lines, cfg, schema, totals):
+    """One extraction, with at most one retry if validation fails."""
+    messages = [{"role": "user", "content": [{"text": user}]}]
+    for attempt in (1, 2):
+        result = call_llm(system, messages=messages, temperature=cfg["temperature"], output_schema=schema)
+        totals["input_tokens"] += result.input_tokens
+        totals["output_tokens"] += result.output_tokens
+        totals["latency_s"] += result.latency_s
+        totals["calls"] += 1
+        totals["model"] = result.model
+        output, errors = parse_and_check(result.text, lines)
+        if not errors or not cfg["retry"] or attempt == 2:
+            return output, errors, result.text, attempt
+        feedback = "Your answer has these errors:\n- " + "\n- ".join(errors)
+        feedback += "\nFix them and return the full corrected JSON object, and nothing else."
+        messages += [{"role": "assistant", "content": [{"text": result.text}]},
+                     {"role": "user", "content": [{"text": feedback}]}]
+
+
+def run_step1(transcript, cfg=None):
+    cfg = cfg or config_from_env()
+    system = (ROOT / "prompts" / f"{cfg['prompt_version']}.md").read_text()
+    schema = json.loads((ROOT / "schemas" / "requirements.bedrock.json").read_text()) if cfg["structured_output"] else None
     numbered, lines = number_turns(transcript)
     user = f"<transcript>\n{numbered}\n</transcript>"
-    result = call_llm(system, user)
 
-    try:
-        output = extract_json(result.text)
+    totals = {"input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "calls": 0, "model": None}
+    samples = [extract_once(system, user, lines, cfg, schema, totals) for _ in range(cfg["samples"])]
+
+    valid_outputs = [out for out, errs, _, _ in samples if not errs]
+    if valid_outputs:
+        output = merge_samples(valid_outputs, lines) if len(valid_outputs) > 1 else valid_outputs[0]
         errors = validate_requirements(output, lines)
-    except json.JSONDecodeError as e:
-        output, errors = None, [f"invalid JSON: {e}"]
-
+    else:
+        output, errors = samples[0][0], samples[0][1]
     if output and not errors:
         for r in output["requirements"]:
             r["evidence_quote"] = quote_from_lines(r["evidence_lines"], lines)
 
     return {
         "step": "step1_requirements",
-        "prompt_version": PROMPT_VERSION,
-        "provider": result.provider,
-        "model": result.model,
-        "usage": {"input_tokens": result.input_tokens, "output_tokens": result.output_tokens},
-        "latency_s": result.latency_s,
+        "prompt_version": cfg["prompt_version"],
+        "config": cfg,
+        "provider": "bedrock",
+        "model": totals["model"],
+        "usage": {"input_tokens": totals["input_tokens"], "output_tokens": totals["output_tokens"]},
+        "latency_s": round(totals["latency_s"], 2),
+        "calls": totals["calls"],
+        "samples": [{"valid": not errs, "errors": errs, "attempts": attempts} for _, errs, _, attempts in samples],
         "valid": not errors,
         "errors": errors,
         "output": output,
-        "raw_text": None if output else result.text,
+        "raw_text": None if output else samples[0][2],
     }
 
 
@@ -57,7 +111,9 @@ if __name__ == "__main__":
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(run, indent=2, ensure_ascii=False) + "\n")
 
-    print(f"valid={run['valid']} tokens in/out={run['usage']['input_tokens']}/{run['usage']['output_tokens']} "
-          f"latency={run['latency_s']}s -> {out.relative_to(ROOT)}")
+    c = run["config"]
+    print(f"valid={run['valid']} calls={run['calls']} tokens in/out={run['usage']['input_tokens']}/{run['usage']['output_tokens']} "
+          f"latency={run['latency_s']}s [{c['prompt_version'][-2:]} so={int(c['structured_output'])} retry={int(c['retry'])} "
+          f"samples={c['samples']}] -> {out.relative_to(ROOT)}")
     for e in run["errors"]:
         print("  -", e)

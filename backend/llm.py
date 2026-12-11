@@ -1,6 +1,6 @@
 """Bedrock model calls (Converse API), with token and latency logging."""
-import os
 import json
+import os
 import time
 from dataclasses import dataclass
 
@@ -10,7 +10,8 @@ from botocore.config import Config
 DEFAULT_MODEL = "eu.amazon.nova-lite-v1:0"
 DEFAULT_REGION = "eu-west-3"
 
-_RETRY_CONFIG = Config(retries={"max_attempts": 5, "mode": "adaptive"})
+# Long read timeout: Bedrock compiles a new output schema on first use (up to ~90 s).
+_CONFIG = Config(retries={"max_attempts": 5, "mode": "adaptive"}, read_timeout=180)
 
 
 @dataclass
@@ -26,20 +27,29 @@ class LLMResult:
 
 def _client():
     region = os.environ.get("AWS_REGION", DEFAULT_REGION)
-    return boto3.client("bedrock-runtime", region_name=region, config=_RETRY_CONFIG)
+    return boto3.client("bedrock-runtime", region_name=region, config=_CONFIG)
 
 
-def call_llm(system, user, max_tokens=4096):
+def call_llm(system, user=None, max_tokens=4096, messages=None, temperature=0.0, output_schema=None):
+    """One model call. Pass `user` for a single message, or `messages` for a conversation."""
     model = os.environ.get("LLM_MODEL", DEFAULT_MODEL)
-    client = _client()
+    if messages is None:
+        messages = [{"role": "user", "content": [{"text": user}]}]
+    request = {
+        "modelId": model,
+        "system": [{"text": system}],
+        "messages": messages,
+        "inferenceConfig": {"maxTokens": max_tokens, "temperature": temperature},
+    }
+    if output_schema is not None:
+        request["outputConfig"] = {"textFormat": {"type": "json_schema", "structure": {"jsonSchema": {
+            "schema": json.dumps(output_schema),
+            "name": "requirements",
+            "description": "Customer requirements extracted from a discovery call",
+        }}}}
 
     start = time.perf_counter()
-    response = client.converse(
-        modelId=model,
-        system=[{"text": system}],
-        messages=[{"role": "user", "content": [{"text": user}]}],
-        inferenceConfig={"maxTokens": max_tokens, "temperature": 0},
-    )
+    response = _client().converse(**request)
     latency = time.perf_counter() - start
 
     stop_reason = response["stopReason"]
@@ -60,6 +70,7 @@ def call_llm(system, user, max_tokens=4096):
         latency_s=round(latency, 2),
         stop_reason=stop_reason,
     )
+
 
 def extract_json(text):
     text = text.strip()
