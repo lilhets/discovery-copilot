@@ -1,0 +1,155 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3669,
+    "output_tokens": 1020
+  },
+  "latency_s": 8.12,
+  "calls": 1,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the recovery targets for the services other than payments, including acceptable data loss and recovery time (RPO and RTO)?",
+        "missing_info": "RPO and RTO for non-payment services",
+        "why_it_matters": "Determines the disaster recovery strategy and architecture for non-payment services.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours for non-payment services",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need for recovery targets but does not specify them for non-payment services."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How does the network connect to the acquiring partner and the bank, and are there any specific requirements or constraints for these connections?",
+        "missing_info": "Network connectivity details with acquirer and bank",
+        "why_it_matters": "Affects the network architecture and security measures needed for these connections.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard secure network connections",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need for network connectivity details but does not provide them."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the current volume of data and logs, and what is the expected growth rate?",
+        "missing_info": "Volume of data and logs",
+        "why_it_matters": "Necessary for sizing storage and ensuring the solution can handle future growth.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB of data and logs, growing at 10% per month",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need for data and log volume information but does not provide it."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the budget for infrastructure beyond the first year, and any specific cost constraints or expectations?",
+        "missing_info": "Long-term budget and cost constraints",
+        "why_it_matters": "Helps in planning the infrastructure costs and ensuring alignment with financial expectations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "60,000 euros per month for the first year, with a 10% annual increase",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript provides the first-year budget but does not specify long-term expectations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the solution post-migration, and what level of support or training will be needed?",
+        "missing_info": "Operational responsibility and support needs",
+        "why_it_matters": "Ensures the solution is maintained and supported effectively post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Current team of 25 engineers will operate the solution",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the current team but does not specify post-migration operational details."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "step1_run": "eval/runs/20261211T183406Z_11_quillo_step1.json"
+}

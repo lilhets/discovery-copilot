@@ -1,0 +1,282 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 16807,
+    "output_tokens": 3621
+  },
+  "latency_s": 22.62,
+  "calls": 4,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the system, especially during peak sales periods?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L11",
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the importance of the site staying up during sales but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact method the ERP uses to expose its data for stock synchronization?",
+        "missing_info": "ERP data exposure method",
+        "why_it_matters": "Determines the integration approach with the ERP.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API-based integration",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned an API but was unsure and needed to check with Marc."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you clarify the specific availability target you aim for, beyond 'as high as possible'?",
+        "missing_info": "Specific availability target",
+        "why_it_matters": "Guides the design of the system's availability strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer emphasized high availability but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a specific target for system availability, such as a percentage or a downtime limit per year?",
+        "missing_info": "availability target",
+        "why_it_matters": "To determine the appropriate architecture for high availability and redundancy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned high availability is important but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the exact availability target for the website, especially during peak sales periods?",
+        "missing_info": "availability target",
+        "why_it_matters": "Influences the architecture and redundancy requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary for defining the system's uptime goals."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide more details on the ERP's API capabilities and whether it can support near real-time data synchronization?",
+        "missing_info": "ERP API details",
+        "why_it_matters": "Determines the integration approach and technology stack.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard REST API",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed to ensure seamless integration with the ERP."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide more details on the current backup process and its effectiveness, including how often restores are tested?",
+        "missing_info": "Backup process details",
+        "why_it_matters": "Ensures the reliability of the backup strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Nightly backups with untested restores",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned nightly backups but admitted never testing a restore."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the number of concurrent users expected during peak times, in addition to the total visits?",
+        "missing_info": "Number of concurrent users",
+        "why_it_matters": "Helps in sizing the infrastructure for peak loads.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "10,000 concurrent users during peak times",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The total visits were mentioned, but concurrent users were not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you provide more details on the expected growth rate of the 2 terabytes of images, such as a percentage increase per season?",
+        "missing_info": "image data growth rate",
+        "why_it_matters": "To plan for storage scaling and cost estimation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned growth but did not specify a rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "Who will be responsible for operating and managing the solution once it is deployed?",
+        "missing_info": "solution operator",
+        "why_it_matters": "To ensure the solution is maintained and supported correctly.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Managed services provider",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned a preference for managed services but did not specify who would operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

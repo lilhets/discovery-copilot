@@ -1,0 +1,164 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3227,
+    "output_tokens": 996
+  },
+  "latency_s": 9.16,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a rough estimate of the number of driver calls received over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "To determine the scale and performance requirements for the chatbot.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An average of 50 calls per day.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of driver calls is crucial for sizing the chatbot and ensuring it can handle the expected load."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Could you clarify the level of data loss that would be acceptable, if any, and the associated recovery time objective (RTO)?",
+        "missing_info": "Acceptable data loss and RTO",
+        "why_it_matters": "To determine the appropriate data backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Zero data loss with immediate recovery",
+            "Up to 1 hour of data loss with 4-hour recovery",
+            "Up to 24 hours of data loss with 24-hour recovery"
+          ]
+        },
+        "assumption": "Zero data loss with immediate recovery.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current statement of zero data loss is impractical and expensive; a more realistic scenario needs to be discussed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you provide a specific budget or a range that you are comfortable with for this project?",
+        "missing_info": "Specific budget or range",
+        "why_it_matters": "To align the solution with the customer's financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "No specific budget provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "A specific budget will help in proposing a feasible solution within the customer's financial limits."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you confirm the exact date when the server warranty ends?",
+        "missing_info": "Exact warranty end date",
+        "why_it_matters": "To plan the migration timeline accurately.",
+        "answer_format": {
+          "type": "text",
+          "unit": "date"
+        },
+        "assumption": "Warranty ends in June.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L42",
+          "L43"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Knowing the exact date will help in scheduling the migration and avoiding any potential issues post-warranty."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the name and version of the transport management software currently in use?",
+        "missing_info": "Software name and version",
+        "why_it_matters": "To assess compatibility and support for cloud migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown software name and version.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Knowing the software details is essential for planning the migration and ensuring compatibility with the new system."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

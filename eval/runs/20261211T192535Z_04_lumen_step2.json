@@ -1,0 +1,161 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9180,
+    "output_tokens": 2073
+  },
+  "latency_s": 13.63,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the acceptable data loss (RPO) and recovery time (RTO) for the platform, especially considering the impact of losing recent orders?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy, and the architecture's resilience.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer expressed concern about losing recent orders but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you share the expected traffic volume for the new markets in Belgium and Switzerland, including any anticipated peaks?",
+        "missing_info": "Traffic volume for new markets",
+        "why_it_matters": "Necessary for accurate scaling and performance planning for the new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Similar to current traffic patterns",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R17"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned launching in new countries but did not specify the expected traffic."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the estimated budget for this project, including a comparison with the current hosting costs?",
+        "missing_info": "Budget",
+        "why_it_matters": "Essential for aligning the solution with the customer's financial expectations and constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget similar to current hosting costs",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer indicated they are still working on the budget but did not provide specific figures."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the size of the current database and the volume of product photos, as this will impact our storage and performance planning?",
+        "missing_info": "Database size and photo volume",
+        "why_it_matters": "Critical for accurate resource allocation and performance optimization.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Moderate size, around 100 GB",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the database size but did not provide a specific number."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "To ensure we meet your expectations, could you specify the acceptable response time for pages during peak traffic, including the percentile you aim for?",
+        "missing_info": "Response time details",
+        "why_it_matters": "Necessary for setting performance benchmarks and ensuring user satisfaction.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "95th percentile under 2 seconds",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a target under 2 seconds but did not specify the percentile."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

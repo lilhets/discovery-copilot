@@ -1,0 +1,158 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8946,
+    "output_tokens": 2013
+  },
+  "latency_s": 11.61,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the system, especially during peak sales periods?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy needed to meet the availability requirements.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L11",
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the importance of availability during peak sales but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact method the ERP uses to expose its data for stock synchronization, and whether it can be moved to the cloud?",
+        "missing_info": "ERP data exposure method and cloud compatibility",
+        "why_it_matters": "Determines the integration approach and whether the ERP can be part of the cloud migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exposure and on-premises only",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but was unsure and needed to check with the ERP manager."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the current backup process, including how often backups are performed and the last time a restore was tested?",
+        "missing_info": "Backup frequency and restore testing",
+        "why_it_matters": "Ensures the current backup strategy is reliable and informs the new backup plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Nightly backups, no recent restore test",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned nightly backups but had never tested a restore."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "Guides the design of the system to meet the desired level of availability.",
+        "answer_format": {
+          "type": "number",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned high availability but did not provide a specific percentage."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the exact number of high-resolution photos per product and the growth rate of the media storage?",
+        "missing_info": "Exact number of photos per product and growth rate",
+        "why_it_matters": "Accurate sizing of the media storage component.",
+        "answer_format": {
+          "type": "number",
+          "unit": "photos per product"
+        },
+        "assumption": "10 photos per product, 10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'ten to fifteen' photos per product and 'every season' growth but did not provide exact numbers."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

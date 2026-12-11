@@ -1,0 +1,150 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7986,
+    "output_tokens": 1877
+  },
+  "latency_s": 11.94,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "months"
+        },
+        "assumption": "Data will be kept for 6 months.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How fresh does the e-commerce data need to be for the dashboards?",
+        "missing_info": "Data freshness requirement for e-commerce",
+        "why_it_matters": "Affects the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within an hour)",
+            "Daily"
+          ]
+        },
+        "assumption": "Daily updates are acceptable.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The freshness of e-commerce data was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the current network link capacity to the server room where the SQL Server database is located?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "Determines if the current infrastructure can support the data transfer requirements or if upgrades are needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "Mbps"
+        },
+        "assumption": "The network link has sufficient capacity.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network link capacity was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Influences the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 4 hours and RTO of 8 hours",
+            "RPO of 24 hours and RTO of 24 hours"
+          ]
+        },
+        "assumption": "RPO of 4 hours and RTO of 8 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you provide more details on the expected peaks in data volume and user activity?",
+        "missing_info": "Data volume and user activity peaks",
+        "why_it_matters": "Critical for sizing the infrastructure and ensuring performance during high-load periods.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No significant peaks expected.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Peaks in data volume and user activity were not discussed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

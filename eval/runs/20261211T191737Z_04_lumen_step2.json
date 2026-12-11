@@ -1,0 +1,122 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3448,
+    "output_tokens": 755
+  },
+  "latency_s": 6.02,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To better understand your data storage needs, could you provide an estimate of the current size of your database and the volume of product photos?",
+        "missing_info": "database size, photo volume",
+        "why_it_matters": "This information is crucial for determining the necessary storage capacity and potential costs.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current size of the database and product photos was not specified, which is essential for planning storage solutions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Could you specify the maximum number of orders you could afford to lose in case of a system failure, especially during peak times like Black Friday?",
+        "missing_info": "acceptable data loss",
+        "why_it_matters": "This will help in defining the required data backup and recovery strategies.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The acceptable level of data loss was not clearly defined, which is critical for setting up appropriate disaster recovery plans."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is your expected traffic volume in Belgium and Switzerland after the launch?",
+        "missing_info": "expected traffic in new countries",
+        "why_it_matters": "This is necessary for scaling the platform to handle the increased load.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The expected traffic volume in the new countries was not provided, which is important for planning the platform's scalability."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget for this project, or at least a range you are considering?",
+        "missing_info": "project budget",
+        "why_it_matters": "This will guide the selection of technologies and services within your financial constraints.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget for the project was not specified, which is essential for aligning the proposed solution with financial expectations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security or compliance requirements that the platform must meet, especially concerning data storage and transmission?",
+        "missing_info": "security and compliance requirements",
+        "why_it_matters": "This will influence the choice of cloud services and data handling practices.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Security and compliance requirements were not discussed, but they are typically critical for e-commerce platforms."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

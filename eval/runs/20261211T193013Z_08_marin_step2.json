@@ -1,0 +1,166 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 24103,
+    "output_tokens": 4934
+  },
+  "latency_s": 31.87,
+  "calls": 6,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for your customer data, especially during peak times?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "To design an appropriate backup and recovery strategy for the solution.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours/minutes"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6",
+          "R8"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable losses during normal times but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a concrete page speed target for mobile devices, especially during peak times?",
+        "missing_info": "concrete page speed target",
+        "why_it_matters": "To ensure the solution meets the customer's performance expectations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load on mobile devices during peak times.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned 'faster than today' but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many products do you currently have in your WooCommerce store, and what is the size of your media library?",
+        "missing_info": "number of products and size of media library",
+        "why_it_matters": "To properly size the solution for the current and future needs of the store.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products/GB"
+        },
+        "assumption": "500 products and a 10 GB media library.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide specific numbers for products or media library size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times, such as Valentine's Day?",
+        "missing_info": "number of orders per slot at peak",
+        "why_it_matters": "To ensure the solution can handle the expected load during peak times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per two-hour slot at peak times.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide specific numbers for orders per slot at peak times."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security or compliance requirements beyond storing customer data in France or Europe?",
+        "missing_info": "additional security or compliance requirements",
+        "why_it_matters": "To ensure the solution meets all necessary security and compliance standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional security or compliance requirements beyond storing customer data in France or Europe.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The topic was not discussed in the call, but it is a common requirement for e-commerce solutions."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json"
+}

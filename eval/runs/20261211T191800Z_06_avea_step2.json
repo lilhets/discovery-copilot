@@ -1,0 +1,125 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2988,
+    "output_tokens": 763
+  },
+  "latency_s": 14.37,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws?",
+        "missing_info": "Exact retention period for exam images in the portal",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The retention period for exam images is critical for compliance and storage planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected budget for the portal project, both for the pilot phase and the full rollout across all clinics?",
+        "missing_info": "Budget for the portal project",
+        "why_it_matters": "This will influence the choice of technology, hosting, and services, as well as the project's feasibility.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Budget constraints will directly impact the architectural decisions and the scope of the project."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the expected traffic to the portal, including peak usage times and anticipated growth?",
+        "missing_info": "Detailed traffic expectations for the portal",
+        "why_it_matters": "This information is crucial for scaling the infrastructure and ensuring the portal can handle the load.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "While some traffic information is available, more detailed data would help in making more accurate infrastructure decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How are exam images currently pulled from the PACS, and what are the technical details of this process?",
+        "missing_info": "Technical details of pulling images from PACS",
+        "why_it_matters": "Understanding this process is essential for integrating the portal with the existing PACS system.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Technical integration details are necessary for a smooth implementation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected latency or response time for patient interactions with the portal, especially during peak times?",
+        "missing_info": "Expected latency or response time",
+        "why_it_matters": "This will guide the performance optimization and infrastructure choices for the portal.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Latency requirements are important for user experience but were not explicitly mentioned."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

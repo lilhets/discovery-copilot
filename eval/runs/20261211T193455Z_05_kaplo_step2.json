@@ -1,0 +1,166 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9397,
+    "output_tokens": 1999
+  },
+  "latency_s": 13.32,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss (RPO) and recovery time (RTO) for the system, considering the importance of technician reports?",
+        "missing_info": "Exact RPO and RTO",
+        "why_it_matters": "Determines the disaster recovery strategy and backup frequency.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for architectural decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the addition of the new large customer?",
+        "missing_info": "Peak load details",
+        "why_it_matters": "Necessary for accurate system sizing and performance testing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users and transactions per second"
+        },
+        "assumption": "Double the current load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current information is too general for precise architectural planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on what the security questionnaire requires as proof for backups and disaster recovery?",
+        "missing_info": "Proof requirements for backups and DR",
+        "why_it_matters": "Ensures compliance with the new customer's security requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and DR documentation",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific requirements are needed to meet the customer's expectations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How does each integrated system (Stripe, Google Calendar, Outlook, SMS provider) expose its data, and are there any constraints on moving these systems to the cloud?",
+        "missing_info": "Data exposure methods and cloud constraints",
+        "why_it_matters": "Affects the integration approach and potential migration of these systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard APIs and no cloud constraints",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information does not specify how these systems integrate or any constraints on their location."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the new platform, and what level of support or training will be needed for the transition?",
+        "missing_info": "Operation responsibility and support needs",
+        "why_it_matters": "Ensures a smooth transition and ongoing maintenance of the system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Current development team with external support",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12",
+          "R17"
+        ],
+        "evidence_lines": [
+          "L30",
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information suggests a preference for managed services but does not specify who will operate the platform."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

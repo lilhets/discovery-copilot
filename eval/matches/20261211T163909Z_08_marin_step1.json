@@ -1,0 +1,114 @@
+{
+  "R1": {
+    "similarity": 0.24,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The site must not crash on the busiest days of the year, such as Valentine's Day and Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable.",
+    "gold_ids": [
+      "R10"
+    ]
+  },
+  "R2": {
+    "similarity": 0.4,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The site must handle up to twenty times the normal traffic on peak days.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R3": {
+    "similarity": 0.76,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The site must allow customers to choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R4": {
+    "similarity": 0.53,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The site must integrate with a local courier company's API for delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R5": {
+    "similarity": 0.61,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The site must integrate with a payment provider's hosted page for payments.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop.",
+    "gold_ids": [
+      "R6"
+    ]
+  },
+  "R6": {
+    "similarity": 0.26,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The site must store about 25,000 customer accounts with personal data in France or Europe.",
+    "gold": "Data stored in France, or at least in Europe.",
+    "gold_ids": [
+      "R8",
+      "R7"
+    ],
+    "reviewed": true
+  },
+  "R7": {
+    "similarity": 0.33,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The site must keep using WordPress and WooCommerce.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop.",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R8": {
+    "similarity": 0.52,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "Product pages must load faster than four or five seconds at peak times.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R9": {
+    "similarity": 0.64,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The budget is approximately 400 euros a month, with potential increases during peak times.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today).",
+    "gold_ids": [
+      "R12"
+    ]
+  },
+  "R10": {
+    "similarity": 0.64,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The new site must be ready by mid-January for testing before the next Valentine's Day.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day.",
+    "gold_ids": [
+      "R13"
+    ]
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 22841,
+    "output_tokens": 4731
+  },
+  "latency_s": 29.89,
+  "calls": 5,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all systems SAP ECC exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "To ensure all necessary integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list provided by Hakim will be comprehensive.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L19",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current list is incomplete and necessary for integration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you describe the planned network design to connect the plants to the cloud, including any specific requirements or constraints?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the required performance, security, and compliance standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network design will be similar to the current MPLS setup with necessary adjustments for cloud connectivity.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The network design is critical for performance and security."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The architect needs to understand the current network setup to design the cloud connectivity and ensure performance and security.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a standard MPLS setup until more details are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer mentioned this as an open question and no details were provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the allocated budget for the migration project, and is there a range within which it must fall?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To align the migration plan with financial constraints and expectations.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is sufficient to cover the planned scope.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget directly impacts project feasibility and planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the current response times from the plants to SAP, including any thresholds or benchmarks that are considered acceptable?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "To ensure the migration maintains or improves upon the current performance levels.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The response times are within acceptable limits as per the current setup.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The vague answer requires clarification for performance benchmarking."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the allocated budget for the migration project, and how does it compare to the current data center costs?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To align the migration plan with the financial constraints and expectations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "The migration budget is sufficient to cover the costs without exceeding the annual cloud running cost limit.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L35",
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget details are necessary for financial planning and comparison."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the budget allocated for the migration to the cloud?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The architect needs to know the budget to plan the migration and ensure it fits within the financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The architect will assume a budget similar to the current data center cost of 1.9 million euros per year.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer mentioned the budget is still being validated and no number was given."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you confirm the growth rate of data stored on the file servers and SQL Server databases, and any projections for the next few years?",
+        "missing_info": "data volume and growth",
+        "why_it_matters": "To accurately size the cloud storage and ensure it can accommodate future growth.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per year"
+        },
+        "assumption": "The data growth rate is moderate and within manageable limits.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9",
+          "R10"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data growth information is necessary for long-term storage planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Are there any specific data growth projections for the SAP database and the file servers that we should consider for scaling?",
+        "missing_info": "data volume and growth",
+        "why_it_matters": "To ensure the cloud infrastructure can accommodate future data growth without requiring frequent adjustments.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per year"
+        },
+        "assumption": "Data growth will be moderate and within current infrastructure capacity.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9",
+          "R15"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data growth projections are necessary for long-term planning and scalability."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

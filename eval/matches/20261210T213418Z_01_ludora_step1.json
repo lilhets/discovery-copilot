@@ -1,0 +1,102 @@
+{
+  "R1": {
+    "similarity": 0.22,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "The web shop must be available at least 99.9% of the time, especially during peak sales events.",
+    "gold": "The shop must stay up during sales peaks. Short night-time downtime is acceptable the rest of the year.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R2": {
+    "similarity": 0.35,
+    "shared_lines": [
+      "L15"
+    ],
+    "predicted": "Product pages must load in under two seconds, especially on mobile devices.",
+    "gold": "Product pages must load in under two seconds, including on mobile.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R3": {
+    "similarity": 0.34,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The system must store customer data including accounts, names, delivery addresses, and emails, but not card numbers.",
+    "gold": "The shop stores customer personal data: accounts, names, delivery addresses, emails and order history.",
+    "reviewed": true,
+    "gold_ids": [
+      "R6"
+    ]
+  },
+  "R4": {
+    "similarity": 0.61,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "Customer data must be stored within the EU due to GDPR requirements.",
+    "gold": "Customer data must stay in the EU (GDPR).",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R5": {
+    "similarity": 0.24,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must integrate with an on-premises ERP system to provide near real-time stock information.",
+    "gold": "Sync stock from the on-premises warehouse ERP (Lyon) to the shop in near real time, instead of every 15 minutes.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R6": {
+    "similarity": 0.7,
+    "shared_lines": [
+      "L9"
+    ],
+    "predicted": "The system must handle up to 400,000 visits per day during peak sales events.",
+    "gold": "Around 40,000 visits per day normally, up to about 400,000 per day (10x) during Black Friday and sales, mostly in the evening.",
+    "gold_ids": [
+      "R2"
+    ]
+  },
+  "R7": {
+    "similarity": 0.55,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "The new system must be live by September of the next year to allow for testing before the next Black Friday.",
+    "gold": "Live by September next year, a couple of months before the next Black Friday.",
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R8": {
+    "similarity": 0.31,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "The average monthly budget for the new system should be around 3,000 euros, with some flexibility during peak times.",
+    "gold": "Roughly the current 3,000 EUR per month on average. Higher cost during peaks is acceptable, doubling all year is not.",
+    "gold_ids": [
+      "R12"
+    ]
+  },
+  "R9": {
+    "similarity": 0.29,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The existing PHP application must be migrated rather than rebuilt.",
+    "gold": "Migrate the existing PHP / MySQL web shop as is, without a rewrite.",
+    "gold_ids": [
+      "R1"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3555,
+    "output_tokens": 853
+  },
+  "latency_s": 6.2,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the acceptable data loss (RPO) and recovery time (RTO) for the patient portal, especially considering the critical nature of health data?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the disaster recovery strategy and architecture complexity.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a resilient system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as opposed to the PACS systems?",
+        "missing_info": "Exact retention period for portal",
+        "why_it_matters": "Affects storage requirements and data management policies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "20 years",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needs clarification to align with legal requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the estimated yearly cost per clinic that the board is comfortable with for this project?",
+        "missing_info": "Budget",
+        "why_it_matters": "Influences technology choices and solution scalability.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "No specific budget",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for aligning solution with financial constraints."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you detail the expected traffic to the portal, including peak times and user behavior patterns?",
+        "missing_info": "Portal traffic details",
+        "why_it_matters": "Essential for accurate system sizing and performance planning.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard usage patterns",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed for precise resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How are exam images currently pulled from the PACS in each clinic, and what are the technical details of this process?",
+        "missing_info": "PACS image retrieval details",
+        "why_it_matters": "Critical for integrating the portal with existing systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard API access",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Direct impact on integration strategy."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

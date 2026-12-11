@@ -1,0 +1,132 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7269,
+    "output_tokens": 1660
+  },
+  "latency_s": 11.43,
+  "calls": 2,
+  "repairs": [
+    "Q2: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/1/answer_format: Additional properties are not allowed ('properties' was unexpected)",
+        "questions/1/answer_format/type: 'object' is not one of ['number', 'range', 'choice', 'yes_no', 'text']"
+      ],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a specific target for page load time on mobile devices during peak traffic?",
+        "missing_info": "specific page load time target",
+        "why_it_matters": "This will determine the performance requirements and optimizations needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load time on mobile devices during peak traffic.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current vague target ('faster than today') needs a specific value for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products are currently in your WooCommerce store, and what is the approximate size of your media library in GB?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "This information is crucial for scaling the infrastructure and estimating storage needs.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "An assumption of 500 products and a 10 GB media library will be used until confirmed.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of products and media library size are not mentioned but are necessary for infrastructure planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "During peak times, especially before Valentine's Day and Mother's Day, how many orders do you typically receive per two-hour delivery slot?",
+        "missing_info": "number of orders per delivery slot at peak",
+        "why_it_matters": "This will help in designing the system to handle peak load efficiently.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "An assumption of 50 orders per two-hour slot will be used until confirmed.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The exact number of orders per slot is necessary for load balancing and resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any specific security or compliance requirements beyond storing customer data in France or Europe that we should be aware of?",
+        "missing_info": "additional security or compliance requirements",
+        "why_it_matters": "This will ensure the solution meets all necessary legal and security standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional security or compliance requirements beyond those already mentioned.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "Additional requirements may exist but were not explicitly mentioned."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json",
+  "revalidated": "repaired offline with the updated repair code"
+}

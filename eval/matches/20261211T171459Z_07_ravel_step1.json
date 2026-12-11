@@ -1,0 +1,125 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "SAP ECC 6.0 must be moved to the cloud with the least change possible, maintaining the same version and Oracle database if possible.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "SAP must have no more than one hour of downtime during the first three working days of each month for month-end closing.",
+    "gold": "At most one hour of SAP downtime during month-end closing (first three working days of each month)."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "SAP must be recoverable with at most 15 minutes of data loss and a restart within 4 hours in the cloud.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours."
+  },
+  "R4": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "SAP must exchange data with around forty interfaces, including warehouse management systems, EDI with big customers, banks, and payroll providers.",
+    "gold": "Keep SAP's interfaces working: warehouse management, EDI with customers, banks, payroll provider (about forty)."
+  },
+  "R5": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.4,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "Two Active Directory domains must be kept as they are, with no immediate plans for merging.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project."
+  },
+  "R6": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.37,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "File servers must hold about 30 terabytes of data, which is used daily by people in the plants.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project.",
+    "reviewed": true
+  },
+  "R7": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.75,
+    "shared_lines": [
+      "L25"
+    ],
+    "predicted": "The migration must reuse existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server.",
+    "gold": "Reuse existing Windows Server and SQL Server licences (Enterprise Agreements with Software Assurance)."
+  },
+  "R8": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.27,
+    "shared_lines": [
+      "L31"
+    ],
+    "predicted": "All data must be stored within the European Union due to customer audits.",
+    "gold": "Data must stay in the European Union (audited by defence-sector customers)."
+  },
+  "R9": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "Data must be encrypted at rest, and administrator access must be secured with multi-factor authentication, with logs available for auditors.",
+    "gold": "Encryption at rest, MFA for administrators, and audit logs that can be given to an auditor."
+  },
+  "R10": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.41,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The total running cost of the cloud solution must not exceed 1.9 million euros per year.",
+    "gold": "Running cost no higher than today's 1.9 million EUR a year for the data center."
+  },
+  "R11": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "The migration must be completed by the end of August, with an ideal SAP move during a quiet period, avoiding month-end and December.",
+    "gold": "Out of the Lyon data center by the end of August (lease ends in September); SAP moved in a quiet period, not at month end or in December."
+  }
+}

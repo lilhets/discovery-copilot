@@ -1,0 +1,134 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8402,
+    "output_tokens": 1606
+  },
+  "latency_s": 11.94,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format/unit: '' should be non-empty",
+        "questions/1/answer_format/unit: '' should be non-empty"
+      ],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the data volume produced by each machine per day, including the format and frequency of the sensor readings?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This information is crucial for designing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "An average data volume of 1 GB per machine per day, with readings every second.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly identified this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Has your legal team confirmed whether sensor data can be stored and processed, given the constraints on technical drawings and machining programs?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine the data handling and storage policies, especially concerning data sovereignty and compliance.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Sensor data can be stored and processed as it does not reveal sensitive information.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer identified this as an open question and it directly impacts compliance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the maximum acceptable downtime for the dashboards before it impacts operations significantly?",
+        "missing_info": "acceptable dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard system's availability and redundancy features.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "Dashboards can be down for up to 2 hours without significant impact.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The presales engineer identified this as an open question, but a reasonable assumption can be made."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the proposed budget for the pilot phase, including any expectations for the full deployment cost?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of 50,000 to 100,000 EUR for the pilot phase.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer identified this as an open question and it directly impacts project feasibility."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json",
+  "revalidated": "repaired offline with the updated repair code"
+}

@@ -1,0 +1,93 @@
+{
+  "Q1": {
+    "gold_ids": [
+      "M3"
+    ],
+    "label": "matched",
+    "similarity": 0.1,
+    "shared_lines": [
+      "L32"
+    ],
+    "reviewed": true
+  },
+  "Q2": {
+    "gold_ids": [
+      "M1"
+    ],
+    "label": "matched",
+    "similarity": 0.16,
+    "shared_lines": [
+      "L51"
+    ],
+    "reviewed": true
+  },
+  "Q3": {
+    "gold_ids": [
+      "M3"
+    ],
+    "label": "matched",
+    "similarity": 0.16,
+    "shared_lines": [
+      "L32"
+    ],
+    "reviewed": true
+  },
+  "Q4": {
+    "gold_ids": [],
+    "label": "off_topic",
+    "similarity": 0.0,
+    "shared_lines": [],
+    "reviewed": true
+  },
+  "Q5": {
+    "gold_ids": [
+      "M2"
+    ],
+    "label": "matched",
+    "similarity": 0.19,
+    "shared_lines": [
+      "L24"
+    ],
+    "reviewed": true
+  },
+  "Q6": {
+    "gold_ids": [
+      "M4"
+    ],
+    "label": "matched",
+    "similarity": 0.29,
+    "shared_lines": [],
+    "reviewed": true
+  },
+  "Q7": {
+    "gold_ids": [
+      "M1"
+    ],
+    "label": "matched",
+    "similarity": 0.24,
+    "shared_lines": [
+      "L51"
+    ],
+    "reviewed": true
+  },
+  "Q8": {
+    "gold_ids": [
+      "M2"
+    ],
+    "label": "matched",
+    "similarity": 0.07,
+    "shared_lines": [
+      "L24"
+    ],
+    "reviewed": true
+  },
+  "Q9": {
+    "gold_ids": [
+      "M4"
+    ],
+    "label": "matched",
+    "similarity": 0.24,
+    "shared_lines": [],
+    "reviewed": true
+  }
+}

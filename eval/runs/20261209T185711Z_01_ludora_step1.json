@@ -1,0 +1,149 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v3",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2394,
+    "output_tokens": 849
+  },
+  "latency_s": 7.03,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The web shop must remain operational during peak sales periods, such as Black Friday.",
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer as a critical need."
+        },
+        "evidence_quote": "Presales: And the goal is that the shop stays up during those peaks. / Hugo: Yes, that's the number one thing. The site cannot go down during the sales. The rest of the year, a few minutes at night, okay, nobody dies. But not during the sales."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Product pages should load in under two seconds, especially on mobile devices.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Clearly stated performance target."
+        },
+        "evidence_quote": "Hugo: Yes, on mobile especially. Product pages are slow when there are a lot of photos. We'd like product pages to load in under two seconds. That's the number our marketing agency keeps telling us about for conversion."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle up to 400,000 visits in a day during peak sales periods.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Specific traffic figure provided for peak days."
+        },
+        "evidence_quote": "Hugo: On a normal day we're around 40,000 visits. During Black Friday or the winter sales it's more like ten times that. Something like 400,000 visits in a day, and most of it in the evening."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Customer data must be stored within the EU to comply with GDPR.",
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicit compliance requirement stated by the customer."
+        },
+        "evidence_quote": "Claire: Yes, we're under GDPR, so for us the customer data has to stay in the EU. That's not negotiable. Our lawyer was very clear about that."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The web shop should have near real-time stock synchronization with the ERP system.",
+        "evidence_lines": [
+          "L25",
+          "L27"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Customer expressed a desire for improved stock synchronization but did not specify exact timing."
+        },
+        "evidence_quote": "Claire: We have an ERP in the warehouse, it's on premises, in Lyon. Right now there's a script that syncs the stock to the shop every fifteen minutes. During the sales that's a problem, because we sell items that are already out of stock and then we have to cancel orders. / Presales: So you'd want the stock to be closer to real time."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The solution should minimize server management tasks for the tech team.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated need to reduce server management responsibilities."
+        },
+        "evidence_quote": "Claire: Mostly me, in the evenings. Which is part of why I want to change. We don't want to manage servers anymore. If we move, it has to be managed services as much as possible. My developers should be writing features, not patching Linux."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new solution should be live by September of the following year.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Clear deadline provided by the customer."
+        },
+        "evidence_quote": "Hugo: Before next Black Friday, for sure. Ideally we want it live by September next year, so we have a couple of months to test before the peak."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The average monthly budget for hosting should remain around 3,000 euros, with some flexibility during peak times.",
+        "evidence_lines": [
+          "L36",
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Specific budget constraints and flexibility requirements stated."
+        },
+        "evidence_quote": "Claire: Today we pay around 3,000 euros a month for the hosting. We know the cloud can cost more during the peaks, that's fine, but we don't want to end up paying double all year round. Something in the same range on average would be good. / Presales: So roughly the same monthly budget on average, with some flexibility during peaks."
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The existing PHP application should be migrated rather than rewritten.",
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicit preference for migration over rewrite."
+        },
+        "evidence_quote": "Claire: I think we covered the main things. Maybe just that we'd like to keep the PHP application for now. We can't rewrite everything before September, we don't have the people for that."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "revalidated": true
+}

@@ -1,0 +1,163 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3616,
+    "output_tokens": 996
+  },
+  "latency_s": 8.0,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "Software version and cloud support",
+        "why_it_matters": "Determines migration feasibility and approach.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "Needed for proper system sizing and performance planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An estimate of 100 calls per week.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the number of calls."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify a budget range for the project, or provide the current IT cost for comparison?",
+        "missing_info": "Budget amount or range",
+        "why_it_matters": "Necessary for solution design within financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of up to 50,000 EUR.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a vague budget requirement."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you clarify the acceptable data loss and recovery time (RPO and RTO) for the system, considering the requirement for zero data loss?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Critical for designing the system's resilience and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 0 hours"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a contradiction between the need for zero data loss and the practical implications of such a requirement."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you confirm the contact details of the IT company that installed and maintains the current system?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Necessary for coordination and potential involvement in the migration process.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The IT company's contact details are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L15",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for the IT company's contact information."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

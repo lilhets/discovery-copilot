@@ -1,0 +1,157 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3669,
+    "output_tokens": 991
+  },
+  "latency_s": 7.08,
+  "calls": 1,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "For the services other than payments, what are the acceptable data loss and recovery time objectives (RPO and RTO)?",
+        "missing_info": "RPO and RTO for non-payment services",
+        "why_it_matters": "Determines the disaster recovery strategy and architecture for non-payment services.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours for non-payment services",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions recovery targets for payments but not for other services."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How does the acquiring partner expose its data, and can it move to the cloud or must it stay on-premises?",
+        "missing_info": "Data exposure and location of acquiring partner",
+        "why_it_matters": "Determines the integration approach and network connectivity requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The acquiring partner exposes data via API and can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions connections to the acquirer but does not specify how data is exposed or its location."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How does the bank expose its data for SEPA transfers, and can it move to the cloud or must it stay on-premises?",
+        "missing_info": "Data exposure and location of the bank",
+        "why_it_matters": "Determines the integration approach and network connectivity requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The bank exposes data via API and can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions connections to the bank but does not specify how data is exposed or its location."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the volume of data and logs that the platform generates and needs to store?",
+        "missing_info": "Volume of data and logs",
+        "why_it_matters": "Determines the storage requirements and potential costs.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB of data and logs per month",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need for data and log volume information but does not provide specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected growth rate of the data and logs volume?",
+        "missing_info": "Growth rate of data and logs",
+        "why_it_matters": "Determines the scalability and future storage requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "8% monthly growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the need for data and log volume information but does not provide specific growth rates."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "step1_run": "eval/runs/20261211T183406Z_11_quillo_step1.json"
+}

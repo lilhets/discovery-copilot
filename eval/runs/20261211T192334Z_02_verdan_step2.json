@@ -1,0 +1,155 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9462,
+    "output_tokens": 2073
+  },
+  "latency_s": 13.92,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the data volume produced by each machine per day, or specify the data format and frequency of sensor readings?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This information is crucial for sizing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB per day"
+        },
+        "assumption": "An average of 1 GB per machine per day, based on typical sensor data volumes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Could you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud, given that it does not reveal specific parts being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether sensor data can be processed in the cloud or must remain on-premises.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Sensor data can be processed in the cloud until confirmed otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates this is still to be confirmed with legal."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the maximum acceptable downtime for the dashboards, beyond the 'nothing dramatic' mentioned?",
+        "missing_info": "dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Dashboards can be down for up to 1 hour without significant impact.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript suggests a vague tolerance for dashboard downtime."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a budget envelope or range for the pilot project, or indicate how the budget will be determined?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of up to 50,000 EUR for the pilot, based on typical project sizes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of a defined budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "For the automatic spindle stop feature, what is the acceptable data loss (RPO) and recovery time (RTO) in case of a failure?",
+        "missing_info": "RPO and RTO for automatic spindle stop",
+        "why_it_matters": "This will influence the design of the local safety system's resilience and data storage strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds for RPO, minutes for RTO"
+        },
+        "assumption": "RPO of 0 milliseconds and RTO of 5 minutes, assuming real-time operation is critical.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not specify RPO and RTO for this critical feature."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

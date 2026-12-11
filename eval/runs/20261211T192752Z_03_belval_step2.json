@@ -1,0 +1,256 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 21631,
+    "output_tokens": 7165
+  },
+  "latency_s": 43.88,
+  "calls": 5,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned",
+    "Q8: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned",
+    "Q8: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format/unit: None is not of type 'string'",
+        "questions/2/answer_format/unit: None is not of type 'string'",
+        "questions/5/answer_format/unit: None is not of type 'string'",
+        "questions/6/answer_format/unit: None is not of type 'string'"
+      ],
+      "attempts": 2
+    },
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format/unit: '' should be non-empty",
+        "questions/1/answer_format/unit: '' should be non-empty",
+        "questions/4/answer_format/unit: '' should be non-empty",
+        "questions/6/answer_format/unit: '' should be non-empty"
+      ],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and whether the vendor supports cloud migration?",
+        "missing_info": "software version, cloud support",
+        "why_it_matters": "To determine migration feasibility and compatibility.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The software version and cloud support were not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls received over one week?",
+        "missing_info": "number of driver calls",
+        "why_it_matters": "To accurately size the chatbot and ensure it can handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An estimate of 100 calls per week.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The number of driver calls was described as 'a lot' but not quantified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify the acceptable data loss and recovery time (RPO and RTO) for the system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "To design an appropriate backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 0 hours"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Zero data loss is impractical and was not quantified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current IT budget, or a range you are comfortable with for this project?",
+        "missing_info": "budget amount",
+        "why_it_matters": "To align the solution with the company's financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "No specific budget provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget was described as 'as cheap as possible' without specifics."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the contact information for the local IT company that supports your current systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "To coordinate the migration and ensure smooth transition.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Contact information is unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L15",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The contact information for the IT company was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Are there any specific compliance or security requirements for storing customer data locally?",
+        "missing_info": "compliance and security requirements",
+        "why_it_matters": "To ensure the solution meets all necessary regulations and standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific compliance or security requirements provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Compliance and security were not discussed in detail."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the expected response time for the chatbot during peak usage times?",
+        "missing_info": "response time",
+        "why_it_matters": "To ensure the chatbot meets user expectations and performs efficiently.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A response time of 5 seconds.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R4"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Response time was not specified."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

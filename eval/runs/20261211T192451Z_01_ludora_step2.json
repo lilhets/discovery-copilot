@@ -1,0 +1,162 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3914,
+    "output_tokens": 978
+  },
+  "latency_s": 9.53,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the website during peak traffic times, especially during sales events like Black Friday?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the appropriate backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11",
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the importance of uptime during peak times but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact method the ERP in Lyon exposes its data for stock synchronization (e.g., API, file transfer)?",
+        "missing_info": "ERP data exposure method",
+        "why_it_matters": "Determines the integration approach and technology stack needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exposure",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned an API but was unsure and needed to check with Marc."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the target availability percentage for the website, especially during sales events?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "Guides the selection of cloud services and architecture for high availability.",
+        "answer_format": {
+          "type": "number",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned high availability but did not provide a specific percentage."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the expected growth rate of the 2 terabytes of high-resolution product images?",
+        "missing_info": "Growth rate of product images",
+        "why_it_matters": "Helps in planning storage solutions and scaling.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB per season"
+        },
+        "assumption": "500 GB per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned growth every season but did not provide a specific rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify who will be responsible for operating and managing the solution post-migration?",
+        "missing_info": "Operation responsibility",
+        "why_it_matters": "Determines the level of managed services needed and ongoing support requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Managed by Ludora's tech team",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned wanting to reduce server management tasks but did not specify who would operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

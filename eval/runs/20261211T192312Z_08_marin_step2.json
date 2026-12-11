@@ -1,0 +1,127 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7230,
+    "output_tokens": 1592
+  },
+  "latency_s": 9.55,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a specific target for page load time on mobile devices during peak traffic?",
+        "missing_info": "specific page load time target",
+        "why_it_matters": "This will guide the optimization efforts and technology choices to ensure the site meets user expectations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load time on mobile devices during peak traffic.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned faster than today but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products are currently in your WooCommerce store, and what is the approximate size of your media library in terms of number of files and total storage?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "This information is crucial for estimating the storage and computational requirements of the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "An average-sized WooCommerce store with a typical media library.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide specific numbers for products or media library size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the maximum number of orders you expect to process per delivery slot during peak times, such as the days leading up to Valentine's Day or Mother's Day?",
+        "missing_info": "maximum orders per delivery slot at peak",
+        "why_it_matters": "This will help determine the necessary capacity for handling peak loads and ensuring smooth operations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "An average of 50 orders per delivery slot during peak times.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer agreed to send last year's Valentine's Day statistics, which may include this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the expected growth rate of your customer base and traffic over the next year?",
+        "missing_info": "expected growth rate",
+        "why_it_matters": "Understanding growth projections will influence the scalability and future-proofing of the solution.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "A moderate growth rate of 10-20% per year.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not provide specific growth projections."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json"
+}

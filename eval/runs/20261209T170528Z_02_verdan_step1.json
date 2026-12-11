@@ -1,0 +1,184 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v2",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2232,
+    "output_tokens": 1445
+  },
+  "latency_s": 7.61,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must collect sensor data from CNC machines.",
+        "evidence_quote": "The machines already have sensors, temperature, vibration, spindle load, but the data stays on each machine controller.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must analyze sensor data to predict machine failures.",
+        "evidence_quote": "If we could predict a failure a few days before it happens, we would schedule maintenance between batches.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must alert maintenance teams when a machine failure is predicted.",
+        "evidence_quote": "The main functions would be collecting that data, analyzing it, and alerting the maintenance teams?",
+        "confidence": {
+          "level": "high",
+          "reason": "Confirmed by Nathalie."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide dashboards for each plant and one for the whole group.",
+        "evidence_quote": "And a dashboard per plant and one for the whole group, so I can compare the plants.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically stop the spindle if vibration exceeds a threshold.",
+        "evidence_quote": "On some machines we want to stop the spindle automatically if the vibration goes above a threshold.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The automatic safety stop must react in under 10 milliseconds.",
+        "evidence_quote": "That has to react in under 10 milliseconds",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The automatic safety stop must work even if the internet connection is down.",
+        "evidence_quote": "it has to work even if the internet connection is down",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must retain sensor data for at least two years.",
+        "evidence_quote": "The data scientists we're working with say they need at least two years of history to train the models properly.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the sites.",
+        "evidence_quote": "Technical drawings and machining programs for our defense customers must never leave our sites.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All other data must stay in France.",
+        "evidence_quote": "For everything else, the data must stay in France.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must support about 50 internal users.",
+        "evidence_quote": "The maintenance teams in each plant, about 40 people in total, plus the plant managers and me. So maybe 50 users, all internal.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support around 400 machines across three plants.",
+        "evidence_quote": "Around 400 across the three plants.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot on 20 machines in the Bourges plant must be deployed within six months.",
+        "evidence_quote": "A pilot on 20 machines in the Bourges plant within six months.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must integrate with the SAP ERP and the MES.",
+        "evidence_quote": "The SAP ERP, to create maintenance work orders automatically, and the MES, to know which batch is running on which machine.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must use Active Directory for user authentication.",
+        "evidence_quote": "Active Directory, on-premises. I don't want a separate set of accounts for this project.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

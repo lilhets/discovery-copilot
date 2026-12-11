@@ -1,0 +1,147 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The solution must support SAP ECC 6.0 with an Oracle database.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "SAP must have no more than one hour of downtime during month-end closing.",
+    "gold": "At most one hour of SAP downtime during month-end closing (first three working days of each month)."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.49,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The solution must allow for at most 15 minutes of data loss and a 4-hour restart target for SAP.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours."
+  },
+  "R4": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L15"
+    ],
+    "predicted": "The solution must maintain the current response time for SAP over the MPLS network.",
+    "gold": "Plants reach SAP over the MPLS (200 Mbps per plant); response time for label printing must not get worse."
+  },
+  "R5": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "SAP must integrate with around forty other systems, including warehouse management, EDI with big customers, banks, and payroll provider.",
+    "gold": "Keep SAP's interfaces working: warehouse management, EDI with customers, banks, payroll provider (about forty)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The solution must support two Active Directory domains.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project."
+  },
+  "R7": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The solution must hold 30 terabytes of file shares.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project.",
+    "reviewed": true
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "The solution must support about fifteen SQL Server databases, most under 100 gigabytes.",
+    "gold": "Move about fifteen SQL Server databases for business applications, mostly under 100 GB."
+  },
+  "R9": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L25"
+    ],
+    "predicted": "The solution must support reusing existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server.",
+    "gold": "Reuse existing Windows Server and SQL Server licences (Enterprise Agreements with Software Assurance)."
+  },
+  "R10": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L31"
+    ],
+    "predicted": "All data must be stored within the European Union.",
+    "gold": "Data must stay in the European Union (audited by defence-sector customers)."
+  },
+  "R11": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.59,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "The solution must support encryption of data at rest, administrator access with multi-factor authentication, and provide audit logs.",
+    "gold": "Encryption at rest, MFA for administrators, and audit logs that can be given to an auditor."
+  },
+  "R12": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The total running cost of the solution must not exceed 1.9 million euros a year.",
+    "gold": "Running cost no higher than today's 1.9 million EUR a year for the data center."
+  },
+  "R13": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "The migration must be completed by the end of August, with SAP moving in a quiet period, avoiding month-end closing and December.",
+    "gold": "Out of the Lyon data center by the end of August (lease ends in September); SAP moved in a quiet period, not at month end or in December."
+  }
+}

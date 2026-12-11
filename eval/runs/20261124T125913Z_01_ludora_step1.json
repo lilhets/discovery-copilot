@@ -1,0 +1,102 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v1",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2078,
+    "output_tokens": 695
+  },
+  "latency_s": 4.27,
+  "valid": false,
+  "errors": [
+    "R2: evidence_quote not found verbatim in transcript",
+    "R3: evidence_quote not found verbatim in transcript",
+    "R4: evidence_quote not found verbatim in transcript",
+    "R5: evidence_quote not found verbatim in transcript",
+    "R6: evidence_quote not found verbatim in transcript"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The website must remain available during peak sales events, such as Black Friday.",
+        "evidence_quote": "The site cannot go down during the sales.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Hugo"
+        }
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Product pages must load in under two seconds, especially on mobile devices.",
+        "evidence_quote": "Product pages to load in under two seconds.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Hugo"
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "data",
+        "statement": "Customer data must be stored within the EU to comply with GDPR regulations.",
+        "evidence_quote": "Customer data has to stay in the EU.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Claire"
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Stock information must be updated in near real-time to prevent out-of-stock sales.",
+        "evidence_quote": "We'd want the stock to be closer to real time.",
+        "confidence": {
+          "level": "medium",
+          "reason": "the exact method of achieving near real-time updates is not specified"
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new architecture must be live before the next Black Friday, with an ideal target of September the following year.",
+        "evidence_quote": "Before next Black Friday, for sure. Ideally we want it live by September next year.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Hugo"
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The average monthly cost should be around 3,000 euros, with some flexibility during peak times.",
+        "evidence_quote": "Today we pay around 3,000 euros a month for the hosting... but something in the same range on average would be good.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Claire"
+        }
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The existing PHP application must be migrated rather than rewritten.",
+        "evidence_quote": "We can't rewrite everything before September, we don't have the people for that.",
+        "confidence": {
+          "level": "high",
+          "reason": "explicitly stated by Claire"
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt"
+}

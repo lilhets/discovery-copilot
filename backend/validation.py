@@ -50,3 +50,24 @@ def validate_requirements(data, lines):
             cited = ", ".join(r["evidence_lines"])
             errors.append(f"{r['id']}: cites only presales lines ({cited}), no customer line")
     return errors
+
+
+def validate_questions(data, lines, requirement_ids):
+    """Step 2 checks: JSON schema, unique IDs, known requirement IDs, existing lines."""
+    schema = json.loads((SCHEMAS_DIR / "questions.schema.json").read_text())
+    validator = Draft202012Validator(schema, registry=_registry())
+    errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
+    if errors:
+        return errors
+    ids = [q["id"] for q in data["questions"]]
+    duplicates = sorted({i for i in ids if ids.count(i) > 1})
+    if duplicates:
+        errors.append(f"duplicate ids: {', '.join(duplicates)}")
+    for q in data["questions"]:
+        for rid in q["requirement_ids"]:
+            if rid not in requirement_ids:
+                errors.append(f"{q['id']}: requirement {rid} does not exist")
+        for line_id in q.get("evidence_lines", []):
+            if line_id not in lines:
+                errors.append(f"{q['id']}: {line_id} does not exist in the transcript")
+    return errors

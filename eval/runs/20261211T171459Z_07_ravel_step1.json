@@ -1,0 +1,191 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v6",
+  "config": {
+    "prompt_version": "step1_requirements.v6",
+    "structured_output": false,
+    "retry": false,
+    "samples": 1,
+    "temperature": 0.0
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2382,
+    "output_tokens": 1085
+  },
+  "latency_s": 5.28,
+  "calls": 1,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "SAP ECC 6.0 must be moved to the cloud with the least change possible, maintaining the same version and Oracle database if possible.",
+        "evidence_lines": [
+          "L4",
+          "L6",
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine and Hakim explicitly state the need to move SAP ECC with minimal changes."
+        },
+        "evidence_quote": "Olivier: Two big blocks. SAP ECC 6.0, our ERP, on an Oracle database. And around 180 Windows servers on VMware: file servers, our Active Directory, a few SQL Server databases for business applications, the print servers, and so on. / Hakim: The database is about 4 terabytes. Around 1,200 named users, about 400 connected at the same time on a normal day. It runs finance, purchasing, production planning and logistics for our six plants. / Christine: As it is. S/4HANA is a separate program, we'll start it in two or three years. For this project we move ECC with the least change possible. Same version, same Oracle database if we can."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "SAP must have no more than one hour of downtime during the first three working days of each month for month-end closing.",
+        "evidence_lines": [
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Hakim explicitly states the critical nature of SAP availability during month-end closing."
+        },
+        "evidence_quote": "Hakim: Very. Month-end closing is the worst moment, the first three working days of each month. If SAP is down then, finance can't close. During those days we can't accept more than one hour of downtime."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "SAP must be recoverable with at most 15 minutes of data loss and a restart within 4 hours in the cloud.",
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine explicitly states the current disaster recovery targets."
+        },
+        "evidence_quote": "Christine: Today we have a secondary site in Grenoble. Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours. We want at least the same in the cloud."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "integration",
+        "statement": "SAP must exchange data with around forty interfaces, including warehouse management systems, EDI with big customers, banks, and payroll providers.",
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Hakim provides an approximate number of interfaces but does not list them all."
+        },
+        "evidence_quote": "Hakim: A lot. The warehouse management system, EDI with our big customers, the banks, the payroll provider. I'd say around forty interfaces, but I don't have a complete list."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Two Active Directory domains must be kept as they are, with no immediate plans for merging.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Olivier explicitly states the need to keep the domains separate."
+        },
+        "evidence_quote": "Olivier: We have two Active Directory domains, one from an old acquisition. We want to keep them as they are for now, merging them is another project. The file servers hold about 30 terabytes. People in the plants use them every day."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "File servers must hold about 30 terabytes of data, which is used daily by people in the plants.",
+        "evidence_lines": [
+          "L21",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Olivier provides the data volume and usage details."
+        },
+        "evidence_quote": "Olivier: We have two Active Directory domains, one from an old acquisition. We want to keep them as they are for now, merging them is another project. The file servers hold about 30 terabytes. People in the plants use them every day. / Presales: And the SQL Server databases?"
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The migration must reuse existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server.",
+        "evidence_lines": [
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Olivier explicitly states the preference to reuse existing licenses."
+        },
+        "evidence_quote": "Olivier: We have Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server. We'd like to reuse those licences rather than pay again."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "All data must be stored within the European Union due to customer audits.",
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine explicitly states the requirement for data location."
+        },
+        "evidence_quote": "Christine: In the European Union. We have customers in the defence supply chain who audit us on that."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Data must be encrypted at rest, and administrator access must be secured with multi-factor authentication, with logs available for auditors.",
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine explicitly states the security and compliance requirements."
+        },
+        "evidence_quote": "Christine: Encryption of data at rest, administrator access with multi-factor authentication, and logs we can hand to an auditor. Nothing exotic."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The total running cost of the cloud solution must not exceed 1.9 million euros per year.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine explicitly states the budget constraint."
+        },
+        "evidence_quote": "Christine: The data center costs us about 1.9 million euros a year, everything included: lease, power, hardware, maintenance. The board expects the cloud to cost no more than that once we've moved. The migration itself has its own budget, still being validated."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The migration must be completed by the end of August, with an ideal SAP move during a quiet period, avoiding month-end and December.",
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Christine explicitly states the timeline and ideal migration period."
+        },
+        "evidence_quote": "Christine: Everything must be out by the end of August, so we have a margin. Ideally SAP moves in a quiet period, so not at month end, and not in December."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt"
+}

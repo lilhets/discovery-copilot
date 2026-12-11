@@ -1,0 +1,225 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8878,
+    "output_tokens": 2716
+  },
+  "latency_s": 17.89,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q7: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format/unit: '' should be non-empty",
+        "questions/2/answer_format/unit: '' should be non-empty",
+        "questions/4/answer_format/unit: '' should be non-empty",
+        "questions/5/answer_format/unit: '' should be non-empty"
+      ],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "Software version and cloud support",
+        "why_it_matters": "Determines if the software can be migrated to the cloud and how.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls received over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "Needed for sizing the chatbot and understanding the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An estimate of 100 calls per week.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the number of calls."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify the acceptable data loss and recovery time for the system, considering the requirement for zero data loss?",
+        "missing_info": "Acceptable data loss and recovery time",
+        "why_it_matters": "Critical for designing the data storage and backup strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Up to 1 hour of data loss",
+            "Close to zero data loss"
+          ]
+        },
+        "assumption": "Close to zero data loss.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a vague answer about data loss tolerance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current IT cost that we can use as a reference for comparing the new solution's cost?",
+        "missing_info": "Current IT cost",
+        "why_it_matters": "Necessary for budgeting and cost comparison.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "No current IT cost provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a lack of specific current IT cost."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the contact information of the IT company that currently supports your systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Needed for potential collaboration or information gathering.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No IT company contact provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for the IT company's contact information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What are the specific security and compliance obligations that the system must adhere to, especially concerning data storage and handling?",
+        "missing_info": "Security and compliance obligations",
+        "why_it_matters": "Critical for designing a compliant and secure solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific security and compliance obligations provided.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the transcript, but is crucial for the design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the expected response time for the chatbot, and at what percentile should this be measured?",
+        "missing_info": "Response time and percentile",
+        "why_it_matters": "Necessary for performance tuning and user experience.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "90th percentile response time of 5 seconds.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the transcript, but is important for user satisfaction."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json",
+  "revalidated": "repaired offline with the updated repair code"
+}

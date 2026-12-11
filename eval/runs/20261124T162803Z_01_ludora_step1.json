@@ -1,0 +1,107 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v2",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2230,
+    "output_tokens": 833
+  },
+  "latency_s": 4.82,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The site must stay up during sales events, with minimal downtime.",
+        "evidence_quote": "The site cannot go down during the sales.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Product pages must load in under two seconds.",
+        "evidence_quote": "Product pages are slow when there are a lot of photos. We'd like product pages to load in under two seconds.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Customer data must remain within the EU.",
+        "evidence_quote": "For us the customer data has to stay in the EU. That's not negotiable.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle up to 400,000 visits per day during peak times.",
+        "evidence_quote": "During Black Friday or the winter sales it's more like ten times that. Something like 400,000 visits in a day.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "feature",
+        "statement": "Stock information must be near real-time.",
+        "evidence_quote": "Ideally yes, near real time.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the need but did not specify how to achieve it."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The average monthly cost should be around 3,000 euros.",
+        "evidence_quote": "Today we pay around 3,000 euros a month for the hosting. We know the cloud can cost more during the peaks, that's fine, but we don't want to end up paying double all year round. Something in the same range on average would be good.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system must be live by September of the next year.",
+        "evidence_quote": "Ideally we want it live by September next year, so we have a couple of months to test before the peak.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The existing PHP application must be migrated rather than rewritten.",
+        "evidence_quote": "We can't rewrite everything before September, we don't have the people for that.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt"
+}

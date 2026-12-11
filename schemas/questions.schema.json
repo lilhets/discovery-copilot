@@ -3,30 +3,98 @@
   "$id": "questions.schema.json",
   "title": "Step 2 output: clarifying questions",
   "type": "object",
-  "required": ["questions"],
+  "required": [
+    "questions"
+  ],
   "additionalProperties": false,
   "properties": {
     "questions": {
       "description": "Ranked by impact on the design, highest first.",
       "type": "array",
-      "items": { "$ref": "#/$defs/question" }
+      "items": {
+        "$ref": "#/$defs/question"
+      }
     }
   },
   "$defs": {
     "question": {
       "type": "object",
-      "required": ["id", "question", "missing_info", "why_it_matters", "priority", "blocking", "requirement_ids", "status", "confidence"],
+      "required": [
+        "id",
+        "question",
+        "missing_info",
+        "why_it_matters",
+        "answer_format",
+        "assumption",
+        "priority",
+        "blocking",
+        "requirement_ids",
+        "status",
+        "confidence"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/question_id" },
+        "id": {
+          "$ref": "common.schema.json#/$defs/question_id"
+        },
         "question": {
           "description": "The question as it would be asked to the customer.",
           "type": "string",
           "minLength": 1
         },
-        "missing_info": { "type": "string", "minLength": 1 },
-        "why_it_matters": { "type": "string", "minLength": 1 },
-        "priority": { "enum": ["high", "medium", "low"] },
+        "missing_info": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_it_matters": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer_format": {
+          "description": "What kind of answer is expected, so the answer can be used directly for design.",
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "number",
+                "range",
+                "choice",
+                "yes_no",
+                "text"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1,
+              "description": "For number and range: users, GB, hours, EUR per month..."
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "For choice: the options offered to the customer."
+            }
+          }
+        },
+        "assumption": {
+          "description": "Working assumption the architecture uses until the customer answers (Option A, ADR 0002). Quantified when the answer is a number or a range.",
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
         "blocking": {
           "description": "True when the design cannot move forward without the answer.",
           "type": "boolean"
@@ -34,18 +102,51 @@
         "requirement_ids": {
           "description": "Requirements this question would clarify. Empty when the information is missing entirely.",
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/requirement_id" }
+          "items": {
+            "$ref": "common.schema.json#/$defs/requirement_id"
+          }
         },
-        "status": { "enum": ["open", "answered"] },
+        "evidence_lines": {
+          "description": "Transcript lines where the gap shows (a vague answer, an 'I don't know', two people disagreeing). Empty when the topic never came up.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/line_id"
+          }
+        },
+        "status": {
+          "enum": [
+            "open",
+            "answered"
+          ]
+        },
         "answered_in": {
           "description": "Version of the meeting where the question was answered.",
           "$ref": "common.schema.json#/$defs/version"
         },
-        "confidence": { "$ref": "common.schema.json#/$defs/confidence" }
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/confidence"
+        }
       },
-      "if": { "properties": { "status": { "const": "answered" } } },
-      "then": { "required": ["answered_in"] },
-      "else": { "not": { "required": ["answered_in"] } }
+      "if": {
+        "properties": {
+          "status": {
+            "const": "answered"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "answered_in"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "answered_in"
+          ]
+        }
+      }
     }
   }
 }

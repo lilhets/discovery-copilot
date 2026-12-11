@@ -1,0 +1,271 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 15375,
+    "output_tokens": 3842
+  },
+  "latency_s": 28.25,
+  "calls": 4,
+  "repairs": [
+    "Q1: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To clarify, how will the images be pulled from the PACS in each clinic? Is there an existing API or another method we should be aware of?",
+        "missing_info": "Method for pulling images from PACS",
+        "why_it_matters": "Determines integration method and potential need for custom development.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "There is an API available for pulling images.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "PACS model and API documentation have been requested but not yet provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the acceptable data loss (RPO) and recovery time (RTO) for the patient portal? If the portal goes down, how quickly do you need it back up and how much data can be lost?",
+        "missing_info": "RPO and RTO for the portal",
+        "why_it_matters": "Influences the design of the backup and recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the portal can be down for a few hours at night, but does not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected budget for this project? Are there any constraints or preferences regarding the cost structure, such as a yearly cost per clinic?",
+        "missing_info": "Budget for the project",
+        "why_it_matters": "Influences technology choices and potential compromises on features or performance.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget is unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly states the budget is not decided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you specify the acceptable data loss and recovery time (RPO and RTO) for the patient portal, especially in case of system failures or disruptions?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the backup and recovery strategy, including whether a multi-zone or multi-region design is necessary.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "An RPO of 1 hour and an RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the portal can be down for a few hours, but does not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you provide a budget range or an expected yearly cost per clinic for the patient portal project?",
+        "missing_info": "budget",
+        "why_it_matters": "This will influence the choice of technologies, services, and the overall architecture of the solution.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year"
+        },
+        "assumption": "A budget of 5,000 to 10,000 EUR per clinic per year.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the budget is not decided and the board will want a yearly cost per clinic."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How are exam images currently pulled from the PACS in each clinic, and what are the technical details of this process?",
+        "missing_info": "PACS image retrieval",
+        "why_it_matters": "Understanding this process will help in integrating the portal with the existing PACS systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Images are retrieved via a standard API.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions sending PACS model and API documentation but does not detail the current process."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Could you clarify the expected traffic on the portal, including the number of concurrent users during peak times?",
+        "missing_info": "portal traffic",
+        "why_it_matters": "This information is crucial for sizing the infrastructure and ensuring the portal can handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "3,000 concurrent users during peak times.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions peaks on Monday mornings but does not specify the number of concurrent users."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the latency requirements for the portal, particularly for accessing exam images and booking appointments? What response time is acceptable for these operations?",
+        "missing_info": "Latency requirements for the portal",
+        "why_it_matters": "Influences the choice of technology and infrastructure to ensure a smooth user experience.",
+        "answer_format": {
+          "type": "range",
+          "unit": "milliseconds"
+        },
+        "assumption": "Latency is not a critical factor",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Latency was not discussed in the transcript, but it is a common requirement for user-facing applications."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "For the retention of exam images in the portal, can you confirm whether the portal itself needs to keep them for twenty years, or if it only needs to show what the PACS keeps?",
+        "missing_info": "Retention period for exam images in the portal",
+        "why_it_matters": "Determines the storage requirements and potential need for long-term data management solutions.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Twenty years",
+            "Only show what the PACS keeps"
+          ]
+        },
+        "assumption": "Retention period is twenty years",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates a need to check the retention requirement for the portal."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "What is the expected latency or response time for users when accessing the portal, especially for downloading prescriptions and exam results?",
+        "missing_info": "latency",
+        "why_it_matters": "This will influence the choice of hosting region, CDN usage, and other performance-related decisions.",
+        "answer_format": {
+          "type": "range",
+          "unit": "seconds"
+        },
+        "assumption": "A response time of 2 to 5 seconds.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not mention any specific latency or response time requirements."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

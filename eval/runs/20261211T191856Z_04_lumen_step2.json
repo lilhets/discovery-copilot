@@ -1,0 +1,127 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3627,
+    "output_tokens": 817
+  },
+  "latency_s": 8.03,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "Database and photos size",
+        "why_it_matters": "This information is crucial for determining the storage requirements and potential costs associated with the migration.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Assuming a database size of 10 GB and product photos size of 5 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned they would need to check the database size, indicating it was not readily available."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders can you afford to lose in case of a system failure, considering the effort required to rebuild them manually?",
+        "missing_info": "Acceptable data loss",
+        "why_it_matters": "This will help determine the appropriate backup and recovery strategies to implement.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "Assuming an acceptable data loss of 100 orders.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned they could not provide a number at the moment, indicating a need for clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is your expected traffic volume in Belgium and Switzerland after the launch?",
+        "missing_info": "Expected traffic in new countries",
+        "why_it_matters": "This information is necessary to ensure the platform can handle the increased traffic and provide a seamless experience for customers in the new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Assuming an additional 5,000 visitors per day in each country.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer mentioned launching in Belgium and Switzerland next year, but did not provide specific traffic expectations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget for the migration project, or at least a range you are comfortable with?",
+        "missing_info": "Budget",
+        "why_it_matters": "This will help determine the feasibility of the project and guide the selection of appropriate technologies and services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a budget range of 50,000 to 100,000 EUR.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned they were still working on the budget with their CEO, indicating a need for clarification."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

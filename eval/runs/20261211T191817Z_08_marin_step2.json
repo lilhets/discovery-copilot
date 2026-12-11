@@ -1,0 +1,135 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6646,
+    "output_tokens": 1309
+  },
+  "latency_s": 11.37,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format was a sentence, set to text",
+    "Q2: answer_format was a sentence, set to text",
+    "Q3: answer_format was a sentence, set to text",
+    "Q4: answer_format was a sentence, set to text"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format: 'a specific time in seconds or milliseconds' is not of type 'object'",
+        "questions/1/answer_format: 'numeric values for products and media library size' is not of type 'object'",
+        "questions/2/answer_format: 'a numeric value for orders per slot' is not of type 'object'",
+        "questions/3/answer_format: 'a list of specific requirements or regulations' is not of type 'object'"
+      ],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a more specific target for page load times on mobile devices, especially during peak times?",
+        "missing_info": "specific page load time target",
+        "why_it_matters": "This will help determine the necessary performance optimizations and infrastructure.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current vague target ('faster than today') is not sufficient for design."
+        },
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The customer will provide a realistic and measurable target for page load times.",
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products do you currently have in your WooCommerce store, and what is the approximate size of your media library?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "This information is crucial for scaling the infrastructure and estimating storage needs.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The number of products and media library size directly impact infrastructure scaling."
+        },
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The customer will provide accurate and up-to-date numbers for products and media library size.",
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many orders do you typically take per delivery slot at peak times, such as the days leading up to Valentine's Day?",
+        "missing_info": "orders per delivery slot at peak",
+        "why_it_matters": "This will help in designing the system to handle peak load efficiently.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Understanding peak order volume per slot is essential for system design."
+        },
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The customer will provide a realistic estimate of orders per delivery slot at peak times.",
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any specific security or compliance requirements beyond storing customer data in France or Europe that we should be aware of?",
+        "missing_info": "additional security or compliance requirements",
+        "why_it_matters": "This will ensure the solution meets all necessary regulations and security standards.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Additional security or compliance requirements could impact the architecture."
+        },
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The customer will provide any additional security or compliance requirements they are aware of.",
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json",
+  "revalidated": "repaired offline with the updated repair code"
+}

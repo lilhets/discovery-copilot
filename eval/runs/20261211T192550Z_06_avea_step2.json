@@ -1,0 +1,128 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3555,
+    "output_tokens": 786
+  },
+  "latency_s": 6.2,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws?",
+        "missing_info": "Exact retention period for exam images in the portal",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of 20 years, as per French medical records retention laws.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact retention period for exam images within the portal is not explicitly confirmed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimated budget or range for the yearly cost per clinic for the portal?",
+        "missing_info": "Yearly cost per clinic for the portal",
+        "why_it_matters": "This will help in planning the financial aspects of the project and ensuring it aligns with the organization's budget.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "No specific budget provided, assuming a reasonable estimate based on similar projects.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget for the portal is not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the expected traffic and usage patterns for the portal, especially during peak times?",
+        "missing_info": "Expected traffic and usage patterns for the portal",
+        "why_it_matters": "This will help in designing the portal to handle the expected load and ensure optimal performance.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming typical usage patterns based on similar healthcare portals.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The expected traffic and usage patterns for the portal are not explicitly detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on how images are pulled from the PACS in each clinic, including any specific requirements or constraints?",
+        "missing_info": "Details on pulling images from the PACS",
+        "why_it_matters": "This will help in designing the integration between the portal and the PACS systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming standard API-based integration with the PACS systems.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The details on pulling images from the PACS are not explicitly provided."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

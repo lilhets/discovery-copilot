@@ -1,0 +1,201 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": false,
+    "samples": 3,
+    "temperature": 0.5
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6168,
+    "output_tokens": 3635
+  },
+  "latency_s": 24.26,
+  "calls": 3,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must handle the current functionality of the site, including choosing a bouquet, picking a delivery date and a two-hour delivery slot, paying, and tracking the delivery.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Emma: They choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery. The slot booking is important, each slot has a limited number of deliveries."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the local courier company's API for delivery status updates.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Lucas: Through a local courier company. The site sends them each order through their API, and they send back the delivery status."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must use the payment provider's hosted page for processing payments, ensuring card numbers are not seen by the customer.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Emma: Through our payment provider's hosted page. We never see the card numbers."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle normal daily traffic of about 1,500 visitors and peak traffic of around 30,000 visitors concentrated over three or four days before Valentine's Day and Mother's Day.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Emma: A normal day is about 1,500 visitors. Valentine's Day and Mother's Day are around twenty times that, concentrated over three or four days before each date."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Pages must load faster than the current four or five seconds at peak times, especially on mobile devices.",
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer desires faster load times but did not provide a specific target."
+        },
+        "evidence_quote": "Emma: A Valentine's Day without a crash, and pages that load fast on mobile. Most of our customers order from their phone, often at the last minute. / Emma: Not really. Faster than today. Today the product pages take four or five seconds at peak."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must ensure high availability, especially during the three days before Valentine's Day or Mother's Day, as downtime during these periods is considered a disaster.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Lucas: We lose a few orders. Not great, but survivable. During the three days before Valentine's Day or Mother's Day, it's a disaster."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store about 25,000 customer accounts with personal data, including names, addresses, phone numbers, and personal messages, and this data must be stored in France or at least in Europe.",
+        "evidence_lines": [
+          "L14",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Emma: About 25,000 customer accounts. Names, addresses, phone numbers, and the messages people write on the cards, which can be quite personal. / Lucas: We'd like it in France or at least in Europe. Our customers are all in France."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system will be operated by a non-technical manager and a freelancer with knowledge of WordPress, PHP, and some server work. Neither has cloud experience.",
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Presales: Who would look after the site? / Lucas: Emma and our freelancer. Emma isn't technical. The freelancer knows WordPress, PHP and a little bit of server work. Nobody knows the cloud."
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must keep WordPress and WooCommerce as the current setup, including all products and plugins, to avoid rebuilding the shop.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Emma: Yes. The team knows how to use the back office, and all our products and plugins are in it. We don't want to rebuild the shop."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for the system is about 400 euros a month, with potential increases during peak times.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Lucas: We pay 30 euros a month today. I could go up to about 400 euros a month, more during the peaks if it's really needed."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system must be ready before the next Valentine's Day, with at least two weeks of testing before, targeting mid-January at the latest.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Lucas: It has to be ready before the next Valentine's Day, with at least two weeks of testing before. So mid-January at the latest."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt"
+}

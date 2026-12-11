@@ -1,0 +1,177 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3065,
+    "output_tokens": 1055
+  },
+  "latency_s": 8.15,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the exact functionalities you want in the customer app, such as viewing project updates, making payments, or scheduling appointments?",
+        "missing_info": "customer app features",
+        "why_it_matters": "The design of the customer app depends on its features.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing of project updates.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer was vague about the app's functionalities."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the current data volume on your server, or the disk size?",
+        "missing_info": "data volume",
+        "why_it_matters": "Data volume is crucial for sizing the cloud storage.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "1 TB of data.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer admitted not knowing the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is your current annual expenditure on computers, including the IT guy's invoices?",
+        "missing_info": "current computer budget",
+        "why_it_matters": "The budget constraint affects the solution's cost.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "1000 EUR annual expenditure.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer was unsure about the exact current expenditure."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you clarify what you mean by 'not on an American server'? Are you looking for a specific cloud region or compliance with certain data protection laws?",
+        "missing_info": "data storage compliance",
+        "why_it_matters": "This affects the choice of cloud provider and region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Compliance with GDPR.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer was vague about the data storage requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is your acceptable data loss (RPO) and recovery time (RTO) for the office systems?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "RPO and RTO determine the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Who will be responsible for operating and maintaining the new cloud-based solution?",
+        "missing_info": "solution operator",
+        "why_it_matters": "This affects the support and maintenance plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "External IT support.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

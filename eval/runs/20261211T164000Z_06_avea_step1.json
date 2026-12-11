@@ -1,0 +1,178 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 1146
+  },
+  "latency_s": 7.82,
+  "valid": false,
+  "errors": [
+    "requirements/6/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']",
+    "requirements/7/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal should allow patients to book and move their appointments.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal should allow patients to download their prescriptions and exam results.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal should allow referring doctors to see the exam images of the patients they referred.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The patient portal must use the interface of the current online booking provider for appointment handling.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The patient portal must read prescriptions and results from the patient record software API.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The hosting of the patient portal must be done by a provider certified HDS (Hebergeur de Donnees de Sante) and the data must stay in France.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer as a legal obligation."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "security",
+        "statement": "Patients must log in with two-factor authentication.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "security",
+        "statement": "Every access to a patient's data must be logged, including who accessed what and when, and these logs must be kept for at least six months.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Referring doctors should only see the images of the patients they referred and only for the duration of the care episode.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The patient portal should be able to handle up to 30,000 patients a year, with peaks on Monday mornings.",
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The clinics must keep working even if the internet is down, meaning the imaging and consultations cannot depend on the portal.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot of the patient portal should be launched in two clinics by June, with the full rollout across all nine clinics by the end of the year.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt"
+}

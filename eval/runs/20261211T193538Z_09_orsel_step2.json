@@ -1,0 +1,149 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7955,
+    "output_tokens": 1815
+  },
+  "latency_s": 11.91,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Data will be kept for five years.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How fresh does the e-commerce data need to be in the dashboards?",
+        "missing_info": "Data freshness requirement for e-commerce",
+        "why_it_matters": "Affects the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within an hour)",
+            "Daily"
+          ]
+        },
+        "assumption": "Daily updates will suffice.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The presales engineer noted this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you describe the network link to the server room where the SQL Server database is located?",
+        "missing_info": "Network link details to SQL Server",
+        "why_it_matters": "Impacts data transfer speed and reliability, which are critical for timely dashboard updates.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network link is reliable and has sufficient bandwidth.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The presales engineer noted this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the budget of 15,000 euros per month includes all costs, such as licensing, maintenance, and support?",
+        "missing_info": "Budget details",
+        "why_it_matters": "Ensures the proposed solution fits within the approved budget.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "The budget includes all costs.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The budget was mentioned, but the inclusion of all costs was not explicitly confirmed."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

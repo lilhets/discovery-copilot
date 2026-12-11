@@ -1,0 +1,162 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3065,
+    "output_tokens": 963
+  },
+  "latency_s": 5.71,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the exact functionalities you expect in the customer app, such as viewing project updates, making payments, or scheduling appointments?",
+        "missing_info": "customer app features",
+        "why_it_matters": "To design the app correctly.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing of project updates.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer was vague about the app's functionalities."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the current data volume on your server, or confirm the disk size once you have it from the IT guy?",
+        "missing_info": "data volume",
+        "why_it_matters": "To size the cloud storage correctly.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "1 TB of data.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer does not know the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify what you currently spend on computers annually, or send last year's invoices as discussed?",
+        "missing_info": "current computer expenditure",
+        "why_it_matters": "To set a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "500 EUR annually.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer does not know the exact current expenditure."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the requirement that kitchen designs should not be hosted on an American server, could you specify the acceptable cloud regions or countries for data storage?",
+        "missing_info": "acceptable cloud regions",
+        "why_it_matters": "To choose the right cloud provider and region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "EU cloud regions.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer was vague about the acceptable cloud regions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is your acceptable data loss (RPO) and recovery time (RTO) for the quotes and customer files, considering you mentioned redoing quotes from a lost day would be painful but not catastrophic?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "To design the backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour",
+            "Other"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

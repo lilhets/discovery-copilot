@@ -1,0 +1,138 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 862
+  },
+  "latency_s": 6.65,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the size of your MySQL database and the volume of product photos stored on your servers?",
+        "missing_info": "Database and photos size",
+        "why_it_matters": "To determine the storage requirements and potential migration challenges.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Database size of 10 GB and photos volume of 5 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The size of the database and photos is critical for storage planning and migration strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders could you afford to lose in case of a system failure, and what is your target recovery time objective (RTO)?",
+        "missing_info": "Acceptable data loss and RTO",
+        "why_it_matters": "To design an appropriate backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Lose up to 1 hour of orders, RTO of 4 hours",
+            "Lose up to 1 day of orders, RTO of 24 hours",
+            "No data loss acceptable, RTO of 1 hour"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The RPO and RTO are crucial for determining the disaster recovery plan and infrastructure requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What traffic volume do you expect from Belgium and Switzerland after the launch?",
+        "missing_info": "Expected traffic in new countries",
+        "why_it_matters": "To ensure the platform can scale to accommodate new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors per day"
+        },
+        "assumption": "5,000 visitors per day from each new country.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The expected traffic in new countries is important for capacity planning and scaling the platform."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a budget range for the project, and what is your current hosting cost for comparison?",
+        "missing_info": "Budget and current cost",
+        "why_it_matters": "To align the solution with the customer's financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget of 5,000 to 10,000 EUR per month.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget is essential for proposing a cost-effective solution and gaining approval from the CEO."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

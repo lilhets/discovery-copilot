@@ -1,0 +1,103 @@
+{
+  "R1": {
+    "similarity": 0.4,
+    "shared_lines": [
+      "L7"
+    ],
+    "predicted": "Implement a chatbot to answer drivers' recurring questions.",
+    "gold": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R2": {
+    "similarity": 0.54,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The chatbot will be used by approximately 80 drivers and 15 office staff members.",
+    "gold": "About 80 drivers using the chatbot and about 15 office staff.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R3": {
+    "similarity": 0.48,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "The system must handle high usage during the early morning hours (5 to 8 AM).",
+    "gold": "Peak usage early morning, 5 am to 8 am.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R4": {
+    "similarity": 0.35,
+    "shared_lines": [
+      "L25",
+      "L27"
+    ],
+    "predicted": "The system must be available during the critical morning departures period.",
+    "gold": "Availability: the CEO says it must always work; the office manager says only the morning departures matter and nobody uses it at night.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R5": {
+    "similarity": 0.59,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "The system must handle customer addresses, delivery details, driver information, and accounting data.",
+    "gold": "Handles customer addresses, delivery details, driver information and accounting data, including personal data.",
+    "gold_ids": [
+      "R12"
+    ]
+  },
+  "R6": {
+    "similarity": 0.31,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "All data must be stored locally within the company's offices.",
+    "gold": "Data must stay in the company's offices; conflicts with removing the on-premises server (R2).",
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R7": {
+    "similarity": 0.34,
+    "shared_lines": [
+      "L39"
+    ],
+    "predicted": "The solution will be managed day-to-day by Martine and the IT company when needed.",
+    "gold": "Operated by a non-technical office manager with occasional help from a local IT company.",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R8": {
+    "similarity": 0.41,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The project should be completed as soon as possible, with a potential deadline related to the server warranty ending in June.",
+    "gold": "Server warranty ends in June (to be confirmed), a natural deadline for the migration.",
+    "gold_ids": [
+      "R8"
+    ]
+  },
+  "R9": {
+    "similarity": 0.36,
+    "shared_lines": [
+      "L31",
+      "L45"
+    ],
+    "predicted": "The solution should be as cost-effective as possible.",
+    "gold": "As cheap as possible; no budget envelope or figure given.",
+    "gold_ids": [
+      "R10"
+    ]
+  }
+}

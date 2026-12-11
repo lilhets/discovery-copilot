@@ -1,0 +1,98 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v2",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2072,
+    "output_tokens": 714
+  },
+  "latency_s": 4.8,
+  "valid": false,
+  "errors": [
+    "R3: evidence_quote not found verbatim in transcript"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must include a chatbot to answer drivers' recurring questions.",
+        "evidence_quote": "If they could ask a chatbot on their phone, it would free up a lot of our time.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Martine."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must replace the current on-premises server with a cloud-based solution.",
+        "evidence_quote": "Everyone is going to the cloud, and we're still running on a server in a cupboard. And I want AI. Our competitors are starting to use it, I don't want to be left behind.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Gérard."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must be available 24/7, with a focus on the morning departures from 5 to 8.",
+        "evidence_quote": "It has to work all the time. The mornings are what matters.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Gérard and Martine."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must ensure zero data loss at all times.",
+        "evidence_quote": "We cannot lose any data. Ever.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Gérard."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store all data within the company's offices.",
+        "evidence_quote": "Our data must stay here, in our offices. I don't want our customer data sitting somewhere I don't control.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Gérard."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The solution must be as cost-effective as possible.",
+        "evidence_quote": "As cheap as possible. Send me a proposal and we'll see.",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Gérard."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The transition to the new system should be completed before the server warranty ends in June.",
+        "evidence_quote": "The server warranty ends in June, I think.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact date is not confirmed."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt"
+}

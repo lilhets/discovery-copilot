@@ -1,0 +1,129 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8353,
+    "output_tokens": 1538
+  },
+  "latency_s": 12.7,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the data volume produced by each machine per day, or the size of one sensor reading?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This information is crucial for designing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "An average data volume of 1 GB per machine per day.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly identified this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Has the legal team confirmed whether sensor data can be stored and processed outside the sites, as long as it doesn't reveal which part is being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine where the data can be stored and processed, impacting the architecture design.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Sensor data can be stored and processed outside the sites.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly identified this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How long can the dashboards be unavailable without causing significant issues?",
+        "missing_info": "dashboard downtime tolerance",
+        "why_it_matters": "This will influence the design of the dashboard system's availability and redundancy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "Dashboards can be down for up to 1 hour without significant issues.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The answer was vague and needs clarification for accurate design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the budget envelope you have in mind for the pilot project?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will constrain the technology choices and the scope of the pilot project.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of 50,000 EUR for the pilot project.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly identified this as an open question."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

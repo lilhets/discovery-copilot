@@ -1,0 +1,156 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9138,
+    "output_tokens": 1989
+  },
+  "latency_s": 12.96,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the database size and the total volume of product photos currently stored?",
+        "missing_info": "Database size and photo volume",
+        "why_it_matters": "This information is crucial for sizing the storage and determining the migration strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Database size of 100 GB and photo volume of 50 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for this information but it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders can the business afford to lose in case of a failure, and what is the acceptable recovery time objective (RTO) for restoring the system?",
+        "missing_info": "Acceptable data loss and RTO",
+        "why_it_matters": "This will determine the disaster recovery strategy and the level of redundancy needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows uncertainty about acceptable data loss and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected traffic volume from the new markets in Belgium and Switzerland?",
+        "missing_info": "Traffic volume from new markets",
+        "why_it_matters": "This is necessary for scaling the platform to handle the increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Traffic from new markets will be similar to current traffic.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions new markets but does not provide traffic estimates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a budget range for the project, and what is the current cost of hosting the site with the existing provider?",
+        "missing_info": "Budget and current hosting cost",
+        "why_it_matters": "This will help in proposing a cost-effective solution and obtaining budget approval.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget of 5,000 to 10,000 EUR per month.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget is still being worked on."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How does the payment provider expose its data, and can it move to the cloud or must it stay where it is?",
+        "missing_info": "Payment provider data exposure and cloud compatibility",
+        "why_it_matters": "This will affect the integration strategy and the overall architecture.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Payment provider uses API and can move to the cloud.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R8",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L14",
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not specify how the payment provider exposes its data or its cloud compatibility."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

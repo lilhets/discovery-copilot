@@ -1,0 +1,163 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2056,
+    "output_tokens": 891
+  },
+  "latency_s": 4.07,
+  "calls": 1,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "availability",
+        "statement": "The site must not crash on the busiest days of the year, such as Valentine's Day and Mother's Day.",
+        "evidence_lines": [
+          "L2",
+          "L20",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Lucas and Emma."
+        },
+        "evidence_quote": "Lucas: With the problem. Last Valentine's Day the site crashed twice. On the busiest day of the year for a florist. / Emma: A Valentine's Day without a crash, and pages that load fast on mobile. Most of our customers order from their phone, often at the last minute. / Lucas: We lose a few orders. Not great, but survivable. During the three days before Valentine's Day or Mother's Day, it's a disaster."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The site must handle up to twenty times the normal traffic, with a normal day seeing about 1,500 visitors and peak days seeing around 30,000 visitors.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Emma."
+        },
+        "evidence_quote": "Emma: A normal day is about 1,500 visitors. Valentine's Day and Mother's Day are around twenty times that, concentrated over three or four days before each date."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The site must allow customers to choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Emma."
+        },
+        "evidence_quote": "Emma: They choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery. The slot booking is important, each slot has a limited number of deliveries."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The site must integrate with a local courier company's API for delivery status updates.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Lucas."
+        },
+        "evidence_quote": "Lucas: Through a local courier company. The site sends them each order through their API, and they send back the delivery status."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The site must integrate with a payment provider's hosted page for payments, without handling card numbers directly.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Emma."
+        },
+        "evidence_quote": "Emma: Through our payment provider's hosted page. We never see the card numbers."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The site must store about 25,000 customer accounts with personal data, including names, addresses, phone numbers, and messages on cards, in France or Europe.",
+        "evidence_lines": [
+          "L14",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Emma and Lucas."
+        },
+        "evidence_quote": "Emma: About 25,000 customer accounts. Names, addresses, phone numbers, and the messages people write on the cards, which can be quite personal. / Lucas: We'd like it in France or at least in Europe. Our customers are all in France."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The site must be able to handle up to 400 euros a month in costs, with potential for higher costs during peaks.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Lucas."
+        },
+        "evidence_quote": "Lucas: We pay 30 euros a month today. I could go up to about 400 euros a month, more during the peaks if it's really needed."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new site must be ready by mid-January, with at least two weeks of testing before the next Valentine's Day.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Lucas."
+        },
+        "evidence_quote": "Lucas: It has to be ready before the next Valentine's Day, with at least two weeks of testing before. So mid-January at the latest."
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The site must maintain the current functionality of WordPress and WooCommerce, including the team's familiarity with the back office and the existing products and plugins.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Emma."
+        },
+        "evidence_quote": "Emma: Yes. The team knows how to use the back office, and all our products and plugins are in it. We don't want to rebuild the shop."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt"
+}

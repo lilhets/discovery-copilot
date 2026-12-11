@@ -1,0 +1,166 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4119,
+    "output_tokens": 1042
+  },
+  "latency_s": 7.39,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all the systems SAP ECC exchanges data with, including any additional interfaces beyond those mentioned?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "To ensure all necessary integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list provided by Hakim will be sufficient.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Hakim mentioned around forty interfaces but does not have a complete list."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific numbers or benchmarks for the current response times from the plants to SAP, particularly during peak times?",
+        "missing_info": "current response times",
+        "why_it_matters": "To ensure the cloud solution meets or exceeds the current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The response times are acceptable as they are.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Olivier mentioned that people complain when it's slow but does not have specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To plan the migration within the financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is sufficient to cover the costs.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget for the migration is still being validated."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the required performance and security.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network design will be sufficient.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The network design to the cloud was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific performance benchmarks or Service Level Agreements (SLAs) that need to be met for the migrated systems?",
+        "missing_info": "performance benchmarks or SLAs",
+        "why_it_matters": "To ensure the cloud solution meets the required performance standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific performance benchmarks or SLAs are required beyond the current performance levels.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Performance benchmarks or SLAs were not explicitly mentioned."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Are there any specific compliance or regulatory requirements beyond those already mentioned that need to be considered for the migration?",
+        "missing_info": "additional compliance requirements",
+        "why_it_matters": "To ensure the migration complies with all necessary regulations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional compliance requirements beyond those already mentioned.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Additional compliance requirements were not explicitly mentioned."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

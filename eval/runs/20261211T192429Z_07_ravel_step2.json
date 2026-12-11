@@ -1,0 +1,150 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4148,
+    "output_tokens": 921
+  },
+  "latency_s": 8.56,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all systems SAP ECC exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "To ensure all necessary integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list provided by Hakim will be complete.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current list is incomplete as per the presales engineer's request."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the current response times from the plants to SAP, including any thresholds or benchmarks that are considered acceptable?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "To ensure the migration maintains or improves the current performance levels.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current response times are acceptable as they are.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current response times are vague and need clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project, and is there a specific amount or range you are targeting?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To align the migration plan with the financial constraints and expectations.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "The migration budget is sufficient to cover the planned scope.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget is still being validated and needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the planned network design to connect the plants to the cloud, including any specific requirements or constraints?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the required performance and security.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network design will be replicated in the cloud.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The network design to the cloud is an open question that needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What are the expected data growth rates for both the SAP database and the file servers over the next few years?",
+        "missing_info": "data volume and growth",
+        "why_it_matters": "To ensure the cloud infrastructure can scale appropriately to accommodate future growth.",
+        "answer_format": {
+          "type": "range",
+          "unit": "terabytes per year"
+        },
+        "assumption": "Moderate data growth based on industry standards.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9",
+          "R15"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data growth rates were not discussed and are necessary for long-term planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

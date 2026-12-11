@@ -112,7 +112,8 @@ def lambda_handler(event, context):
 if __name__ == "__main__":
     transcript_path = Path(sys.argv[1])
     run = run_step1(transcript_path.read_text())
-    run["transcript"] = str(transcript_path)
+    resolved = transcript_path.resolve()
+    run["transcript"] = str(resolved.relative_to(ROOT)) if resolved.is_relative_to(ROOT) else str(transcript_path)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = ROOT / "eval" / "runs" / f"{stamp}_{transcript_path.stem}_step1.json"

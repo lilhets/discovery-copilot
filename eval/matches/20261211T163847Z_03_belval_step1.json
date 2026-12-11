@@ -1,0 +1,74 @@
+{
+  "R1": {
+    "similarity": 0.41,
+    "shared_lines": [
+      "L7"
+    ],
+    "predicted": "Implement a chatbot to answer drivers' recurring questions about deliveries.",
+    "gold": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R2": {
+    "similarity": 0.21,
+    "shared_lines": [
+      "L25",
+      "L27"
+    ],
+    "predicted": "The system must be available 24/7, with a focus on morning departures from 5 to 8 AM.",
+    "gold": "Availability: the CEO says it must always work; the office manager says only the morning departures matter and nobody uses it at night.",
+    "gold_ids": [
+      "R5",
+      "R4"
+    ],
+    "reviewed": true
+  },
+  "R3": {
+    "similarity": 0.18,
+    "shared_lines": [
+      "L29"
+    ],
+    "predicted": "Zero data loss is required at all times.",
+    "gold": "No data loss accepted; conflicts with the lowest-cost requirement (R10).",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R4": {
+    "similarity": 0.31,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "All data, including customer addresses, delivery details, driver information, and accounting, must be stored within the company's offices.",
+    "gold": "Handles customer addresses, delivery details, driver information and accounting data, including personal data.",
+    "gold_ids": [
+      "R12",
+      "R11"
+    ],
+    "reviewed": true
+  },
+  "R5": {
+    "similarity": 0.36,
+    "shared_lines": [
+      "L31",
+      "L45"
+    ],
+    "predicted": "The solution should be as cost-effective as possible.",
+    "gold": "As cheap as possible; no budget envelope or figure given.",
+    "gold_ids": [
+      "R10"
+    ]
+  },
+  "R6": {
+    "similarity": 0.39,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The transition to a new system should be completed before the server warranty ends in June.",
+    "gold": "Server warranty ends in June (to be confirmed), a natural deadline for the migration.",
+    "gold_ids": [
+      "R8"
+    ]
+  }
+}

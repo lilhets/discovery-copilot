@@ -1,0 +1,19 @@
+{
+  "_note": "Step 1 runs (config F, repeat 1) used as the fixed input of step 2, so step 2 is evaluated on the same requirements every time.",
+  "dev": {
+    "01_ludora": "eval/runs/20261211T175401Z_01_ludora_step1.json",
+    "02_verdan": "eval/runs/20261211T175430Z_02_verdan_step1.json",
+    "03_belval": "eval/runs/20261211T175446Z_03_belval_step1.json",
+    "04_lumen": "eval/runs/20261211T175507Z_04_lumen_step1.json",
+    "05_kaplo": "eval/runs/20261211T175525Z_05_kaplo_step1.json",
+    "06_avea": "eval/runs/20261211T175546Z_06_avea_step1.json",
+    "07_ravel": "eval/runs/20261211T175612Z_07_ravel_step1.json",
+    "08_marin": "eval/runs/20261211T175632Z_08_marin_step1.json"
+  },
+  "test": {
+    "09_orsel": "eval/runs/20261211T183315Z_09_orsel_step1.json",
+    "10_valdelise": "eval/runs/20261211T183341Z_10_valdelise_step1.json",
+    "11_quillo": "eval/runs/20261211T183406Z_11_quillo_step1.json",
+    "12_bonnefoy": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+  }
+}

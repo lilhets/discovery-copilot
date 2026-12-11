@@ -1,0 +1,127 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8397,
+    "output_tokens": 1466
+  },
+  "latency_s": 9.8,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To clarify, would losing up to 5 minutes of data be acceptable, or must it be closer to zero?",
+        "missing_info": "exact data loss tolerance",
+        "why_it_matters": "This will determine the RPO and the type of backup and disaster recovery solutions needed.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a few minutes but did not specify an exact number."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the peak load you expect with the new customer, in terms of concurrent users?",
+        "missing_info": "expected peak load",
+        "why_it_matters": "This will influence the scaling strategy and the resources needed to handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Peak load of 12,000 users",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a doubling of the current user load but did not specify the exact number."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What specific requirements does the security questionnaire have for backups and disaster recovery?",
+        "missing_info": "backup and disaster recovery requirements",
+        "why_it_matters": "This will guide the choice of backup solutions and disaster recovery plans.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and disaster recovery practices",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned a lack of specific backup and disaster recovery plans."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the expected response time for user requests during peak load?",
+        "missing_info": "latency requirements",
+        "why_it_matters": "This will affect the choice of infrastructure and the optimization of the application.",
+        "answer_format": {
+          "type": "range",
+          "unit": "milliseconds"
+        },
+        "assumption": "Response time of 200 milliseconds",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "Latency was not discussed in the call, but it is a common requirement for SaaS applications."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

@@ -1,0 +1,242 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "The migration must be completed by the end of August.",
+    "gold": "Out of the Lyon data center by the end of August (lease ends in September); SAP moved in a quiet period, not at month end or in December."
+  },
+  "R2": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.66,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "SAP ECC 6.0 must be migrated as is, with the least change possible.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program."
+  },
+  "R3": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.59,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The Oracle database must be migrated if possible.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program."
+  },
+  "R4": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "SAP must have at most one hour of downtime during month-end closing.",
+    "gold": "At most one hour of SAP downtime during month-end closing (first three working days of each month)."
+  },
+  "R5": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The disaster recovery target is to lose at most 15 minutes of data and to restart SAP within 4 hours.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours."
+  },
+  "R6": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L15"
+    ],
+    "predicted": "The plants must maintain today's response time over the MPLS network.",
+    "gold": "Plants reach SAP over the MPLS (200 Mbps per plant); response time for label printing must not get worse."
+  },
+  "R7": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "SAP must exchange data with the warehouse management system, EDI with big customers, banks, and the payroll provider.",
+    "gold": "Keep SAP's interfaces working: warehouse management, EDI with customers, banks, payroll provider (about forty)."
+  },
+  "R8": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "Two Active Directory domains must be kept as they are.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project."
+  },
+  "R9": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The file servers hold about 30 terabytes of data.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project.",
+    "reviewed": true
+  },
+  "R10": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "About fifteen SQL Server databases must be migrated, most under 100 gigabytes.",
+    "gold": "Move about fifteen SQL Server databases for business applications, mostly under 100 GB."
+  },
+  "R11": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The running cost in the cloud must not exceed 1.9 million euros a year.",
+    "gold": "Running cost no higher than today's 1.9 million EUR a year for the data center."
+  },
+  "R12": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L31"
+    ],
+    "predicted": "Data must be stored in the European Union.",
+    "gold": "Data must stay in the European Union (audited by defence-sector customers)."
+  },
+  "R13": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "Data at rest must be encrypted, administrator access must use multi-factor authentication, and audit logs must be available.",
+    "gold": "Encryption at rest, MFA for administrators, and audit logs that can be given to an auditor."
+  },
+  "R14": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L29"
+    ],
+    "predicted": "The platform must look as familiar as possible to the operations team.",
+    "gold": "Operated by the 12-person infrastructure team (VMware and Windows, some Linux, no cloud experience); needs training and a familiar platform at first."
+  },
+  "R15": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.49,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The SAP database is approximately 4 terabytes in size.",
+    "gold": "About 1,200 named SAP users, about 400 concurrent on a normal day, across six plants.",
+    "reviewed": true
+  },
+  "R16": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "There are around 1,200 named users of the SAP system, with about 400 connected simultaneously on a normal day.",
+    "gold": "About 1,200 named SAP users, about 400 concurrent on a normal day, across six plants."
+  },
+  "R17": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.59,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The SAP system must be migrated as it is, without conversion to S/4HANA.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program."
+  },
+  "R18": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The target for data loss is at most 15 minutes.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours."
+  },
+  "R19": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.51,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The target for restart time after a disaster is within 4 hours.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours."
+  },
+  "R20": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.72,
+    "shared_lines": [
+      "L25"
+    ],
+    "predicted": "The existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server must be reused.",
+    "gold": "Reuse existing Windows Server and SQL Server licences (Enterprise Agreements with Software Assurance)."
+  },
+  "R21": {
+    "gold_ids": [],
+    "similarity": 0.13,
+    "shared_lines": [],
+    "predicted": "Email and the plants' own industrial systems are out of scope.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project."
+  },
+  "R22": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L29"
+    ],
+    "predicted": "Olivier's team, consisting of twelve people, will operate the platform after the move. They need training and the platform should look familiar at first.",
+    "gold": "Operated by the 12-person infrastructure team (VMware and Windows, some Linux, no cloud experience); needs training and a familiar platform at first."
+  }
+}

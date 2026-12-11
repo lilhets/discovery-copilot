@@ -1,0 +1,121 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.14,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The platform must be able to handle Black Friday traffic without downtime.",
+    "gold": "No downtime during Black Friday and sales periods; outages tolerated on normal days."
+  },
+  "R2": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Pages must load in under two seconds, even during peak traffic.",
+    "gold": "Pages load in under 2 seconds, including at peak."
+  },
+  "R3": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The platform must continue to integrate with the existing payment provider and emailing tool.",
+    "gold": "Keep the nightly file export to the warehouse software working.",
+    "reviewed": true
+  },
+  "R4": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The platform must support the launch in Belgium and Switzerland next year.",
+    "gold": "Support the launch in Belgium and Switzerland next year."
+  },
+  "R5": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "All customer data must be stored in Europe.",
+    "gold": "Customer personal data (names, addresses, emails) stored in Europe."
+  },
+  "R6": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The platform must be able to handle up to ten times the normal traffic during peak hours.",
+    "gold": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening.",
+    "reviewed": true
+  },
+  "R7": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The platform must be ready before the next Black Friday, with a test in July.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales."
+  },
+  "R8": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The platform must be operated by a two-person team without cloud experience.",
+    "gold": "Simple enough to be operated by a 2-person team without cloud experience."
+  },
+  "R9": {
+    "gold_ids": [],
+    "similarity": 0.12,
+    "shared_lines": [],
+    "predicted": "The platform must have a monthly cost that is comparable to the current hosting costs.",
+    "gold": "Back office for the team to manage products and orders."
+  },
+  "R10": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The platform must integrate with the existing payment provider, but card data must never touch Maison Lumen's servers.",
+    "gold": "Card data never touches the shop's servers; payments stay with the external payment provider."
+  },
+  "R11": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The existing PHP application must be moved as-is, with potential modernization planned for later.",
+    "gold": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live."
+  }
+}

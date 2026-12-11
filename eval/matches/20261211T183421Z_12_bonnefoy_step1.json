@@ -1,0 +1,93 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "Salespeople need access to quotes and customer files from their tablets at customers' homes.",
+    "gold": "Salespeople access quotes and customer files from their tablets at customers' homes (priority)."
+  },
+  "R2": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L9"
+    ],
+    "predicted": "A customer app is needed for customers to follow their project.",
+    "gold": "A customer app to follow their project; content not defined."
+  },
+  "R3": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The workshop computer must continue to send cutting programs to the CNC machine without requiring internet access.",
+    "gold": "The workshop computer and the CNC stay local and keep working without internet."
+  },
+  "R4": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "Five people use the office systems.",
+    "gold": "Five users of the office systems (owner, office manager, two salespeople, part-time accountant)."
+  },
+  "R5": {
+    "gold_ids": [
+      "R9",
+      "R6"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L27"
+    ],
+    "predicted": "The server is full, and there is no current backup.",
+    "gold": "Losing a day of quotes is acceptable; losing customer files is not; no backup today.",
+    "reviewed": true
+  },
+  "R6": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "Kitchen designs should not be hosted on an American server.",
+    "gold": "Kitchen designs must not be hosted on an American server."
+  },
+  "R7": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L31"
+    ],
+    "predicted": "The solution should not cost more than the current expenditure on computers.",
+    "gold": "Cost no higher than today's IT spend (a few hundred EUR a year, to confirm); contradicts 'budget is not a problem'."
+  },
+  "R8": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L36",
+      "L37"
+    ],
+    "predicted": "The project should start after the trade show in October.",
+    "gold": "Start after the trade show in October."
+  }
+}

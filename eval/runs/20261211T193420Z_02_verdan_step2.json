@@ -1,0 +1,129 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9147,
+    "output_tokens": 1570
+  },
+  "latency_s": 9.18,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the size of one reading and the total data produced per day?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per reading and GB per day"
+        },
+        "assumption": "Average reading size of 1 KB and 10 GB of data per machine per day.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Could you please confirm the legal position on sensor data with your legal team and let us know if there are any restrictions on its use or storage?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine how the data is handled and stored, especially in relation to compliance requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Sensor data can be used and stored without restrictions.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that this information is still to be confirmed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify the maximum acceptable downtime for the dashboards, beyond the one-hour threshold mentioned?",
+        "missing_info": "maximum acceptable downtime for dashboards",
+        "why_it_matters": "This will help in determining the required availability and redundancy for the dashboard system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Maximum acceptable downtime of 2 hours.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript provides a vague answer regarding dashboard downtime."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide an estimated budget envelope for the pilot phase, or any range that would be acceptable?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget range of 50,000 to 100,000 EUR.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget is yet to be determined."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

@@ -1,0 +1,200 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The platform must handle browsing the catalog, searching, creating an account, and checkout.",
+    "gold": "Back office for the team to manage products and orders.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The platform must include a back office for managing products and orders.",
+    "gold": "Back office for the team to manage products and orders.",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The platform must integrate with the existing payment provider.",
+    "gold": "Card data never touches the shop's servers; payments stay with the external payment provider."
+  },
+  "R4": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The platform must integrate with the existing emailing tool.",
+    "gold": "Keep the nightly file export to the warehouse software working.",
+    "reviewed": true
+  },
+  "R5": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The platform must handle ten times the usual traffic on Black Friday, with peaks between 6 and 10 pm.",
+    "gold": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening.",
+    "reviewed": true
+  },
+  "R6": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The platform must handle additional peaks during winter and summer sales, and smaller spikes from newsletters.",
+    "gold": "Other recurring peaks: winter and summer sales (a bit lower than Black Friday) and a small spike with each newsletter."
+  },
+  "R7": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [],
+    "predicted": "The platform must support customers from France, with expansion to Belgium and Switzerland next year.",
+    "gold": "Support the launch in Belgium and Switzerland next year.",
+    "reviewed": true
+  },
+  "R8": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Pages must load in under two seconds, even on Black Friday.",
+    "gold": "Pages load in under 2 seconds, including at peak."
+  },
+  "R9": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The platform must avoid downtime during Black Friday and sales periods.",
+    "gold": "No downtime during Black Friday and sales periods; outages tolerated on normal days."
+  },
+  "R10": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The platform must store orders and customer accounts, including names, addresses, and emails.",
+    "gold": "Stores orders and customer accounts, including personal data (names, addresses, emails)."
+  },
+  "R11": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "Customer data must be stored in Europe.",
+    "gold": "Customer personal data (names, addresses, emails) stored in Europe."
+  },
+  "R12": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.41,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The platform must be operable by a two-person team with no cloud experience.",
+    "gold": "Simple enough to be operated by a 2-person team without cloud experience."
+  },
+  "R13": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The platform must be ready before next Black Friday, with a target test during the summer sales in July.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales."
+  },
+  "R14": {
+    "gold_ids": [],
+    "similarity": 0.1,
+    "shared_lines": [],
+    "predicted": "The budget must be approved by Paul, with a requirement for a monthly cost and a comparison with current hosting costs.",
+    "gold": "Back office for the team to manage products and orders."
+  },
+  "R15": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.15,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The system must hold Black Friday and sales periods without downtime.",
+    "gold": "No downtime during Black Friday and sales periods; outages tolerated on normal days."
+  },
+  "R16": {
+    "gold_ids": [
+      "R5",
+      "R4"
+    ],
+    "similarity": 0.47,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The system must handle normal daily traffic of around 5,000 visitors and peak traffic of around 50,000 visitors on Black Friday.",
+    "gold": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening."
+  },
+  "R17": {
+    "gold_ids": [
+      "R18"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L39"
+    ],
+    "predicted": "The system must allow customers to log in using email and password.",
+    "gold": "Customers log in with email and password, managed directly in the application."
+  },
+  "R18": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must be migrated as it is, with modernization considered for later.",
+    "gold": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live."
+  }
+}

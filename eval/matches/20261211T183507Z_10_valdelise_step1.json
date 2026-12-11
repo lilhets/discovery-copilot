@@ -1,0 +1,168 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L2"
+    ],
+    "predicted": "A new online portal for residents for school registration, waste collection requests, and payments for school meals and nurseries.",
+    "gold": "Resident portal for school registration, waste collection requests, and payments for school meals and nurseries.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.68,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The portal serves an agglomeration of about 180,000 inhabitants, with around 25,000 households using the current portal at least once a year.",
+    "gold": "About 180,000 inhabitants; about 25,000 households use the portal at least once a year."
+  },
+  "R3": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.47,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "There is a big peak in usage when school registration opens in June, with maybe half of the year's registrations in the first two days.",
+    "gold": "Strong peak when school registration opens in June: about half the year's registrations in the first two days."
+  },
+  "R4": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The portal must integrate with the school management software and the waste collection planning tool via APIs.",
+    "gold": "Connect to the school management software and the waste collection planning tool through their APIs."
+  },
+  "R5": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "Residents will log in using FranceConnect, the national login service.",
+    "gold": "Residents log in with FranceConnect; agents with Active Directory."
+  },
+  "R6": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "Agents will log in using the organization's Active Directory.",
+    "gold": "Residents log in with FranceConnect; agents with Active Directory."
+  },
+  "R7": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.67,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "About 900 agents across the agglomeration and the towns will use the systems.",
+    "gold": "About 900 agents."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "Payments will go through the Treasury's public payment service.",
+    "gold": "Payments through the Treasury's public payment service (redirect and result returned)."
+  },
+  "R9": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The team responsible for running the platform consists of six people with strong skills in VMware, Windows, and networks.",
+    "gold": "Operated by the six-person infrastructure team (VMware, Windows, networks; no public cloud experience), who want to keep control and operate it themselves after training."
+  },
+  "R10": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.56,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The council has voted 220,000 euros of investment for the project this year, with running costs to stay close to the current server room costs of about 90,000 euros a year.",
+    "gold": "220,000 EUR of investment this year; running costs close to today's server room (about 90,000 EUR a year, to confirm)."
+  },
+  "R11": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The portal must be live before school registration opens in June, with the rest of the server room migration to be completed by the end of next year.",
+    "gold": "Portal live before school registration opens in June; the rest of the server room by the end of next year."
+  },
+  "R12": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Websites must comply with the RGAA, the French accessibility standard.",
+    "gold": "Websites must comply with the RGAA accessibility standard (legal obligation, audited)."
+  },
+  "R13": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "Sensitive data, such as files of the social services, must be hosted by a SecNumCloud-qualified provider. The rest of the data must be hosted in France by a provider subject only to European law.",
+    "gold": "Sensitive data (social services, part of HR) on a SecNumCloud-qualified provider; all other data hosted in France by a provider subject only to European law."
+  },
+  "R14": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The civil registry software is only supported by its vendor on premises and must stay with the organization.",
+    "gold": "The civil registry software stays on premises (vendor support), probably at the second site."
+  },
+  "R15": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "The portal must support approximately 900 agents across the organization.",
+    "gold": "About 900 agents."
+  }
+}

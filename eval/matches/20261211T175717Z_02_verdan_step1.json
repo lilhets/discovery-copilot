@@ -1,0 +1,257 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must collect sensor data from CNC machines.",
+    "gold": "Collect sensor data (temperature, vibration, spindle load) from the machines across the 3 plants."
+  },
+  "R2": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must analyze sensor data to predict machine failures.",
+    "gold": "Collect sensor data (temperature, vibration, spindle load) from the machines across the 3 plants.",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must alert maintenance teams when a machine failure is predicted.",
+    "gold": "Dashboards per plant and one consolidated group dashboard.",
+    "reviewed": true
+  },
+  "R4": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must provide a dashboard for each plant and one for the whole group.",
+    "gold": "Dashboards per plant and one consolidated group dashboard."
+  },
+  "R5": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.68,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The system must handle data from around 400 machines.",
+    "gold": "Around 400 machines sending readings every second."
+  },
+  "R6": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "The system must be able to scale to a fourth plant in Toulouse in about two years.",
+    "gold": "Add a fourth plant in Toulouse in about two years."
+  },
+  "R7": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "Alerts must be delivered to maintenance teams within a minute or two.",
+    "gold": "Predictive alerts visible to maintenance within one to two minutes."
+  },
+  "R8": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.49,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must automatically stop the spindle on certain machines if vibration exceeds a threshold, reacting in under 10 milliseconds and working without internet.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant."
+  },
+  "R9": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Sensor data must be kept for at least two years.",
+    "gold": "Keep at least two years of sensor history for model training."
+  },
+  "R10": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "Technical drawings and machining programs for defense customers must never leave the sites.",
+    "gold": "Technical drawings and machining programs for defense customers never leave the company's sites."
+  },
+  "R11": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "All other data must stay in France.",
+    "gold": "All other data stays in France."
+  },
+  "R12": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must integrate with the SAP ERP to create maintenance work orders automatically.",
+    "gold": "Automatically create maintenance work orders in the on-premises SAP ERP.",
+    "reviewed": true
+  },
+  "R13": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must integrate with the MES to know which batch is running on which machine.",
+    "gold": "Automatically create maintenance work orders in the on-premises SAP ERP.",
+    "reviewed": true
+  },
+  "R14": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The system will have about 50 internal users.",
+    "gold": "About 50 internal users (maintenance teams, plant managers, operations director)."
+  },
+  "R15": {
+    "gold_ids": [
+      "R17"
+    ],
+    "similarity": 0.19,
+    "shared_lines": [],
+    "predicted": "The solution must be operated by Julien's team of five people.",
+    "gold": "Prefer managed services; team of 5 with Windows and VMware skills, little cloud experience.",
+    "reviewed": true
+  },
+  "R16": {
+    "gold_ids": [
+      "R18"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L46"
+    ],
+    "predicted": "A pilot on 20 machines in the Bourges plant must be deployed within six months.",
+    "gold": "Pilot on 20 machines in the Bourges plant within six months, other plants next year."
+  },
+  "R17": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must analyze sensor data to predict machine failures.",
+    "gold": "Dashboards per plant and one consolidated group dashboard.",
+    "reviewed": true
+  },
+  "R18": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.73,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The system must handle around 400 machines across three plants, with each machine sending sensor readings every second.",
+    "gold": "Around 400 machines sending readings every second."
+  },
+  "R19": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The automatic safety stop must react in under 10 milliseconds.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant."
+  },
+  "R20": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must ensure the automatic safety stop works even if the internet connection is down.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant."
+  },
+  "R21": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.59,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "Employees must log in to the system using Active Directory, on-premises.",
+    "gold": "Authentication through the existing on-premises Active Directory, no separate accounts."
+  },
+  "R22": {
+    "gold_ids": [
+      "R17"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [],
+    "predicted": "The solution will be operated by Julien's team of five people, who are skilled in Windows Server and VMware, with some Linux knowledge but almost no cloud experience.",
+    "gold": "Prefer managed services; team of 5 with Windows and VMware skills, little cloud experience."
+  },
+  "R23": {
+    "gold_ids": [
+      "R17"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L44"
+    ],
+    "predicted": "The customer prefers managed services over building and operating the solution themselves.",
+    "gold": "Prefer managed services; team of 5 with Windows and VMware skills, little cloud experience."
+  }
+}

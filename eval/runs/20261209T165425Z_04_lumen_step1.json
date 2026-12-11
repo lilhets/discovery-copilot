@@ -1,0 +1,99 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v2",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2168,
+    "output_tokens": 856
+  },
+  "latency_s": 4.46,
+  "valid": false,
+  "errors": [
+    "R1: evidence_quote not found verbatim in transcript",
+    "R2: evidence_quote not found verbatim in transcript"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "availability",
+        "statement": "The website must be available without downtime during Black Friday and other peak sales periods.",
+        "evidence_quote": "Last Black Friday the site went down for almost two hours in the evening, right at the peak. We estimate we lost around 80,000 euros in sales, plus a lot of negative comments on social media. We don't want to go through that again. On Black Friday or during the sales, it's a disaster. Those periods have to hold.",
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly states the need for uptime during peak sales periods."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "latency",
+        "statement": "Pages must load in under two seconds, even during peak traffic on Black Friday.",
+        "evidence_quote": "Pages take several seconds to load, and sometimes the checkout times out. People abandon their cart. I'd like pages to load in under two seconds, even on Black Friday.",
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly states the desired page load time during peak traffic."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The platform must support the launch in Belgium and Switzerland next year.",
+        "evidence_quote": "Also we're launching in Belgium and Switzerland next year, so the platform has to follow.",
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly states the need for the platform to support the launch in new countries."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "All customer data must be stored in Europe.",
+        "evidence_quote": "I'd prefer it stays in Europe, all our customers are European.",
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly states the preference for data storage location."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The platform must be able to handle up to ten times the normal traffic during peak hours on Black Friday.",
+        "evidence_quote": "A normal day we have around 5,000 visitors. On Black Friday we get maybe ten times our usual traffic, mostly between 6 and 10 pm.",
+        "confidence": {
+          "level": "high",
+          "reason": "Karim explicitly states the expected traffic increase during peak hours on Black Friday."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The platform must be ready before the next Black Friday, with a test in July.",
+        "evidence_quote": "It has to be ready before next Black Friday, so end of November next year. Ideally we'd test it during the summer sales in July.",
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly states the target dates for readiness and testing."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The platform must have a monthly cost and a comparison with the current hosting cost.",
+        "evidence_quote": "Paul signs. He'll want a monthly cost and a comparison with what we pay the hoster today.",
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire states that the budget details are still being worked out, but the need for a comparison is clear."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt"
+}

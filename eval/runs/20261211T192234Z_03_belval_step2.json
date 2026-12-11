@@ -1,0 +1,150 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7694,
+    "output_tokens": 1885
+  },
+  "latency_s": 10.91,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To better understand your needs, could you provide a rough estimate of the number of driver calls received over a typical week?",
+        "missing_info": "number of driver calls per week",
+        "why_it_matters": "This information is crucial for sizing the chatbot and ensuring it can handle the expected load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An average of 100 calls per week.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The number of calls is essential for system sizing and performance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Regarding data storage, could you clarify if there are any specific compliance or security requirements that must be met for storing customer data locally?",
+        "missing_info": "compliance and security requirements for local data storage",
+        "why_it_matters": "This will influence the choice of technology and architecture for local data storage.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific compliance or security requirements beyond local storage.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Compliance and security requirements can significantly impact the solution design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify a more concrete budget range for the project, or provide a comparison with your current IT costs?",
+        "missing_info": "concrete budget range or comparison with current IT costs",
+        "why_it_matters": "This will help in proposing a solution that aligns with your financial constraints.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The budget is extremely limited.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "A clear budget range is necessary for proposing viable solutions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you confirm the exact version of the transport management software and whether the vendor supports cloud migration?",
+        "missing_info": "version of transport management software and cloud migration support",
+        "why_it_matters": "This information is critical for planning the migration strategy and ensuring compatibility.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud migration is not supported.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Knowing the software version and migration support is essential for a smooth transition."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you specify the expected response time for the chatbot to ensure it meets your performance expectations?",
+        "missing_info": "expected response time for the chatbot",
+        "why_it_matters": "This will guide the selection of technology and infrastructure to meet performance requirements.",
+        "answer_format": {
+          "type": "range",
+          "unit": "seconds"
+        },
+        "assumption": "A response time of 5 seconds or less.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Response time is a critical factor for user satisfaction with the chatbot."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}
