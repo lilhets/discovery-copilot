@@ -1,0 +1,82 @@
+Scenario 10: Communaute d'agglomeration du Val de Lise, local government
+Type: hybrid / public sector (citizen portal, sovereignty)
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Sylvie (Director of Digital Services, Val de Lise)
+  - Marc (Head of Infrastructure, Val de Lise)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you for your time. I'd like to understand the project, your constraints as a public body, and your current infrastructure. I'll summarise at the end. What's the project about?
+
+[Sylvie] Two things. First, a new online portal for residents: school registration, waste collection requests, and payments for school meals and nurseries. Second, we want to get out of our ageing server room, which is in the basement of the town hall and floods every few years.
+
+[Presales] How many residents does the portal serve?
+
+[Sylvie] The agglomeration has about 180,000 inhabitants. Today around 25,000 households use the current portal at least once a year.
+
+[Presales] Are there peaks?
+
+[Sylvie] Yes, a big one. School registration opens on a fixed date in June, and in the first two days we get maybe half of the year's registrations. Last year the current portal was unusable the first morning.
+
+[Presales] What runs in the server room?
+
+[Marc] About 60 virtual machines on VMware. Finance and HR software, the civil registry application, the file servers, and the current portal.
+
+[Presales] Is everything meant to move?
+
+[Marc] Not everything. The civil registry software is only supported by its vendor on premises. That one has to stay with us, so we'll need a small on-premises footprint, probably at the second site of the agglomeration.
+
+[Presales] Are there rules on where the data can be hosted?
+
+[Sylvie] Yes, and they're strict. Some of our data is sensitive, for example the files of the social services. For that data, the hosting provider must have the SecNumCloud qualification. For the rest, it must at least be hosted in France by a provider subject only to European law.
+
+[Presales] Do you know which applications hold the sensitive data?
+
+[Marc] Social services, and partly HR. For the others I'd have to do an inventory with the data protection officer.
+
+[Presales] What about accessibility?
+
+[Sylvie] As a public body, our websites must comply with the RGAA, the French accessibility standard. It's a legal obligation and we're audited.
+
+[Presales] How do residents log in?
+
+[Sylvie] We want them to log in with FranceConnect, the national login service, so they don't need another password. Agents log in with our Active Directory.
+
+[Presales] How many agents use the systems?
+
+[Marc] About 900 agents across the agglomeration and the towns.
+
+[Presales] What about payments?
+
+[Sylvie] Payments go through the Treasury's public payment service. The portal sends the resident there and gets the result back.
+
+[Presales] Which other systems must the portal talk to?
+
+[Marc] The school management software, to create the registrations, and the waste collection planning tool. Both have APIs.
+
+[Presales] Who will run the platform?
+
+[Marc] My team, six people. Strong on VMware, Windows and networks. We've never used a public cloud. We want to keep control and be able to operate it ourselves, with training.
+
+[Presales] What's the budget?
+
+[Sylvie] The council voted 220,000 euros of investment for the project this year. For running costs, we need to stay close to what the server room costs today, about 90,000 euros a year, but I need to check that figure with finance.
+
+[Presales] And the timeline?
+
+[Sylvie] The portal must be live before school registration opens in June. The rest of the server room can follow until the end of next year.
+
+[Presales] Anything you consider out of scope?
+
+[Sylvie] The civil registry replacement, that's a national project we'll follow later. And the procurement process, our purchasing department will handle the tender on their side.
+
+[Presales] Let me summarise. A resident portal for school registration, waste requests and payments, with a strong peak when registration opens in June, FranceConnect for residents and Active Directory for 900 agents, payments through the Treasury's service, and connections to the school and waste software. The server room is closed except for the civil registry, which stays on premises. Sensitive data on a SecNumCloud-qualified provider, everything else in France under European law only. RGAA compliance. A team of six to train. 220,000 euros of investment, running costs close to today, the portal live before June. Is that right?
+
+[Sylvie] Yes.
+
+[Presales] Open questions: the inventory of sensitive data, the exact current running cost, and the expected number of registrations in the first hours. Marc, could you start the data inventory with the DPO?
+
+[Marc] We'll start next week.

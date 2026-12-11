@@ -1,0 +1,74 @@
+Scenario 11: Quillo, payment platform for small businesses
+Type: security-heavy (finance, regulated)
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Antoine (CTO, Quillo)
+  - Leila (Head of Compliance and Risk, Quillo)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thanks for having me. I'd like to understand Quillo's platform, the regulatory context, and what's driving the project. I'll summarise at the end. Antoine, what's the context?
+
+[Antoine] We're a licensed payment institution. Small businesses use us to accept card payments online and in store, and to receive transfers. We run everything today on our own Kubernetes clusters in two data centers in the Paris region. We want to move to the cloud, mainly to grow faster and stop managing hardware.
+
+[Presales] What volume do you process?
+
+[Antoine] About 2 million transactions a month today. It's growing by about 8% a month. Our plan says 10 million a month within two years.
+
+[Presales] What are the performance expectations?
+
+[Antoine] Our payment authorisation API must answer in under 300 milliseconds for 99% of requests. Merchants' checkouts time out otherwise.
+
+[Presales] And availability?
+
+[Antoine] 99.95% for the payment API, that's in our merchant contracts. The merchant dashboard can be less, 99.5% is fine.
+
+[Presales] What about disaster recovery?
+
+[Leila] We must be able to recover from the loss of a whole region. For payments, zero data loss: a confirmed transaction can never disappear. And the payment service must be back within one hour.
+
+[Presales] Let's talk about card data.
+
+[Antoine] We're PCI DSS level 1. We store card numbers in a tokenisation vault, everything else only sees tokens. The vault and its keys are the most sensitive part. Today the keys are in hardware security modules in our data centers, and the auditors expect the same level in the cloud.
+
+[Presales] Leila, what else does the regulation require?
+
+[Leila] DORA, the European regulation on digital operational resilience, applies to us. Before we outsource a critical function to a cloud provider, we must notify our supervisor, the ACPR, and we need an exit plan: a documented way to leave the provider if we have to.
+
+[Presales] Where must the data be?
+
+[Leila] In the European Union. And our audit logs, who accessed what, must be kept for five years and be impossible to alter.
+
+[Presales] Which systems does the platform connect to?
+
+[Antoine] The card networks through our acquiring partner, the SEPA transfer system through our bank, and the merchants' e-commerce plugins through our public API. Those connections must keep working during the migration, we can't stop payments.
+
+[Presales] So no downtime during the migration?
+
+[Antoine] No planned downtime on the payment API, no. The dashboard can have a maintenance window at night.
+
+[Presales] Who runs the platform?
+
+[Antoine] 25 engineers, including a platform team of five. They know Kubernetes very well, Terraform, and PostgreSQL. We want to keep Kubernetes, so we can move our services without rewriting them.
+
+[Presales] What's the budget?
+
+[Antoine] Around 60,000 euros a month for infrastructure in the first year. Our CFO wants a projection for 10 million transactions a month as well.
+
+[Presales] And the timeline?
+
+[Leila] The notification to the ACPR has to be filed before any production workload moves. I'd say we can't move payments before September. The dashboard and the internal tools could move first, from April.
+
+[Presales] Anything out of scope?
+
+[Antoine] We have an idea for a crypto wallet for merchants. Not now, and probably never on this platform.
+
+[Presales] Let me summarise. A regulated payment platform moving from two data centers to the cloud, keeping Kubernetes. 2 million transactions a month growing to 10 million. Authorisation API under 300 milliseconds at the 99th percentile, 99.95% availability, 99.5% for the dashboard. Survive the loss of a region with zero data loss and a one-hour recovery for payments. PCI DSS level 1 with a tokenisation vault and keys in HSMs. DORA: notify the ACPR first and have an exit plan. Data in the EU, audit logs kept five years and immutable. Connections to the acquirer, the bank and the merchant API kept live, no planned downtime on payments. 60,000 euros a month, payments moving from September, the rest from April. Is that right?
+
+[Leila] Yes, and the exit plan is something we'll be asked to show, not just write.
+
+[Presales] Noted. Open questions: the recovery targets for the services other than payments, network connectivity with the acquirer and the bank, and the volume of data and logs. Antoine, could you send me your service map?
+
+[Antoine] I'll send it with the current Terraform layout.

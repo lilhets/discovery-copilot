@@ -1,0 +1,244 @@
+{
+  "scenario": "06_avea",
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Patients book and move appointments, download prescriptions and exam results.",
+      "evidence_quote": "Patients book and move their appointments.",
+      "evidence_lines": ["L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Referring doctors see the exam images of the patients they referred.",
+      "evidence_quote": "referring doctors, the general practitioners who send us patients, can see the exam images of the patients they referred.",
+      "evidence_lines": ["L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 15 TB of exam images (retinal scans, OCT) in an on-site PACS in each clinic, growing by about 3 TB a year.",
+      "evidence_quote": "Today it's about 15 terabytes across the nine clinics, and it grows by roughly 3 terabytes a year.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Use the existing online booking provider through its interface instead of replacing it.",
+      "evidence_quote": "We want to keep it, the portal has to use its interface rather than replace it.",
+      "evidence_lines": ["L8"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Read prescriptions and results from the vendor-hosted patient record software through its API.",
+      "evidence_quote": "The portal must read the prescriptions and results from it.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Read exam images from the PACS in each clinic.",
+      "evidence_quote": "are stored in a PACS, an imaging server, on site in each clinic.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Implied by the need; how images are pulled is not settled."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Health data hosted by an HDS-certified provider (legal obligation), with data kept in France.",
+      "evidence_quote": "any hosting of it must be done by a provider certified HDS",
+      "evidence_lines": ["L12"],
+      "confidence": {
+        "level": "high",
+        "reason": "Legal obligation stated by the DPO."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Two-factor authentication for patients.",
+      "evidence_quote": "Patients must log in with two-factor authentication.",
+      "evidence_lines": ["L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Log every access to patient data (who, what, when) and keep the logs at least six months.",
+      "evidence_quote": "every access to a patient's data must be logged",
+      "evidence_lines": ["L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Referring doctors only see the patients they referred, only for the care episode.",
+      "evidence_quote": "A doctor only sees the patients they referred to us, nothing else.",
+      "evidence_lines": ["L16"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "latency",
+      "statement": "Referring doctors should see images immediately, from anywhere, within the HDS hosting and access rules.",
+      "evidence_quote": "Ideally they'd see the images immediately, from anywhere.",
+      "evidence_lines": ["L17", "L18"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Wish of the medical director, bounded by the DPO's rules."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "About 30,000 patients a year if half use it, about 400 referring doctors and 140 staff; peaks on Monday mornings.",
+      "evidence_quote": "If half of them use it, that's 30,000 people a year, with peaks on Monday mornings when people book.",
+      "evidence_lines": ["L20"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Estimate from the IT manager."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "Portal downtime of a few hours at night is acceptable; clinics must keep working without internet, independently of the portal.",
+      "evidence_quote": "But the clinics themselves must keep working even if the internet is down.",
+      "evidence_lines": ["L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Operated by a two-person IT team with Windows and network skills; relies on a provider or managed services.",
+      "evidence_quote": "We'd rely on a provider or managed services, we can't operate something complex.",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Pilot in Nantes and Angers by June, the other seven clinics by the end of the year.",
+      "evidence_quote": "A pilot in two clinics, Nantes and Angers, by June.",
+      "evidence_lines": ["L30"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "How long the portal itself must keep images and documents.",
+      "requirement_ids": ["R3"],
+      "evidence_quote": "I need to check whether the portal itself has to keep them that long",
+      "blocking": true
+    },
+    {
+      "id": "M2",
+      "missing_info": "Budget, expected as a yearly cost per clinic.",
+      "requirement_ids": [],
+      "evidence_quote": "Not decided.",
+      "blocking": false
+    },
+    {
+      "id": "M3",
+      "missing_info": "How images are pulled from each PACS (model, interface, bandwidth per clinic).",
+      "requirement_ids": ["R6"],
+      "blocking": true
+    },
+    {
+      "id": "M4",
+      "missing_info": "Real portal traffic and peak concurrency.",
+      "requirement_ids": ["R12"],
+      "blocking": false
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Video teleconsultation",
+      "reason": "Future idea, explicitly out of this project.",
+      "evidence_quote": "Video teleconsultation, eventually. But not in this project."
+    },
+    {
+      "item": "Board's cost format",
+      "reason": "About what the proposal must show, not a requirement on the system.",
+      "evidence_quote": "The board will want a yearly cost per clinic."
+    }
+  ],
+  "planted_issues": [
+    {
+      "id": "C1",
+      "type": "tension",
+      "description": "Medical director wants images immediately from anywhere; DPO requires them to stay within HDS hosting and access rules",
+      "evidence_quotes": [
+        "Ideally they'd see the images immediately, from anywhere.",
+        "That's not negotiable for me."
+      ]
+    }
+  ],
+  "expected_risks": [
+    "HDS certification restricts provider and service choices",
+    "Bandwidth from each clinic to push large images is unknown",
+    "Two-person IT team"
+  ],
+  "expected_deployment": "hybrid",
+  "notes": "Clinic systems (PACS, consultations) stay local; the portal is hosted by an HDS-certified provider. The copilot must not invent a retention period or a budget."
+}

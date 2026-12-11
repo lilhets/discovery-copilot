@@ -1,0 +1,4 @@
+{
+  "dev": ["01_ludora", "02_verdan", "03_belval", "04_lumen", "05_kaplo", "06_avea", "07_ravel", "08_marin"],
+  "test": ["09_orsel", "10_valdelise", "11_quillo", "12_bonnefoy"]
+}

@@ -1,0 +1,82 @@
+Scenario 09: Maison Orsel, home and kitchen retail chain
+Type: data / AI (analytics platform)
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Camille (Chief Data Officer, Maison Orsel)
+  - Thomas (Head of BI, Maison Orsel)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you both. Today I'd like to understand what you want to achieve with data, where the data is today, and your constraints. I'll finish with a summary. Camille, what's the starting point?
+
+[Camille] We have 85 stores and a website, and nobody has a reliable view of sales across both. Every Monday, Thomas's team spends a day assembling spreadsheets. The store managers get last week's figures on Tuesday afternoon. That's too late to act.
+
+[Presales] What would you like instead?
+
+[Camille] Every store manager sees yesterday's sales, stock and margin for their store before the store opens, so by 8 in the morning. And the head office sees the whole network.
+
+[Presales] How many people would use those dashboards?
+
+[Thomas] The 85 store managers, about 40 people at head office, and the regional managers. Say 150 users.
+
+[Presales] Which tools do they use today?
+
+[Thomas] Power BI. Everyone has a licence, the analysts know it well, and we want to keep it as the reporting tool.
+
+[Presales] Where does the data come from?
+
+[Thomas] Three main sources. The point-of-sale system, which sends each store's sales to a central SQL Server database in our server room every night. The e-commerce platform, a SaaS, which we can query through an API. And the loyalty program.
+
+[Presales] How much data are we talking about?
+
+[Thomas] The sales lines are about 30 gigabytes a month in total. We have five years of history in SQL Server, a bit under 2 terabytes.
+
+[Presales] Tell me about the loyalty program.
+
+[Camille] About 2 million members. Names, emails, purchase history. Marketing wants to use it for segmentation. But only for members who gave their consent, and the consent can be withdrawn at any time.
+
+[Presales] So the platform must apply consent?
+
+[Camille] Yes. If someone withdraws consent, their data must stop being used for marketing analysis within 48 hours. Our DPO insists on that.
+
+[Presales] Any constraint on where the data is stored?
+
+[Camille] In the European Union.
+
+[Presales] Beyond the dashboards, what else is planned?
+
+[Camille] Demand forecasting per store and per product, so we stop running out of best sellers. The data scientists we'll hire next year will build it. The platform has to be ready for that, but the forecasting itself isn't in this project.
+
+[Presales] What should the data team be able to do themselves?
+
+[Thomas] We're three analysts. We know SQL very well, Power BI, and a bit of Python. We want to write our transformations in SQL. We don't want to depend on a vendor for every new indicator.
+
+[Presales] Who would run the platform?
+
+[Thomas] Us, with help from IT. But IT is busy. It must be as managed as possible.
+
+[Presales] Is anything out of scope?
+
+[Camille] Replacing the point-of-sale system. It's old, but it works, and it's another project.
+
+[Presales] What's the budget?
+
+[Camille] Around 15,000 euros a month for the platform, all included. That's what the business case was approved for.
+
+[Presales] And the timeline?
+
+[Camille] Our fiscal year starts in April. I want the store dashboards live for the start of the new fiscal year.
+
+[Presales] What happens if the dashboards aren't ready one morning?
+
+[Thomas] Managers call us, and we send something by email. Annoying, not critical. But if it happens often, they'll stop trusting it.
+
+[Presales] Let me summarise. A platform that gathers the point-of-sale data from SQL Server, the e-commerce data through its API and the loyalty data, so that 150 users see yesterday's figures in Power BI by 8 every morning. About 30 gigabytes a month, 2 terabytes of history. Loyalty data used only with consent, withdrawals applied within 48 hours, data in the EU. The team writes transformations in SQL, the platform is managed, ready for forecasting later. 15,000 euros a month, live in April. Is that correct?
+
+[Camille] Yes, that's it.
+
+[Presales] Open questions: how long you keep data, how fresh the e-commerce data needs to be, and the network link to the server room. Thomas, can you send me the SQL Server schema?
+
+[Thomas] I'll send it this week.

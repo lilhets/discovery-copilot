@@ -1,0 +1,104 @@
+Scenario 05: Kaplo, B2B SaaS for field-service scheduling
+Type: classic cloud workload (growing SaaS, replatforming)
+Call: first discovery call, 50 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Ines (CTO and co-founder, Kaplo)
+  - Mathis (CEO and co-founder, Kaplo)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thanks for joining. I'd like to understand where Kaplo is today, what's driving this project, and your constraints. No slides, just questions, and a summary at the end. Does that work?
+
+[Mathis] Perfect. Ines will cover the technical side, I'll jump in on the business.
+
+[Presales] Great. Can you start with what Kaplo does?
+
+[Mathis] We sell a scheduling tool for companies that send technicians on site. Heating, elevators, alarms. Dispatchers plan the day, technicians get their jobs on their phone, and the customer gets a report at the end.
+
+[Presales] And why are we talking today?
+
+[Mathis] We've grown three times in eighteen months. We have about 300 customer companies, and we just signed our first big account, a national elevator company. They start in March with around 2,000 technicians. Their IT team sent us a security questionnaire, and honestly, our current setup won't pass it.
+
+[Presales] What does the current setup look like?
+
+[Ines] One big virtual server at a hosting provider in Roubaix. The application is a Node.js monolith, with a PostgreSQL database on the same machine. We deploy by connecting to the server and pulling the code. It worked when we were small.
+
+[Presales] How big is the database?
+
+[Ines] About 120 gigabytes. Plus the photos technicians take on site, attached to the reports. That's around 800 gigabytes today, and it grows by maybe 50 gigabytes a month.
+
+[Presales] How many people use the product on a normal day?
+
+[Ines] Around 6,000 daily users. Most of the load is between 7 and 9 in the morning, when dispatchers plan the day and technicians download their jobs. With the elevator company, we expect that to roughly double.
+
+[Presales] What did the security questionnaire ask for that worries you?
+
+[Ines] Three things. They want each customer's data isolated, they don't want their data in the same database as everyone else's. They want their technicians to log in with their own company accounts, through Microsoft Entra ID. And they want proof of backups and a disaster recovery plan, which we don't really have.
+
+[Presales] On isolation, does every customer need that, or only the large ones?
+
+[Ines] Only the large ones for now. Small customers are fine sharing. But we need to be able to give a dedicated database to any customer who asks.
+
+[Presales] And the login through Entra ID, is that only for this customer?
+
+[Mathis] Other enterprise prospects asked for the same thing. We have to support single sign-on with our customers' identity providers. Small customers keep email and password.
+
+[Presales] What about availability? What do you promise your customers today?
+
+[Mathis] Our contracts say 99.9% availability. And the new contract with the elevator company has penalties if we go below that.
+
+[Presales] Is that measured over the month, during working hours, or all the time?
+
+[Mathis] Over the month, all the time. Their technicians also work some nights and weekends for emergencies.
+
+[Presales] And if you lost the last few minutes of data, what would happen?
+
+[Ines] A technician's report could disappear, and that's the document the customer bills from. I'd say we can't lose more than a few minutes, but I don't have an exact number.
+
+[Presales] Where must the data live?
+
+[Mathis] In the European Union. All our customers are French or Belgian, and the elevator company wrote it in the contract.
+
+[Presales] Which other systems does Kaplo connect to?
+
+[Ines] Stripe for our own billing. A Google Calendar and Outlook sync so technicians see their jobs in their calendar. And we send text messages to end customers through an SMS provider when the technician is on the way.
+
+[Presales] Who runs the platform today?
+
+[Ines] We're four developers. I do most of the operations, at night when something breaks. We know Node and PostgreSQL well, a bit of Docker. Nobody has run Kubernetes or anything like that.
+
+[Presales] Would you rather operate the infrastructure yourselves, or use managed services?
+
+[Ines] Managed services, wherever we can. I want my developers building the product. And I want automated deployments, not someone logging into a server.
+
+[Presales] Is the application going to move as it is, or do you plan to change it?
+
+[Ines] We'd keep the Node.js application and the PostgreSQL schema. We don't have time for a rewrite before March. We can split out the photo storage, that's easy.
+
+[Presales] Anything you're thinking about for later?
+
+[Mathis] A native mobile app in Flutter, and some AI to optimise technicians' routes. But that's next year, not this project.
+
+[Presales] Understood, I'll keep those out of scope. What's the deadline?
+
+[Mathis] The elevator company starts on March 1st. We need to be on the new platform, with their security requirements met, by mid-February to have two weeks of testing.
+
+[Presales] And the budget?
+
+[Mathis] We pay about 600 euros a month for hosting today. We know that will go up a lot. Our investors agreed we can go up to 4,000 euros a month for the infrastructure, including the new customer.
+
+[Presales] Is that a hard limit?
+
+[Mathis] For this year, yes.
+
+[Presales] Let me summarise. You're moving the Node.js and PostgreSQL application off a single server before mid-February, for a large customer starting March 1st. You need per-customer database isolation on demand, single sign-on with Entra ID for enterprise customers, 99.9% availability with penalties, almost no data loss, data in the EU, managed services and automated deployments, and a budget ceiling of 4,000 euros a month. Is that right?
+
+[Ines] Yes. And the photos, don't forget they're growing fast.
+
+[Presales] Noted. Open questions: the exact data loss you can accept, the expected peak load with the new customer, and what the questionnaire requires as proof for backups. Ines, could you send me the questionnaire?
+
+[Ines] I'll send it today.
+
+[Mathis] Thanks, talk soon.

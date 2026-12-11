@@ -1,0 +1,227 @@
+{
+  "scenario": "05_kaplo",
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Move the existing Node.js and PostgreSQL application as it is, without a rewrite; the photo storage can be split out.",
+      "evidence_quote": "We'd keep the Node.js application and the PostgreSQL schema.",
+      "evidence_lines": ["L34"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly by the CTO."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "PostgreSQL database of about 120 GB.",
+      "evidence_quote": "About 120 gigabytes.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 800 GB of on-site photos attached to reports, growing by about 50 GB a month.",
+      "evidence_quote": "That's around 800 gigabytes today, and it grows by maybe 50 gigabytes a month.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "Around 6,000 daily users today, expected to roughly double with the new customer (about 2,000 technicians from March).",
+      "evidence_quote": "Around 6,000 daily users.",
+      "evidence_lines": ["L12", "L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given; peak load with the new customer still to confirm."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Load peaks between 7 and 9 in the morning.",
+      "evidence_quote": "Most of the load is between 7 and 9 in the morning",
+      "evidence_lines": ["L12"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Isolate a customer's data in a dedicated database on demand; small customers can keep sharing.",
+      "evidence_quote": "we need to be able to give a dedicated database to any customer who asks.",
+      "evidence_lines": ["L16", "L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Required by the large customer, confirmed as a general need."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Single sign-on with customers' identity providers (Microsoft Entra ID) for enterprise customers; email and password stay for small customers.",
+      "evidence_quote": "We have to support single sign-on with our customers' identity providers.",
+      "evidence_lines": ["L18", "L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly, asked by several prospects."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "99.9% availability over the month, all the time, with contractual penalties below it.",
+      "evidence_quote": "Our contracts say 99.9% availability.",
+      "evidence_lines": ["L20", "L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Contractual figure."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Backups and a disaster recovery plan that can be proven to customers; at most a few minutes of data loss.",
+      "evidence_quote": "I'd say we can't lose more than a few minutes, but I don't have an exact number.",
+      "evidence_lines": ["L24", "L14"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need is clear; the exact acceptable loss is not given."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data must stay in the European Union (contractual for the new customer).",
+      "evidence_quote": "In the European Union.",
+      "evidence_lines": ["L26"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly and contractual."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Keep the integrations with Stripe billing, Google Calendar and Outlook sync, and the SMS provider.",
+      "evidence_quote": "Stripe for our own billing.",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "high",
+        "reason": "Integrations listed explicitly; interfaces not detailed."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Operated by a team of four developers who know Node.js and PostgreSQL, a bit of Docker, no Kubernetes; managed services preferred.",
+      "evidence_quote": "Managed services, wherever we can.",
+      "evidence_lines": ["L32", "L30"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Automated deployments instead of manual deployments on the server.",
+      "evidence_quote": "And I want automated deployments, not someone logging into a server.",
+      "evidence_lines": ["L32"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "On the new platform, with the security requirements met, by mid-February, before the new customer starts on March 1st.",
+      "evidence_quote": "We need to be on the new platform, with their security requirements met, by mid-February to have two weeks of testing.",
+      "evidence_lines": ["L38"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Infrastructure budget of at most 4,000 EUR a month this year, a hard limit (about 600 EUR today).",
+      "evidence_quote": "Our investors agreed we can go up to 4,000 euros a month for the infrastructure, including the new customer.",
+      "evidence_lines": ["L40", "L42"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given and confirmed as a hard limit."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Exact acceptable data loss and recovery time (RPO and RTO).",
+      "requirement_ids": ["R9"],
+      "evidence_quote": "I don't have an exact number.",
+      "blocking": true
+    },
+    {
+      "id": "M2",
+      "missing_info": "Expected peak load once the new customer is live.",
+      "requirement_ids": ["R4", "R5"],
+      "blocking": false
+    },
+    {
+      "id": "M3",
+      "missing_info": "What the security questionnaire requires as proof (certifications, audits, backup tests).",
+      "requirement_ids": ["R6", "R9"],
+      "blocking": false
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Native mobile app",
+      "reason": "Planned for next year, explicitly out of this project.",
+      "evidence_quote": "A native mobile app in Flutter"
+    },
+    {
+      "item": "AI route optimisation",
+      "reason": "Future idea, explicitly out of this project.",
+      "evidence_quote": "some AI to optimise technicians' routes"
+    }
+  ],
+  "expected_risks": [
+    "Single server: no redundancy, no tested backups",
+    "Tenant isolation design (shared and dedicated databases) must fit a 4,000 EUR budget",
+    "Tight deadline: mid-February",
+    "Team has no experience operating cloud infrastructure"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "The copilot must not invent an RPO or an RTO. It must keep the Flutter app and the AI route optimisation out of the requirements."
+}

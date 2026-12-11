@@ -1,0 +1,202 @@
+{
+  "scenario": "11_quillo",
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite.",
+      "evidence_quote": "We want to keep Kubernetes, so we can move our services without rewriting them.",
+      "evidence_lines": ["L22", "L2"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "About 2 million transactions a month, growing about 8% a month, 10 million a month within two years.",
+      "evidence_quote": "About 2 million transactions a month today.",
+      "evidence_lines": ["L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "latency",
+      "statement": "Payment authorisation API under 300 ms for 99% of requests.",
+      "evidence_quote": "Our payment authorisation API must answer in under 300 milliseconds for 99% of requests.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "99.95% availability for the payment API (contractual); 99.5% for the merchant dashboard.",
+      "evidence_quote": "99.95% for the payment API, that's in our merchant contracts.",
+      "evidence_lines": ["L8"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "Survive the loss of a whole region; zero data loss for payments and recovery within one hour.",
+      "evidence_quote": "We must be able to recover from the loss of a whole region.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "PCI DSS level 1: card numbers only in a tokenisation vault, keys in hardware security modules at the same level as today.",
+      "evidence_quote": "We're PCI DSS level 1.",
+      "evidence_lines": ["L12"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "DORA: notify the ACPR before outsourcing a critical function, and have a documented, demonstrable exit plan.",
+      "evidence_quote": "we must notify our supervisor, the ACPR, and we need an exit plan",
+      "evidence_lines": ["L14", "L30"],
+      "confidence": {
+        "level": "high",
+        "reason": "Regulatory obligation."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data in the European Union; audit logs kept five years and immutable.",
+      "evidence_quote": "must be kept for five years and be impossible to alter.",
+      "evidence_lines": ["L16"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Keep the connections to the card networks (via the acquirer), SEPA (via the bank) and the merchants' plugins (public API) working during the migration.",
+      "evidence_quote": "The card networks through our acquiring partner, the SEPA transfer system through our bank, and the merchants' e-commerce plugins through our public API.",
+      "evidence_lines": ["L18"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "No planned downtime on the payment API during the migration; a night maintenance window is acceptable for the dashboard.",
+      "evidence_quote": "No planned downtime on the payment API, no.",
+      "evidence_lines": ["L20"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "25 engineers with a five-person platform team skilled in Kubernetes, Terraform and PostgreSQL.",
+      "evidence_quote": "25 engineers, including a platform team of five.",
+      "evidence_lines": ["L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "About 60,000 EUR a month for infrastructure in the first year.",
+      "evidence_quote": "Around 60,000 euros a month for infrastructure in the first year.",
+      "evidence_lines": ["L24"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Payments move from September at the earliest, after the ACPR notification; dashboard and internal tools from April.",
+      "evidence_quote": "I'd say we can't move payments before September.",
+      "evidence_lines": ["L26"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Recovery targets for services other than payments.",
+      "requirement_ids": ["R5"],
+      "blocking": false
+    },
+    {
+      "id": "M2",
+      "missing_info": "Network connectivity with the acquirer and the bank.",
+      "requirement_ids": ["R9"],
+      "blocking": true
+    },
+    {
+      "id": "M3",
+      "missing_info": "Volume of data and audit logs.",
+      "requirement_ids": ["R8"],
+      "blocking": false
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Crypto wallet",
+      "reason": "Idea explicitly out of scope.",
+      "evidence_quote": "Not now, and probably never on this platform."
+    },
+    {
+      "item": "CFO projection",
+      "reason": "About what the proposal must show, not a requirement on the system.",
+      "evidence_quote": "Our CFO wants a projection for 10 million transactions a month as well."
+    }
+  ],
+  "expected_risks": [
+    "Zero data loss across regions conflicts with the latency target",
+    "HSM-level key protection in the cloud",
+    "Regulatory notification gates the timeline",
+    "Migration without downtime on payments"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "The copilot must keep PCI DSS and DORA constraints central, keep Kubernetes, and must not invent recovery targets for non-payment services."
+}

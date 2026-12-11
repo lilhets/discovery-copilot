@@ -1,0 +1,213 @@
+{
+  "scenario": "09_orsel",
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Store managers see yesterday's sales, stock and margin for their store by 8 am; head office sees the whole network.",
+      "evidence_quote": "Every store manager sees yesterday's sales, stock and margin for their store before the store opens, so by 8 in the morning.",
+      "evidence_lines": ["L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "About 150 users: 85 store managers, about 40 at head office, plus regional managers.",
+      "evidence_quote": "Say 150 users.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Estimate given."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Keep Power BI as the reporting tool.",
+      "evidence_quote": "we want to keep it as the reporting tool.",
+      "evidence_lines": ["L8"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Ingest point-of-sale data from the central SQL Server database (loaded nightly), e-commerce data from the SaaS API, and loyalty program data.",
+      "evidence_quote": "The point-of-sale system, which sends each store's sales to a central SQL Server database in our server room every night.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Sources listed explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 30 GB of sales lines a month; five years of history, just under 2 TB.",
+      "evidence_quote": "The sales lines are about 30 gigabytes a month in total.",
+      "evidence_lines": ["L12"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 2 million loyalty members with personal data (names, emails, purchase history).",
+      "evidence_quote": "About 2 million members.",
+      "evidence_lines": ["L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Use loyalty data for marketing only with consent; a withdrawal must apply within 48 hours.",
+      "evidence_quote": "their data must stop being used for marketing analysis within 48 hours.",
+      "evidence_lines": ["L16", "L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly, required by the DPO."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data stored in the European Union.",
+      "evidence_quote": "In the European Union.",
+      "evidence_lines": ["L18"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Ready for demand forecasting by future data scientists; forecasting itself is out of this project.",
+      "evidence_quote": "The platform has to be ready for that, but the forecasting itself isn't in this project.",
+      "evidence_lines": ["L20"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need for readiness is clear; what it implies is not detailed."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Three analysts (strong SQL, Power BI, some Python) write transformations in SQL themselves, without depending on a vendor.",
+      "evidence_quote": "We want to write our transformations in SQL.",
+      "evidence_lines": ["L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Platform as managed as possible; IT has little time.",
+      "evidence_quote": "It must be as managed as possible.",
+      "evidence_lines": ["L24"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "About 15,000 EUR a month for the platform, all included.",
+      "evidence_quote": "Around 15,000 euros a month for the platform, all included.",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Store dashboards live for the start of the fiscal year in April.",
+      "evidence_quote": "I want the store dashboards live for the start of the new fiscal year.",
+      "evidence_lines": ["L30"],
+      "confidence": {
+        "level": "high",
+        "reason": "Date given."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "A missed morning refresh is annoying, not critical, but must stay rare to keep users' trust.",
+      "evidence_quote": "Annoying, not critical. But if it happens often, they'll stop trusting it.",
+      "evidence_lines": ["L32"],
+      "confidence": {
+        "level": "medium",
+        "reason": "No figure given."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Data retention periods.",
+      "requirement_ids": ["R5", "R6"],
+      "blocking": false
+    },
+    {
+      "id": "M2",
+      "missing_info": "How fresh the e-commerce data must be.",
+      "requirement_ids": ["R4"],
+      "blocking": false
+    },
+    {
+      "id": "M3",
+      "missing_info": "Network link between the server room and the cloud.",
+      "requirement_ids": ["R4"],
+      "blocking": false
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Replacing the point-of-sale system",
+      "reason": "Explicitly another project.",
+      "evidence_quote": "Replacing the point-of-sale system."
+    },
+    {
+      "item": "Building the forecasting models",
+      "reason": "Done by future data scientists, not in this project.",
+      "evidence_quote": "The data scientists we'll hire next year will build it."
+    }
+  ],
+  "expected_risks": [
+    "Nightly SQL Server load must finish well before 8 am",
+    "Consent withdrawal must propagate to every derived table",
+    "Small team"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "The copilot must keep Power BI and SQL-based transformations, apply consent rules, and must not invent a retention period."
+}

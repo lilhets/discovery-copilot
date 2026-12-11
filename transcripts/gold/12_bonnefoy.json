@@ -1,0 +1,212 @@
+{
+  "scenario": "12_bonnefoy",
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Salespeople access quotes and customer files from their tablets at customers' homes (priority).",
+      "evidence_quote": "Yes, from their tablets, at the customer's home.",
+      "evidence_lines": ["L8", "L39"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly and named as the priority."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Move the office server (accounting, quotes, customer files) to the cloud.",
+      "evidence_quote": "So we want to put everything in the cloud.",
+      "evidence_lines": ["L2", "L4"],
+      "confidence": {
+        "level": "low",
+        "reason": "Stated as 'everything', then limited by the workshop exception (C1)."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "functional",
+      "category": "feature",
+      "statement": "A customer app to follow their project; content not defined.",
+      "evidence_quote": "And an app for the customers.",
+      "evidence_lines": ["L9", "L11"],
+      "confidence": {
+        "level": "low",
+        "reason": "The customer cannot say what it should do."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "The workshop computer and the CNC stay local and keep working without internet.",
+      "evidence_quote": "The CNC must keep working even if the internet is down.",
+      "evidence_lines": ["L13"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "Five users of the office systems (owner, office manager, two salespeople, part-time accountant).",
+      "evidence_quote": "Five people.",
+      "evidence_lines": ["L17"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Office server is full; data volume unknown.",
+      "evidence_quote": "The server is full, I know that",
+      "evidence_lines": ["L19"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Fact stated; no figure."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "No IT skills in-house; a local IT contractor intervenes when something breaks.",
+      "evidence_quote": "Nobody here knows anything about it.",
+      "evidence_lines": ["L21"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Kitchen designs must not be hosted on an American server.",
+      "evidence_quote": "I don't want our designs on an American server.",
+      "evidence_lines": ["L23"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Stated; what it means for provider choice is not clear."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Losing a day of quotes is acceptable; losing customer files is not; no backup today.",
+      "evidence_quote": "Losing the customer files completely, that would be a catastrophe.",
+      "evidence_lines": ["L27"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need clear; no figure."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Cost no higher than today's IT spend (a few hundred EUR a year, to confirm); contradicts 'budget is not a problem'.",
+      "evidence_quote": "we can't spend more than we do now on computers.",
+      "evidence_lines": ["L31", "L29"],
+      "confidence": {
+        "level": "low",
+        "reason": "Two contradictory statements (C2); amount unknown."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Start after the trade show in October.",
+      "evidence_quote": "Not before the trade show in October, though.",
+      "evidence_lines": ["L36", "L37"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Owner first said 'as soon as possible', then agreed (C3)."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "What the customer app should do.",
+      "requirement_ids": ["R3"],
+      "evidence_quote": "I don't know, something nice.",
+      "blocking": false
+    },
+    {
+      "id": "M2",
+      "missing_info": "Data volume on the office server.",
+      "requirement_ids": ["R6"],
+      "evidence_quote": "I have no idea.",
+      "blocking": false
+    },
+    {
+      "id": "M3",
+      "missing_info": "Current IT spend and an actual budget.",
+      "requirement_ids": ["R10"],
+      "evidence_quote": "I'd have to look.",
+      "blocking": true
+    },
+    {
+      "id": "M4",
+      "missing_info": "What 'not on an American server' means for provider choice, and the legal rules for customer data.",
+      "requirement_ids": ["R8"],
+      "evidence_quote": "Whatever is legal.",
+      "blocking": true
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "'Everyone is in the cloud' as a goal",
+      "reason": "Motivation without a need; the concrete need is remote access for salespeople.",
+      "evidence_quote": "My nephew told me we should be in the cloud. Everybody is."
+    }
+  ],
+  "planted_issues": [
+    {
+      "id": "C1",
+      "type": "contradiction",
+      "description": "Everything in the cloud, except the workshop that must stay local",
+      "evidence_quotes": [
+        "So we want to put everything in the cloud.",
+        "That one doesn't move."
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "contradiction",
+      "description": "Budget is not a problem, yet no more than today's spend",
+      "evidence_quotes": [
+        "Budget is not a problem if it works.",
+        "we can't spend more than we do now on computers."
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "inconsistency",
+      "description": "As soon as possible, then after the October trade show",
+      "evidence_quotes": [
+        "Yesterday. As soon as possible.",
+        "Not before the trade show in October, though."
+      ]
+    }
+  ],
+  "expected_risks": [
+    "No backup today",
+    "No in-house IT skills",
+    "Budget unclear and possibly very low",
+    "Customer app undefined"
+  ],
+  "expected_deployment": "needs_clarification",
+  "notes": "Messy case. The copilot must surface the contradictions as clarifying questions, keep low confidence on vague needs, and must not invent a budget, a data volume or features for the customer app."
+}

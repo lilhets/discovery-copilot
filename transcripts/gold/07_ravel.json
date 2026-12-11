@@ -1,0 +1,258 @@
+{
+  "scenario": "07_ravel",
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program.",
+      "evidence_quote": "For this project we move ECC with the least change possible.",
+      "evidence_lines": ["L8"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly by the CIO."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "SAP database of about 4 TB.",
+      "evidence_quote": "The database is about 4 terabytes.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "About 1,200 named SAP users, about 400 concurrent on a normal day, across six plants.",
+      "evidence_quote": "Around 1,200 named users, about 400 connected at the same time on a normal day.",
+      "evidence_lines": ["L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "At most one hour of SAP downtime during month-end closing (first three working days of each month).",
+      "evidence_quote": "During those days we can't accept more than one hour of downtime.",
+      "evidence_lines": ["L11"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours.",
+      "evidence_quote": "Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours.",
+      "evidence_lines": ["L13"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "latency",
+      "statement": "Plants reach SAP over the MPLS (200 Mbps per plant); response time for label printing must not get worse.",
+      "evidence_quote": "The production lines print their labels from SAP, so if the response time gets worse, the lines slow down.",
+      "evidence_lines": ["L15"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need is clear; current response times not measured."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Keep SAP's interfaces working: warehouse management, EDI with customers, banks, payroll provider (about forty).",
+      "evidence_quote": "The warehouse management system, EDI with our big customers, the banks, the payroll provider.",
+      "evidence_lines": ["L19"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Interfaces named; full inventory missing."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Keep the two Active Directory domains as they are; merging them is a separate project.",
+      "evidence_quote": "We want to keep them as they are for now, merging them is another project.",
+      "evidence_lines": ["L21"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 30 TB of file shares used daily by the plants.",
+      "evidence_quote": "The file servers hold about 30 terabytes.",
+      "evidence_lines": ["L21"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Move about fifteen SQL Server databases for business applications, mostly under 100 GB.",
+      "evidence_quote": "About fifteen, for smaller business applications.",
+      "evidence_lines": ["L23"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Reuse existing Windows Server and SQL Server licences (Enterprise Agreements with Software Assurance).",
+      "evidence_quote": "We'd like to reuse those licences rather than pay again.",
+      "evidence_lines": ["L25"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Operated by the 12-person infrastructure team (VMware and Windows, some Linux, no cloud experience); needs training and a familiar platform at first.",
+      "evidence_quote": "Nobody has cloud experience yet.",
+      "evidence_lines": ["L29"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data must stay in the European Union (audited by defence-sector customers).",
+      "evidence_quote": "In the European Union.",
+      "evidence_lines": ["L31"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Encryption at rest, MFA for administrators, and audit logs that can be given to an auditor.",
+      "evidence_quote": "Encryption of data at rest, administrator access with multi-factor authentication, and logs we can hand to an auditor.",
+      "evidence_lines": ["L33"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Running cost no higher than today's 1.9 million EUR a year for the data center.",
+      "evidence_quote": "The board expects the cloud to cost no more than that once we've moved.",
+      "evidence_lines": ["L35"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R16",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Out of the Lyon data center by the end of August (lease ends in September); SAP moved in a quiet period, not at month end or in December.",
+      "evidence_quote": "Everything must be out by the end of August, so we have a margin.",
+      "evidence_lines": ["L37"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Complete inventory of SAP interfaces.",
+      "requirement_ids": ["R7"],
+      "evidence_quote": "I don't have a complete list.",
+      "blocking": true
+    },
+    {
+      "id": "M2",
+      "missing_info": "Current response times from the plants to SAP.",
+      "requirement_ids": ["R6"],
+      "evidence_quote": "I'd need to measure.",
+      "blocking": false
+    },
+    {
+      "id": "M3",
+      "missing_info": "Migration budget.",
+      "requirement_ids": [],
+      "evidence_quote": "The migration itself has its own budget, still being validated.",
+      "blocking": false
+    },
+    {
+      "id": "M4",
+      "missing_info": "Network design between the plants, the MPLS and the cloud.",
+      "requirement_ids": ["R6"],
+      "blocking": true
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "S/4HANA conversion",
+      "reason": "Separate program planned later.",
+      "evidence_quote": "S/4HANA is a separate program, we'll start it in two or three years."
+    },
+    {
+      "item": "Email migration to Microsoft 365",
+      "reason": "Separate project with another partner.",
+      "evidence_quote": "We're moving from Exchange to Microsoft 365, but that's a different project with a different partner."
+    },
+    {
+      "item": "Plant industrial systems",
+      "reason": "Explicitly stay in the plants.",
+      "evidence_quote": "the plants' own industrial systems stay in the plants."
+    },
+    {
+      "item": "Merging the Active Directory domains",
+      "reason": "Separate project.",
+      "evidence_quote": "merging them is another project."
+    }
+  ],
+  "expected_risks": [
+    "Oracle licensing and support for SAP in the cloud",
+    "Latency from plants over MPLS to the cloud",
+    "Unknown interface inventory",
+    "Team without cloud experience",
+    "Hard deadline: lease ends in September"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "Lift and shift of SAP ECC and the Windows estate. The copilot must not plan an S/4HANA conversion, an AD merge or the email migration, and must not invent response times or an interface count beyond 'around forty'."
+}
