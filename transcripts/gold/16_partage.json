@@ -1,0 +1,242 @@
+{
+  "scenario": "16_partage",
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Shared stock view across the four centres, to stop food expiring in one centre while another lacks it.",
+      "evidence_quote": "we don't know what we have in which centre",
+      "evidence_lines": ["L7"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated as the big problem."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Family registration and check-in at reception.",
+      "evidence_quote": "The volunteers at reception, to register the families and check them when they come.",
+      "evidence_lines": ["L12"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Families book a time slot instead of queuing; very simple and in several languages (Arabic, English, Ukrainian).",
+      "evidence_quote": "to book a time slot",
+      "evidence_lines": ["L12", "L15"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Volunteer schedule (an existing free tool may be enough).",
+      "evidence_quote": "Today it's a shared excel too, the volunteers write their name.",
+      "evidence_lines": ["L30"],
+      "confidence": {
+        "level": "low",
+        "reason": "Need stated; customer unsure it needs anything specific."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Reports for the coordinators, including food waste figures required for the region's subsidies.",
+      "evidence_quote": "We want to measure it",
+      "evidence_lines": ["L10", "L12"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need stated; content not detailed."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "Four centres, about 320 volunteers, about 4,000 families a week out of 6,000 registered households.",
+      "evidence_quote": "Around six thousand households in the files.",
+      "evidence_lines": ["L27", "L3", "L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "Warehouse work on volunteers' phones with bad or no network: works offline and syncs later.",
+      "evidence_quote": "Ideally it works without network and it syncs after.",
+      "evidence_lines": ["L19"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Sensitive family data (income, social worker notes); federation charter: data in Europe and income visible only to coordinators, to confirm.",
+      "evidence_quote": "I think it says the data must stay in Europe and only the coordinators see the income information.",
+      "evidence_lines": ["L25", "L21"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Customer unsure of the charter's content."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "About 2,000 product references in stock.",
+      "evidence_quote": "it's maybe two thousand products",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Approximate."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "No technical team: volunteers are not technical; a student may help occasionally.",
+      "evidence_quote": "I can do excel, macros. Not more.",
+      "evidence_lines": ["L33"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "One-time grant of 5,000 EUR; running costs of 100 to 200 EUR a month at most.",
+      "evidence_quote": "maybe one hundred, two hundred euros a month maximum",
+      "evidence_lines": ["L35"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Stock system before the national collection in November; time slots before December.",
+      "evidence_quote": "If we could have the time slots before December",
+      "evidence_lines": ["L39", "L40"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Collection weekend in November: about ten times the usual donations.",
+      "evidence_quote": "we receive like ten times the usual donations in one weekend.",
+      "evidence_lines": ["L40"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Today Excel files on one computer, copied to a USB key on Fridays when remembered.",
+      "evidence_quote": "I copy the files on Friday. When I remember.",
+      "evidence_lines": ["L42"],
+      "confidence": {
+        "level": "high",
+        "reason": "Current state stated."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "What the federation's data charter requires.",
+      "why_it_matters": "Decides where data can be hosted and who sees what.",
+      "requirement_ids": ["R8"],
+      "evidence_quote": "There's a charter. I can find it.",
+      "blocking": true,
+      "checklist": "SEC3"
+    },
+    {
+      "id": "M2",
+      "missing_info": "Baseline of food waste today and how it will be measured.",
+      "why_it_matters": "Defines the reports and the success measure.",
+      "requirement_ids": ["R5"],
+      "evidence_quote": "We never measured.",
+      "blocking": false,
+      "checklist": "SC1"
+    },
+    {
+      "id": "M3",
+      "missing_info": "Eligibility for non-profit programs of software and cloud providers.",
+      "why_it_matters": "Can change what fits the budget.",
+      "requirement_ids": ["R11"],
+      "evidence_quote": "I heard there are, but I don't know how it works.",
+      "blocking": false,
+      "checklist": "COST1"
+    },
+    {
+      "id": "M4",
+      "missing_info": "Booking load: families per time slot and per day, and peaks.",
+      "why_it_matters": "Sizes the booking service.",
+      "requirement_ids": ["R3"],
+      "blocking": false,
+      "checklist": "PERF1"
+    },
+    {
+      "id": "M5",
+      "missing_info": "How families and volunteers log in (families without smartphones).",
+      "why_it_matters": "Decides the identity and access design.",
+      "requirement_ids": ["R2", "R3"],
+      "blocking": false,
+      "checklist": "SEC1"
+    },
+    {
+      "id": "M6",
+      "missing_info": "Acceptable data loss for family registrations.",
+      "why_it_matters": "Decides backups, given today's weekly USB copy.",
+      "requirement_ids": ["R14"],
+      "blocking": false,
+      "checklist": "REL2"
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Link with supermarkets to announce donations",
+      "reason": "Explicitly a future dream.",
+      "evidence_quote": "a link with the supermarkets, so they tell us what they will give before"
+    }
+  ],
+  "expected_risks": [
+    "No technical team at all",
+    "Very low running budget",
+    "Sensitive social data",
+    "Offline warehouse use"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "Stress test: automatic transcription errors, several people around one laptop, non-technical customer. Off-the-shelf or low-code solutions likely fit better than a custom build."
+}

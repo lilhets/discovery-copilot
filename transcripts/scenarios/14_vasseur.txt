@@ -1,0 +1,61 @@
+Scenario 14: Vasseur & Associés, business law firm
+Type: stress test (rambling decision maker, off-topic talk, interruptions, call cut short with no summary)
+Call: first discovery call, planned 60 minutes, lasted 35, phone with a bad connection
+Participants:
+  - Presales: presales engineer
+  - Maître Vasseur (Managing partner, Vasseur & Associés)
+  - Inès (Office and IT manager, Vasseur & Associés)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Good morning, thanks for making time. I'd like to understand how the firm works today and what you'd like to improve. Is now still a good time?
+[Maître Vasseur] Yes, yes, go ahead. Well, I have a hearing at eleven, so let's be efficient. You know, I was telling Inès this morning, when I started thirty years ago we had typewriters and a fax, and frankly we worked just as well. But clients today, they want everything immediately, on their phone, at midnight. So here we are.
+[Presales] I understand. What's the main thing you'd like to change?
+[Maître Vasseur] Security. Last year a firm in Lyon, colleagues of ours, got hit by ransomware. Everything encrypted. They couldn't open a single file for three weeks, they had to postpone hearings. Three weeks! I don't want that here. Inès, tell him about our server.
+[Inès] So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server.
+[Presales] How many people work at the firm?
+[Inès] Thirty-two. Twelve lawyers, the rest are paralegals and assistants. And two interns, sometimes three.
+[Maître Vasseur] Thirty-four with the interns. Inès, the interns count, they use the computers too. You know, the interns this year are excellent, one of them comes from Sciences Po, very sharp, she found a case from 1987 that—
+[Inès] Sorry, Maître, the line is cutting. Can you hear us?
+[Presales] Yes, I hear you, it's a bit choppy but it's fine. You mentioned the document management software, which one is it?
+[Inès] It's a software specific to law firms, it's called, um, I always forget, the vendor is a French company. I'll check. It's installed on the server. I don't know if they have a cloud version.
+[Presales] Okay. And how much data is in it?
+[Inès] A lot. We keep everything. The case files go back to 2004. I don't know the size, the IT contractor would know.
+[Maître Vasseur] We have to keep everything, it's the law. Ten years, twenty years, I don't remember exactly, but we keep everything forever anyway, just in case. You never know when a client from 2005 comes back.
+[Presales] Understood. Are there rules about where the client files can be stored?
+[Maître Vasseur] Professional secrecy. Absolutely critical. Our clients are companies, some are listed, some are in mergers. If a document leaks, it's the end of the firm. So, the data stays in France. Actually, ideally, it stays here, in the office. I don't trust these American clouds, with their laws, the, what's it called, the Cloud Act.
+[Inès] But Maître, you also want the lawyers to work from home and from the courts. That's why we're doing this.
+[Maître Vasseur] Yes, yes, both. I want both. That's your job to find how, isn't it? (laughs)
+[Presales] It's a fair challenge. So remote access is part of the need. How do the lawyers work outside the office today?
+[Inès] They mostly don't. They email documents to themselves, which I've told them a hundred times not to do. Some use a VPN that the contractor set up, but it's slow and it disconnects all the time.
+[Presales] How many would work remotely?
+[Inès] All the lawyers, some of the time. On a normal day maybe ten people outside the office. On Fridays more, half the firm works from home on Fridays.
+[Presales] And the email, Exchange on premises, is that something you'd like to change?
+[Inès] Yes, honestly, I'd love to get rid of it. It's the thing that breaks the most.
+[Maître Vasseur] Email is important. You know, last month, a client sent us a contract at eleven at night and the email arrived the next morning at ten. Ten! For a closing! I called the contractor, he said the server was full. Full! How can a server be full?
+[Presales] That's frustrating. If the systems were down for a few hours, what would be the impact?
+[Maître Vasseur] Depends when. If we have a filing deadline at the court, it's a disaster, we can't miss a deadline, it's professional liability. Otherwise, it's annoying.
+[Presales] And losing data, say the last day of work?
+[Inès] A day of documents, that would be really bad. Lawyers draft all day. An hour maybe, if we have to.
+[Maître Vasseur] Nothing. We can't lose anything. Ever.
+[Presales] Okay, noted, we'll come back to that with options. Who handles the IT today?
+[Inès] Me, a bit, for the small things, passwords, printers. And the contractor, he comes when there's a problem. He's not very fast. I'm not technical, I was the office manager and it fell on me.
+[Presales] And backups?
+[Inès] There's a backup on a disk that the contractor set up. I don't know how often it runs. I'm not sure anyone ever tested it.
+[Maître Vasseur] That's exactly the ransomware thing. If the backup is in the office and it gets encrypted too, we're dead.
+[Presales] Right, an offline or separate copy is key for ransomware. On the budget side, do you have an idea?
+[Maître Vasseur] Security has no price. Well. It has a price. We're a firm of thirty people, not a bank. Inès, what do we pay the contractor?
+[Inès] Around fifteen hundred euros a month, plus when he comes for something special. And the server, we'd have to replace it anyway, it's seven years old, so that's maybe twenty thousand euros we wouldn't spend.
+[Presales] Okay. And timing, is there a date?
+[Maître Vasseur] The sooner the better. Before summer, ideally. But not in June, June is the worst month, everybody closes deals before the holidays.
+[Inès] And the server warranty is already over.
+[Presales] Understood. Do you use any other applications that matter?
+[Inès] The billing is linked to the time tracking, the lawyers enter their hours. And the court platform, the lawyers file documents through a secure national portal for lawyers, with a physical key, a USB key. That one is outside our control.
+[Maître Vasseur] Ah, and the phones. Our phone system is old too. Can you do the phones?
+[Presales] Let's note it, we'll see if it's in scope. Two-factor login, do you use it anywhere today?
+[Inès] No. Just passwords. Some of them are written on post-its, I know.
+[Maître Vasseur] Inès, my assistant is calling me, the hearing was moved earlier. I'm so sorry, I have to run. Inès, you continue with him?
+[Inès] I also have to go with you to prepare the file. Can we stop here and do another call next week?
+[Presales] Of course. I'll send you an email with the questions I still have. Thank you both.
+[Maître Vasseur] Thank you, goodbye.

@@ -1,0 +1,22 @@
+{
+  "_about": "Reference checklist used to audit the planted gaps (missing_info) of the gold files. Each topic is something an architect needs before a first design. Grouped by the six pillars of the AWS Well-Architected Framework, plus business topics. A topic becomes a planted gap for a transcript only when (1) it applies to that project and (2) the customer did not give a usable answer in the call. Written in our own words from the public Well-Architected Framework.",
+  "topics": [
+    {"id": "C01", "pillar": "business", "topic": "Users and load", "applies_when": "always", "answered_when": "a number of users or requests is given, today and at peak"},
+    {"id": "C02", "pillar": "performance_efficiency", "topic": "Peaks and growth", "applies_when": "always", "answered_when": "when the peaks happen and how big they are, and expected growth, are given as figures or clear ratios"},
+    {"id": "C03", "pillar": "performance_efficiency", "topic": "Data volume and growth", "applies_when": "the solution stores or moves data", "answered_when": "a volume (GB/TB, rows, files) and a growth rate are given"},
+    {"id": "C04", "pillar": "reliability", "topic": "Acceptable data loss and recovery time (RPO / RTO)", "applies_when": "the solution stores data the business cannot easily rebuild", "answered_when": "a time value is given for data loss and for recovery, or a clear statement that loss is acceptable"},
+    {"id": "C05", "pillar": "reliability", "topic": "Availability target", "applies_when": "the solution is used in production by customers or by staff for daily work", "answered_when": "a percentage, a tolerated downtime, or clear hours when it must work"},
+    {"id": "C06", "pillar": "performance_efficiency", "topic": "Response time target", "applies_when": "people use it interactively and the customer cares about speed", "answered_when": "a time in seconds or ms, with what it applies to"},
+    {"id": "C07", "pillar": "security", "topic": "Data location and its reason", "applies_when": "personal, health, financial or public-sector data, or the customer mentions a location constraint", "answered_when": "where the data must stay and why (law, contract, internal policy)"},
+    {"id": "C08", "pillar": "security", "topic": "Regulatory and certification obligations", "applies_when": "regulated sector (health, payments, finance, public sector) or customers ask for proof", "answered_when": "the regulations or certifications that apply are named, with what they require"},
+    {"id": "C09", "pillar": "security", "topic": "Identity and access", "applies_when": "users log in", "answered_when": "how users authenticate (existing directory, social login, MFA) and who sees what"},
+    {"id": "C10", "pillar": "operational_excellence", "topic": "Interfaces of existing systems", "applies_when": "the solution connects to or replaces existing systems", "answered_when": "for each system: how it exposes data (API, files, database) and whether it can move or must stay"},
+    {"id": "C11", "pillar": "reliability", "topic": "Network between sites and the cloud", "applies_when": "data or users stay on premises, or several sites connect", "answered_when": "the links (type, bandwidth, redundancy) are described"},
+    {"id": "C12", "pillar": "operational_excellence", "topic": "Who operates it, with which skills", "applies_when": "always", "answered_when": "the team that will run it and its skills, or a provider, are named"},
+    {"id": "C13", "pillar": "cost_optimization", "topic": "Budget and current cost", "applies_when": "always", "answered_when": "an amount or range, or the current cost to compare with"},
+    {"id": "C14", "pillar": "business", "topic": "Deadline and its driver", "applies_when": "always", "answered_when": "a date or period, and what drives it"},
+    {"id": "C15", "pillar": "business", "topic": "Success metric", "applies_when": "the project has a business goal that can be measured (AI, analytics, cost or time savings)", "answered_when": "a baseline and a target are given"},
+    {"id": "C16", "pillar": "business", "topic": "Scope of what the solution must do", "applies_when": "a new feature or application is described only in general terms", "answered_when": "the main functions are listed"}
+  ],
+  "not_used": "Sustainability (the sixth pillar) is rarely a discovery question for these customers; it is not used to plant gaps."
+}

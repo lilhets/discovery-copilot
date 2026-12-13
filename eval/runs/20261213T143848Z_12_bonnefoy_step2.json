@@ -1,0 +1,376 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6163,
+    "output_tokens": 2704
+  },
+  "latency_s": 17.62,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the exact functionalities you expect in the customer app, such as viewing project updates, making payments, or scheduling appointments?",
+        "missing_info": "customer app functionalities",
+        "why_it_matters": "The design and development of the app depend on its features.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing of project updates.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific details about the app's functionalities."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the current data volume on your server, or confirm the disk size as mentioned by your IT guy?",
+        "missing_info": "data volume",
+        "why_it_matters": "Accurate sizing of the cloud solution requires knowing the current data volume.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "1 TB of data, as a common size for small businesses.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer admitted not knowing the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify what you currently spend on computers annually, including the IT guy's invoices?",
+        "missing_info": "current computer expenditure",
+        "why_it_matters": "Understanding the budget constraint for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "500 EUR annually, based on the mention of a few hundred euros.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific amount for current spending."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the requirement that kitchen designs should not be hosted on an American server, could you specify the acceptable cloud regions or data residency requirements?",
+        "missing_info": "acceptable cloud regions",
+        "why_it_matters": "Determining the cloud provider and region based on data residency requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "EU-based cloud regions are acceptable.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify acceptable cloud regions beyond avoiding American servers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "In case of data loss, what is the maximum acceptable data loss (RPO) and the required recovery time (RTO) for the office systems?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determining the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 24 hours and RTO of 4 hours, as common for small businesses without critical real-time data.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned redoing quotes from a lost day but did not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How does the accounting software expose its data? Is it through an API, files, or direct database access?",
+        "missing_info": "accounting software data exposure",
+        "why_it_matters": "Understanding how to integrate with the existing accounting system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify how the accounting software exposes its data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the version and license type of the accounting software, and can it run in the cloud?",
+        "missing_info": "accounting software version, license, and cloud compatibility",
+        "why_it_matters": "Determining if the accounting software needs to be migrated or can be hosted in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide details about the accounting software's version, license, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How do the salespeople, Bernard, Julie, and the accountant log in to the office systems?",
+        "missing_info": "user login methods",
+        "why_it_matters": "Understanding the current authentication methods for secure access.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify how users log in to the office systems."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What are the CPU, memory, and storage specifications of the office server?",
+        "missing_info": "server inventory and sizing",
+        "why_it_matters": "Accurate sizing of the cloud solution requires knowing the current server specifications.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide details about the server's specifications."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the exact functionalities you expect in the customer app, such as viewing project updates, making payments, or scheduling appointments?",
+        "missing_info": "customer app functionalities",
+        "why_it_matters": "The design and development of the app depend on its features.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing of project updates.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific details about the app's functionalities."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the current data volume on your server, or confirm the disk size as mentioned by your IT guy?",
+        "missing_info": "data volume",
+        "why_it_matters": "Accurate sizing of the cloud solution requires knowing the current data volume.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "1 TB of data, as a common size for small businesses.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer admitted not knowing the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify what you currently spend on computers annually, including the IT guy's invoices?",
+        "missing_info": "current computer expenditure",
+        "why_it_matters": "Understanding the budget constraint for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "500 EUR annually, based on the mention of a few hundred euros.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific amount for current spending."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the requirement that kitchen designs should not be hosted on an American server, could you specify the acceptable cloud regions or data residency requirements?",
+        "missing_info": "acceptable cloud regions",
+        "why_it_matters": "Determining the cloud provider and region based on data residency requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "EU-based cloud regions are acceptable.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify acceptable cloud regions beyond avoiding American servers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "In case of data loss, what is the maximum acceptable data loss (RPO) and the required recovery time (RTO) for the office systems?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determining the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 24 hours and RTO of 4 hours, as common for small businesses without critical real-time data.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned redoing quotes from a lost day but did not specify RPO and RTO."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

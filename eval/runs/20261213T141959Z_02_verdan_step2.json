@@ -1,0 +1,138 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9617,
+    "output_tokens": 1730
+  },
+  "latency_s": 12.08,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the size of one reading and the total data produced per day?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per reading and GB per day"
+        },
+        "assumption": "Assuming a moderate data volume of 1 KB per reading and 100 MB per machine per day.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The data volume is critical for system design, but the exact numbers are not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud, given it doesn't reveal specific parts being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether sensor data can be processed in the cloud or must remain on-premises.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Assuming sensor data can be stored and processed in the cloud until confirmed otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The legal constraints on data storage and processing are critical for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the maximum acceptable downtime for the dashboards, beyond the one-hour threshold mentioned?",
+        "missing_info": "maximum acceptable downtime for dashboards",
+        "why_it_matters": "This will influence the availability and redundancy requirements for the dashboard system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Assuming a maximum acceptable downtime of 2 hours for the dashboards.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact downtime tolerance for dashboards is needed for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget envelope for the pilot phase, or at least a range you are comfortable with?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a budget range of 50,000 to 100,000 EUR for the pilot phase.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The budget is critical for aligning the solution with the customer's financial expectations."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

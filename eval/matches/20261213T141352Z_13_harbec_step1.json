@@ -1,0 +1,395 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "Reduce the full build time of the game to less than one hour.",
+    "gold": "Build pipeline for the Unreal Engine 5 game: a full build in under one hour (about four hours today on six office PCs).",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "Enable parallel builds for multiple platforms.",
+    "gold": "Build pipeline for the Unreal Engine 5 game: a full build in under one hour (about four hours today on six office PCs).",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "Support builds for PC, PlayStation, and Xbox platforms.",
+    "gold": "Run several builds in parallel for several target platforms (PC first, consoles about a year after launch)."
+  },
+  "R4": {
+    "gold_ids": [
+      "R14",
+      "R4"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "Planned closed beta in January with up to five thousand players.",
+    "gold": "Closed beta in January, Steam early access at the end of March."
+  },
+  "R5": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "Early access launch planned for end of March.",
+    "gold": "Closed beta in January, Steam early access at the end of March.",
+    "reviewed": true
+  },
+  "R6": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.24,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "Expected player count at early access launch ranges from five thousand to fifty thousand concurrent players.",
+    "gold": "Closed beta in January with about 5,000 players; early access between 5,000 and 50,000 concurrent players on the first weekend."
+  },
+  "R7": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "Dedicated servers are required for multiplayer sessions to prevent cheating.",
+    "gold": "Dedicated, authoritative game servers for four-player co-op sessions, no peer to peer (anti-cheat)."
+  },
+  "R8": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "Players require a ping under sixty to seventy milliseconds for a good co-op gaming experience.",
+    "gold": "Players in Europe and North America at launch; ping under about 60 to 70 ms, above 100 ms feels bad."
+  },
+  "R9": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "One game session consists of four players on one server process.",
+    "gold": "World saved every ten minutes and at session end; losing more than ten minutes of progress is not acceptable.",
+    "reviewed": true
+  },
+  "R10": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "Game sessions can last up to two hours with world saves every ten minutes.",
+    "gold": "World saved every ten minutes and at session end; losing more than ten minutes of progress is not acceptable."
+  },
+  "R11": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "Use Steam for player login.",
+    "gold": "Players log in with their Steam account; no own passwords."
+  },
+  "R12": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.21,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "Comply with GDPR for European players.",
+    "gold": "Player data under GDPR for European players (publisher requirements document)."
+  },
+  "R13": {
+    "gold_ids": [],
+    "similarity": 0.17,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "High uptime requirement during the launch week, around ninety-nine percent.",
+    "gold": "Player data under GDPR for European players (publisher requirements document).",
+    "reviewed": true
+  },
+  "R14": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.22,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "The solution must be simple or managed, as the operations team has little experience.",
+    "gold": "Operated by two people (CTO and one engine programmer) with little operations experience: simple or managed services."
+  },
+  "R15": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "Deploy new versions of the game weekly during the first month post-launch.",
+    "gold": "Weekly patches in the first month; client and server versions must always match."
+  },
+  "R16": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L40"
+    ],
+    "predicted": "Keep using Perforce for version control.",
+    "gold": "Keep Perforce as version control (depot about 8 TB and growing); Jenkins can be replaced."
+  },
+  "R17": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "Implement protection against DDoS attacks.",
+    "gold": "Protection against DDoS attacks, especially at launch."
+  },
+  "R18": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L47"
+    ],
+    "predicted": "Budget for build tools is around eight thousand euros a month, including licenses.",
+    "gold": "Tools budget of about 8,000 EUR a month covering tools and licences, not only infrastructure; game server costs partly paid by the publisher, to confirm."
+  },
+  "R19": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.12,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The game will be initially launched on PC via Steam, with PlayStation and Xbox versions planned for one year after launch.",
+    "gold": "Run several builds in parallel for several target platforms (PC first, consoles about a year after launch).",
+    "reviewed": true
+  },
+  "R20": {
+    "gold_ids": [
+      "R14",
+      "R4"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "The game is planned for early access on Steam at the end of March, with a closed beta in January involving around five thousand players.",
+    "gold": "Closed beta in January, Steam early access at the end of March."
+  },
+  "R21": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "The game is expected to have between five and fifty thousand concurrent players during the first weekend of early access.",
+    "gold": "Closed beta in January with about 5,000 players; early access between 5,000 and 50,000 concurrent players on the first weekend."
+  },
+  "R22": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "Players will log in using their Steam accounts.",
+    "gold": "Players log in with their Steam account; no own passwords."
+  },
+  "R23": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The game requires weekly patches for the first month, with matching client and server versions.",
+    "gold": "Weekly patches in the first month; client and server versions must always match."
+  },
+  "R24": {
+    "gold_ids": [
+      "R3",
+      "R12"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The game servers must be authoritative to prevent cheating and include DDoS protection.",
+    "gold": "Protection against DDoS attacks, especially at launch.",
+    "reviewed": true
+  },
+  "R25": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L47"
+    ],
+    "predicted": "The budget for build tools is approximately eight thousand euros per month, with additional costs for game servers to be confirmed.",
+    "gold": "Tools budget of about 8,000 EUR a month covering tools and licences, not only infrastructure; game server costs partly paid by the publisher, to confirm."
+  },
+  "R26": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must support building for multiple targets in parallel.",
+    "gold": "Build pipeline for the Unreal Engine 5 game: a full build in under one hour (about four hours today on six office PCs).",
+    "reviewed": true
+  },
+  "R27": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.19,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The primary player locations are Europe and North America, with a possible presence in Brazil.",
+    "gold": "Players in Europe and North America at launch; ping under about 60 to 70 ms, above 100 ms feels bad."
+  },
+  "R28": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.37,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The world is saved every ten minutes during a game session.",
+    "gold": "World saved every ten minutes and at session end; losing more than ten minutes of progress is not acceptable."
+  },
+  "R29": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must include a backend for player accounts, inventory, world saves, and matchmaking.",
+    "gold": "Game backend for player accounts, inventory, world saves and matchmaking, preferably a ready-made service."
+  },
+  "R30": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "Player login must be integrated with Steam.",
+    "gold": "Players log in with their Steam account; no own passwords."
+  },
+  "R31": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must support weekly patches for the first month post-launch.",
+    "gold": "Weekly patches in the first month; client and server versions must always match."
+  },
+  "R32": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must ensure that client and server versions match for each patch.",
+    "gold": "Weekly patches in the first month; client and server versions must always match."
+  },
+  "R33": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L40"
+    ],
+    "predicted": "The version control system Perforce must be retained.",
+    "gold": "Keep Perforce as version control (depot about 8 TB and growing); Jenkins can be replaced."
+  },
+  "R34": {
+    "gold_ids": [],
+    "similarity": 0.13,
+    "shared_lines": [],
+    "predicted": "The Perforce server may need to be moved to the cloud to avoid excessive data transfer over the internet.",
+    "gold": "Tools budget of about 8,000 EUR a month covering tools and licences, not only infrastructure; game server costs partly paid by the publisher, to confirm.",
+    "reviewed": true
+  },
+  "R35": {
+    "gold_ids": [
+      "R3",
+      "R12"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The system must protect against cheating and DDoS attacks.",
+    "gold": "Protection against DDoS attacks, especially at launch.",
+    "reviewed": true
+  }
+}

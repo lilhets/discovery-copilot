@@ -1,0 +1,59 @@
+Scenario 16: Partage Solidaire, food bank association
+Type: stress test (automatic speech-to-text with errors, several volunteers talking at once, non-technical customer, very low budget)
+Call: first discovery call, 50 minutes, video with poor audio, transcribed automatically without correction
+Participants:
+  - Presales: presales engineer
+  - Martine (Volunteer president, Partage Solidaire)
+  - Karim (Volunteer, logistics coordinator, Partage Solidaire)
+  - Élodie (Salaried coordinator, Partage Solidaire)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Hello everyone, can you hear me? Okay. Thanks for having me. I'd like to understand how the association works and what you need. I'll do a summary at the end.
+[Martine] Yes hello, we hear you, there's, there's three of us around the laptop so it might be noisy. So we are Partage Solidaire, we're a food bank, we have four distribution centres in the north, around Lille, and about three hundred volunteers.
+[Karim] Three hundred and twenty.
+[Martine] Three hundred and twenty, thank you Karim. And we help around four thousand families every week.
+[Presales] That's a lot of families. What would you like to change?
+[Élodie] So today everything is in excel, excel files that are on, um, one computer in the main centre, and people email each other the files, and we have like ten versions of the same file. The families registration, the stock, the volunteer schedule, everything.
+[Karim] And the stock is the big problem. We receive donations from super markets every day, fresh foot, and we don't know what we have in which centre. So we throw away food because it expires in one centre while another centre is missing it.
+[Presales] So stock visibility across the four centres is a key need. How much food goes to waste today?
+[Karim] I don't know exactly. A lot. Maybe, I don't know, a few tonnes a month? We never measured.
+[Élodie] We want to measure it, the region gives us subsidise and they ask for numbers now.
+[Presales] Okay. Who would use the new system?
+[Élodie] The volunteers at reception, to register the families and check them when they come. The volunteers in the warehouse for the stock. Me and Martine for the reports. And the families maybe, to book a time slot, because now they queue outside for one hour, in the rain sometimes.
+[Martine] That's important for me, the queue. It's not dignified.
+[Presales] I understand. So families booking a time slot. Do the families have smartphones?
+[Élodie] Most of them yes. Some no. Some don't speak French well. So it must be very simple, and in several languages. Arabic, English, maybe you Ukrainian now.
+[Presales] And the volunteers, what devices do they use?
+[Karim] Their own phones mostly. We have two old laptops per centre. The wifi in the warehouses is, uh, it's bad. In the cold room there's no net work at all.
+[Presales] So the warehouse work must handle a bad or missing connection.
+[Karim] Yes. Ideally it works without network and it syncs after.
+[Presales] What data do you keep about the families?
+[Élodie] Name, address, number of people in the household, the income level, because there are conditions to receive help, and sometimes the social worker's notes. It's sensitive. Some families are in very difficult situations.
+[Martine] We had the, the G D P R training from the federation last year. We know we have to be careful. The federation has rules too, I think, about the data.
+[Presales] Do you know what the federation's rules say?
+[Martine] Not by heart, no. Élodie?
+[Élodie] There's a charter. I can find it. I think it says the data must stay in Europe and only the coordinators see the income information.
+[Presales] Okay, we'll check the charter. How many families are registered in total?
+[Élodie] Around six thousand households in the files. Four thousand come every week.
+[Karim] And the stock, it's maybe two thousand products, different products I mean, references.
+[Presales] And the volunteer schedule?
+[Élodie] Today it's a shared excel too, the volunteers write their name. It's a mess. There's free tools for that, maybe we don't need something special. I don't know.
+[Presales] Okay. Who would manage the system, technically?
+[Martine] Nobody! (laughs) We're all retired or, I was a teacher. Karim works in logistics, he's the most technical.
+[Karim] I can do excel, macros. Not more. There's a student, the son of a volunteer, who made our website, maybe he can help, but he's not always available.
+[Presales] So it must be something that runs without a technical team. What's the budget?
+[Élodie] Very little. We have a grant from a, the foundation of a super market chain, five thousand euro's, for the digital project. One time. And after, the running costs, maybe one hundred, two hundred euros a month maximum. Every euro we spend on computers is food we don't buy.
+[Presales] Understood, that's a key constraint. Do you know if you're eligible for non-profit programs from software or cloud providers?
+[Élodie] I heard there are, but I don't know how it works.
+[Presales] Okay, we'll look at that. Is there a deadline?
+[Martine] The winter. In winter we have more families, and the cold, the queue outside is terrible. If we could have the time slots before December, it would change a lot.
+[Karim] And the stock before the big collection in November, the national collection weekend, we receive like ten times the usual donations in one weekend.
+[Presales] So the stock system before the November collection, and time slots before December. What about the current computer, the one with the excel files, is it backed up?
+[Élodie] There's a USB key. I copy the files on Friday. When I remember.
+[Presales] Okay. Anything you want for later?
+[Martine] One day, a, how do you say, a link with the supermarkets, so they tell us what they will give before. But that's a dream.
+[Presales] Noted, later. Let me summarise. Four centres, about 320 volunteers, 4,000 families a week out of 6,000 registered. Today everything is in Excel files on one computer. You need stock visibility across the centres to stop food waste, with warehouse use on volunteers' phones and bad or no network, so it should work offline and sync. Family registration and check-in, with sensitive data, rules from the federation charter, data in Europe, income visible only to coordinators. A time-slot booking for families, simple and in several languages. The volunteer schedule, maybe with an existing free tool. No technical team, a one-time budget of 5,000 euros and 100 to 200 euros a month at most. Stock before the November collection, time slots before December. Correct?
+[Élodie] Yes. That's it.
+[Martine] Thank you, it's very kind of you to help us.

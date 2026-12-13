@@ -1,0 +1,186 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4211,
+    "output_tokens": 1242
+  },
+  "latency_s": 7.96,
+  "calls": 1,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "Database and photos size",
+        "why_it_matters": "This information is crucial for determining the storage requirements and potential migration challenges.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Assuming a database size of 10 GB and product photos size of 50 GB.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the database size is unknown and needs to be checked."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Would losing up to one hour of orders be acceptable, or must it be close to zero?",
+        "missing_info": "Acceptable data loss (RPO)",
+        "why_it_matters": "This will determine the disaster recovery strategy and the level of redundancy needed.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Up to one hour",
+            "Close to zero"
+          ]
+        },
+        "assumption": "Assuming an RPO of 1 hour.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows that the customer is concerned about losing orders but did not provide a specific RPO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected traffic volume in Belgium and Switzerland after the launch?",
+        "missing_info": "Traffic volume in new countries",
+        "why_it_matters": "This will help in scaling the platform to handle the increased load from new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Assuming an additional 10,000 visitors per day in the new countries.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L19",
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the launch in new countries but does not specify the expected traffic."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide an estimated budget range for the project, and what is the current cost you are comparing it with?",
+        "missing_info": "Budget range and current cost",
+        "why_it_matters": "This will help in aligning the proposed solution with the customer's financial expectations.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per month"
+        },
+        "assumption": "Assuming a budget range of 5,000 to 10,000 EUR per month.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget is still being worked on and needs to be provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How does the warehouse software expose its data, and who owns it?",
+        "missing_info": "Data exposure and ownership of warehouse software",
+        "why_it_matters": "This will determine how the platform will integrate with the warehouse software.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the warehouse software exposes data via a file export and is owned by an external party.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the warehouse software but does not specify how it exposes data or who owns it."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the current version of the PHP application, and can it run in the cloud?",
+        "missing_info": "PHP application version and cloud compatibility",
+        "why_it_matters": "This will determine the migration approach and any necessary modifications.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the PHP application is version 7.4 and can run in the cloud with minor adjustments.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L11",
+          "L22"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the PHP application but does not specify its version or cloud compatibility."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

@@ -1,0 +1,398 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3911,
+    "output_tokens": 2454
+  },
+  "latency_s": 13.62,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "answered",
+      "lines": [
+        "L19",
+        "L20"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "answered",
+      "lines": [
+        "L32"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L25",
+        "L26"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "OPS3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC1",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L14"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L16"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL1",
+      "status": "vague",
+      "lines": [
+        "L24"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL4",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "status": "answered",
+      "lines": [
+        "L6"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "vague",
+      "lines": [
+        "L22"
+      ]
+    },
+    {
+      "topic": "PERF3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "INT1",
+      "item": "courier API",
+      "status": "answered",
+      "lines": [
+        "L10"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "payment provider",
+      "status": "answered",
+      "lines": [
+        "L12"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "answered",
+      "lines": [
+        "L30"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "gap",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How do you currently deploy changes to the site, and who is responsible for this process?",
+        "missing_info": "Change deployment process and responsible person",
+        "why_it_matters": "To understand the current deployment model and who will be involved in future changes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Manual deployment by the freelancer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What monitoring tools do you currently use, and who is notified in case of issues?",
+        "missing_info": "Monitoring tools and alert recipients",
+        "why_it_matters": "To determine the current monitoring setup and who will be responsible for addressing issues.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific monitoring tools are in use.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How do users and administrators currently log in to the system?",
+        "missing_info": "Login methods for users and administrators",
+        "why_it_matters": "To understand the current authentication process and any requirements for changes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard WordPress login for users and administrators.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any specific logs or proofs that must be maintained, and for whom?",
+        "missing_info": "Required logs and their recipients",
+        "why_it_matters": "To determine any legal or compliance requirements for logging.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific logging requirements.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the target availability as a percentage for the system, especially during peak times?",
+        "missing_info": "Availability target",
+        "why_it_matters": "To determine the required availability and any necessary design changes.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability during peak times.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The availability requirement was vaguely stated."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for customer data?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "To determine the backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Do you currently have backups, and how often are restore tests performed?",
+        "missing_info": "Backup and restore test frequency",
+        "why_it_matters": "To understand the current backup strategy and any necessary changes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No regular backups or restore tests.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links between your site, the courier, and the payment provider?",
+        "missing_info": "Network links details",
+        "why_it_matters": "To understand the current network setup and any necessary changes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the current size of your media library, and how many products do you have?",
+        "missing_info": "Media library size and number of products",
+        "why_it_matters": "To determine the current data volume and any necessary changes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown media library size and number of products.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "How many orders do you typically take per delivery slot at peak times?",
+        "missing_info": "Orders per delivery slot at peak",
+        "why_it_matters": "To understand the peak load and any necessary design changes.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "Unknown number of orders per delivery slot at peak.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q11",
+        "question": "Are there any existing licenses or contracts (e.g., for the database, operating system, ERP) that can be used in the cloud?",
+        "missing_info": "Existing licenses and contracts",
+        "why_it_matters": "To determine any cost-saving opportunities or constraints.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No existing licenses or contracts.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175632Z_08_marin_step1.json"
+}

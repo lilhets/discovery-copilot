@@ -1,0 +1,363 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10222,
+    "output_tokens": 4345
+  },
+  "latency_s": 22.18,
+  "calls": 2,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "answered",
+      "lines": [
+        "L2",
+        "L4"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L8",
+        "L10",
+        "L23"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "answered",
+      "lines": [
+        "L30"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "OPS3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC1",
+      "status": "answered",
+      "lines": [
+        "L14"
+      ]
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L12"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L12"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "answered",
+      "lines": [
+        "L14"
+      ]
+    },
+    {
+      "topic": "REL1",
+      "status": "answered",
+      "lines": [
+        "L22"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL4",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "status": "answered",
+      "lines": [
+        "L20"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "PERF3",
+      "status": "answered",
+      "lines": [
+        "L6"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "online booking provider",
+      "status": "answered",
+      "lines": [
+        "L8"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "patient record software",
+      "status": "answered",
+      "lines": [
+        "L10"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "PACS",
+      "status": "gap",
+      "lines": [
+        "L6"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "gap",
+      "lines": [
+        "L32"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "gap",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How will changes to the portal be deployed, and who will be responsible for this?",
+        "missing_info": "deployment process and responsible party",
+        "why_it_matters": "This will determine the operational model and the need for any additional tools or services.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Manual deployment by the IT team.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The IT team's limited skills suggest a need for clarification on deployment processes."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What monitoring and alerting mechanisms are in place, and who is responsible for addressing alerts?",
+        "missing_info": "monitoring and alerting details",
+        "why_it_matters": "This will influence the choice of monitoring tools and the operational model.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic monitoring with manual alerts.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The IT team's limited skills suggest a need for clarification on monitoring and alerting."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the portal's data?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a robust backup and disaster recovery plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any existing backup and restore processes in place for the portal's data?",
+        "missing_info": "backup and restore details",
+        "why_it_matters": "This will inform the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No existing backup and restore processes.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for understanding the current state and planning improvements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What are the network links between the clinics, partners, and the cloud?",
+        "missing_info": "network links",
+        "why_it_matters": "This will influence the design of the network architecture and data transfer mechanisms.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connections.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Critical for ensuring reliable data transfer and connectivity."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the target response time for the portal, and which pages or APIs does this apply to?",
+        "missing_info": "response time target",
+        "why_it_matters": "This will influence the performance optimization and scaling strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "milliseconds"
+        },
+        "assumption": "Target response time of 2000 milliseconds for all pages and APIs.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for ensuring a good user experience."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How are exam images pulled from the PACS in each clinic?",
+        "missing_info": "PACS integration details",
+        "why_it_matters": "This will determine the integration approach and any necessary middleware.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Direct API integration.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for ensuring seamless data flow from the PACS to the portal."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the estimated yearly cost per clinic for the portal?",
+        "missing_info": "yearly cost per clinic",
+        "why_it_matters": "This will influence the budgeting and financial planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "Yearly cost per clinic of 10,000 EUR.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for aligning the project with the board's expectations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Are there any existing licenses or contracts (database, operating system, ERP) that can be used in the cloud?",
+        "missing_info": "existing licenses and contracts",
+        "why_it_matters": "This will influence the cost and feasibility of the cloud migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No existing licenses or contracts.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for optimizing costs and leveraging existing investments."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175546Z_06_avea_step1.json"
+}

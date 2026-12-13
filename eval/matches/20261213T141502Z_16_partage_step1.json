@@ -1,0 +1,171 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L7"
+    ],
+    "predicted": "Stock visibility across the four distribution centres to reduce food waste.",
+    "gold": "Shared stock view across the four centres, to stop food expiring in one centre while another lacks it."
+  },
+  "R2": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.15,
+    "shared_lines": [],
+    "predicted": "The system must allow volunteers to manage stock using their own phones.",
+    "gold": "Shared stock view across the four centres, to stop food expiring in one centre while another lacks it.",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "The system must handle bad or missing network connections in warehouses.",
+    "gold": "Warehouse work on volunteers' phones with bad or no network: works offline and syncs later."
+  },
+  "R4": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must allow families to book time slots for their visits.",
+    "gold": "Family registration and check-in at reception.",
+    "reviewed": true
+  },
+  "R5": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L15"
+    ],
+    "predicted": "The time slot booking system must be simple and available in multiple languages (Arabic, English, possibly Ukrainian).",
+    "gold": "Families book a time slot instead of queuing; very simple and in several languages (Arabic, English, Ukrainian)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must allow volunteers to register and check in families.",
+    "gold": "Family registration and check-in at reception."
+  },
+  "R7": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The system must manage a volunteer schedule.",
+    "gold": "Volunteer schedule (an existing free tool may be enough)."
+  },
+  "R8": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The system must handle sensitive data including names, addresses, number of people in the household, income levels, and social worker's notes.",
+    "gold": "Sensitive family data (income, social worker notes); federation charter: data in Europe and income visible only to coordinators, to confirm."
+  },
+  "R9": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L25"
+    ],
+    "predicted": "The system must comply with GDPR and the federation's data charter, ensuring data stays in Europe and income information is only visible to coordinators.",
+    "gold": "Sensitive family data (income, social worker notes); federation charter: data in Europe and income visible only to coordinators, to confirm."
+  },
+  "R10": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.24,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must be used by around 320 volunteers and 4,000 families per week.",
+    "gold": "Family registration and check-in at reception.",
+    "reviewed": true
+  },
+  "R11": {
+    "gold_ids": [
+      "R9",
+      "R6"
+    ],
+    "similarity": 0.35,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must handle approximately 6,000 registered households and 2,000 different stock product references.",
+    "gold": "About 2,000 product references in stock."
+  },
+  "R12": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.21,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "The system must be manageable without a dedicated technical team.",
+    "gold": "No technical team: volunteers are not technical; a student may help occasionally."
+  },
+  "R13": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The system must be developed within a one-time budget of 5,000 euros and monthly running costs of 100 to 200 euros.",
+    "gold": "One-time grant of 5,000 EUR; running costs of 100 to 200 EUR a month at most."
+  },
+  "R14": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L39",
+      "L40"
+    ],
+    "predicted": "The stock management system must be operational before the November collection, and the time slot booking system must be operational before December.",
+    "gold": "Stock system before the national collection in November; time slots before December.",
+    "reviewed": true
+  },
+  "R15": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L27"
+    ],
+    "predicted": "The system must handle around 6,000 registered households, with 4,000 coming every week.",
+    "gold": "Four centres, about 320 volunteers, about 4,000 families a week out of 6,000 registered households."
+  }
+}

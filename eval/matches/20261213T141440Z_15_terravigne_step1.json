@@ -1,0 +1,160 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The platform must scale from approximately 120 to 600 estates.",
+    "gold": "Grow from about 120 to 600 estates within a year (about 200 from the Chilean distributor)."
+  },
+  "R2": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The platform must handle an increase in the number of sensors from 9,000 to potentially more, with new sensors sending data every five minutes during the irrigation season.",
+    "gold": "About 9,000 sensors today (20 to 200 per estate), reading every 15 minutes; the new generation sends every five minutes in season."
+  },
+  "R3": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The platform must ensure no loss of sensor readings; sensors have a buffer that can hold about two hours of readings, and any outage longer than this will result in permanent data loss.",
+    "gold": "Ingestion outages must stay under about two hours: sensors buffer two hours of readings, beyond that data is lost."
+  },
+  "R4": {
+    "gold_ids": [
+      "R4",
+      "R5"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "Sensor readings should appear in the app within five minutes, with frost alerts requiring much faster delivery.",
+    "gold": "Frost alerts sent fast by SMS and push notification (today a cron job every five minutes).",
+    "reviewed": true
+  },
+  "R5": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "European customers' data must reside in Europe, while the data location for Chile is yet to be determined.",
+    "gold": "European customers' data stays in Europe (contractual)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The platform must retain sensor readings indefinitely, with agronomists requiring at least ten seasons of history for model training.",
+    "gold": "Keep at least ten seasons of history; four seasons today, about 600 GB."
+  },
+  "R7": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The platform will be used by winegrowers, vineyard managers (2-3 per estate), three agronomists, and the distributor in Chile with access to their customers only.",
+    "gold": "Users: two or three per estate, three agronomists, and the Chilean distributor seeing only its own customers."
+  },
+  "R8": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The operations team is small, consisting of the CTO and two backend developers, with a preference for light operations to keep developers focused on the product.",
+    "gold": "Team of three (Python, PostgreSQL, Docker, Linux), no full-time operations; operations must stay light."
+  },
+  "R9": {
+    "gold_ids": [
+      "R12",
+      "R13"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "The platform must integrate with a LoRaWAN network server, a weather API, and irrigation controllers from two specific brands.",
+    "gold": "Receive readings from the hosted LoRaWAN network server through webhooks; use a paid weather API."
+  },
+  "R10": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L40"
+    ],
+    "predicted": "The budget for the platform is up to approximately 3,000 euros a month, with any increase above this requiring board approval.",
+    "gold": "Up to about 3,000 EUR a month in the next year (about 400 today); above that needs the board."
+  },
+  "R11": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The new platform must be operational before the start of the irrigation season in April in Europe and consider the seasonal traffic peaks, especially during harvest time.",
+    "gold": "Harvest peak (September, October): about five times the normal app traffic, season reports run at the same time.",
+    "reviewed": true
+  },
+  "R12": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The platform must handle peak traffic during the harvest season, which may be five times the normal app traffic.",
+    "gold": "Harvest peak (September, October): about five times the normal app traffic, season reports run at the same time."
+  },
+  "R13": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The platform must ensure no loss of sensor readings, with sensors buffering data for about two hours during network outages.",
+    "gold": "Ingestion outages must stay under about two hours: sensors buffer two hours of readings, beyond that data is lost."
+  },
+  "R14": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The platform's operations must remain light, with the current team comfortable with Python, Postgres, and Docker.",
+    "gold": "Team of three (Python, PostgreSQL, Docker, Linux), no full-time operations; operations must stay light."
+  }
+}

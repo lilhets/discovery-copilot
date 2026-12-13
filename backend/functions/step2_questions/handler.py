@@ -3,12 +3,13 @@
 Usage: python backend/functions/step2_questions/handler.py <step 1 run file>
 
 Switches (environment variables):
-  PROMPT_VERSION  prompt file in prompts/ (default step2_questions.v2)
+  PROMPT_VERSION  prompt file in prompts/ (default step2_questions.v2; v3 adds a checklist review)
   HINTS           1 = give the model the checklist topics with no requirement (default 0: no gain measured)
   RETRY           1 = one retry with the validation errors (default 1)
   SAMPLES         number of generations merged (default 1)
   TEMPERATURE     default 0, or 0.5 when SAMPLES > 1
   REPAIR          1 = deterministic fixes before validation (default 1)
+  REFINE          1 = a second call reviews the list and adds missed gaps (self-refine, default 1)
 """
 import json
 import os
@@ -34,6 +35,7 @@ def config_from_env():
         "samples": samples,
         "temperature": float(os.environ.get("TEMPERATURE", "0.5" if samples > 1 else "0")),
         "repair": os.environ.get("REPAIR", "1") == "1",
+        "refine": os.environ.get("REFINE", "1") == "1",
     }
 
 
@@ -58,6 +60,9 @@ def generate_once(system, user, lines, req_ids, cfg, totals):
         totals["model"] = result.model
         try:
             output = extract_json(result.text)
+            if isinstance(output, dict) and "review" in output:
+                # Prompt v3+: the checklist review is kept in the run file, not in the questions.
+                totals["reviews"].append(output.pop("review"))
             if cfg["repair"]:
                 output, log = repair_questions(output, lines, req_ids)
                 totals["repairs"] += log
@@ -79,7 +84,7 @@ def run_step2(transcript, requirements, cfg=None):
     req_ids = {r["id"] for r in requirements}
     user = build_user_message(numbered, requirements, cfg)
 
-    totals = {"input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "calls": 0, "model": None, "repairs": []}
+    totals = {"input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "calls": 0, "model": None, "repairs": [], "reviews": []}
     samples = [generate_once(system, user, lines, req_ids, cfg, totals) for _ in range(cfg["samples"])]
     valid = [out for out, errs, _, _ in samples if not errs]
     if valid:
@@ -87,6 +92,16 @@ def run_step2(transcript, requirements, cfg=None):
         errors = validate_questions(output, lines, req_ids)
     else:
         output, errors = samples[0][0], samples[0][1]
+
+    first_pass = None
+    if cfg["refine"] and output and not errors:
+        # Self-refine: a second call reviews the list against targeted checks and returns the full list.
+        refine_system = (ROOT / "prompts" / "step2_refine.v1.md").read_text()
+        refine_user = user + f"\n\n<questions>\n{json.dumps(output, indent=1, ensure_ascii=False)}\n</questions>"
+        refined, refine_errors, _, _ = generate_once(refine_system, refine_user, lines, req_ids, cfg, totals)
+        if refined and not refine_errors:
+            first_pass = output
+            output, errors = refined, []
 
     return {
         "step": "step2_questions",
@@ -98,10 +113,12 @@ def run_step2(transcript, requirements, cfg=None):
         "latency_s": round(totals["latency_s"], 2),
         "calls": totals["calls"],
         "repairs": totals["repairs"],
+        "review": totals["reviews"][-1] if totals["reviews"] else None,
         "samples": [{"valid": not errs, "errors": errs, "attempts": a} for _, errs, _, a in samples],
         "valid": not errors,
         "errors": errors,
         "output": output,
+        "first_pass": first_pass,
         "raw_text": None if output else samples[0][2],
     }
 

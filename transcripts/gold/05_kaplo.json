@@ -289,6 +289,18 @@
         "R9"
       ],
       "blocking": false
+    },
+    {
+      "id": "M4",
+      "missing_info": "How many customers are expected to ask for a dedicated database, and when.",
+      "why_it_matters": "Each dedicated database adds cost under a hard 4,000 EUR monthly limit.",
+      "requirement_ids": [
+        "R6"
+      ],
+      "evidence_quote": "we need to be able to give a dedicated database to any customer who asks",
+      "blocking": false,
+      "checklist": "COST1",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

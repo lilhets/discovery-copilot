@@ -1,0 +1,60 @@
+Scenario 15: TerraVigne, agri-tech start-up (soil sensors for vineyards)
+Type: stress test (very technical customer who talks in solutions, long monologues, needs hidden behind technology choices)
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Arthur (CTO and co-founder, TerraVigne)
+  - Léa (CEO and co-founder, TerraVigne)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thanks both for the time. I'd like to understand TerraVigne, what you're building and what's blocking you today. I'll keep the technical design for later and finish with a recap. Who wants to start?
+[Léa] I'll do the business part quickly and Arthur will take over, he's been waiting for this call all week. We make soil sensors for vineyards. Moisture, temperature, salinity. The winegrower plants them between the vines, and our app tells them when and where to irrigate. We have about 120 estates as customers today, mostly in the south of France and in Spain, and we just signed a distributor in Chile.
+[Presales] What's the business goal for the next year?
+[Léa] Go from 120 estates to around 600. The Chilean deal alone could bring 200. And we promised our customers that they'd save at least 20 percent of irrigation water. Some regions have water restrictions now, so it's not just nice to have, it's survival for some of them.
+[Presales] And how do you measure the water saving today?
+[Léa] Honestly, we don't have a clean way. We compare with what they tell us they used before. It's a bit hand-wavy. Investors keep asking for a real number.
+[Presales] Okay. Arthur, the technical side?
+[Arthur] Right. So, the current setup. Each sensor sends a reading every fifteen minutes over LoRaWAN to a gateway on the estate, the gateway pushes to our network server, and from there we have a Python service that writes everything into a single PostgreSQL with TimescaleDB, on a VPS at a European hoster. It worked fine for 30 estates. At 120 it's crying. Queries on a season of data take minutes. And last harvest the VPS ran out of disk at two in the morning and we lost about six hours of readings. The winegrowers noticed, because the app showed gaps.
+[Presales] How many sensors per estate?
+[Arthur] Between 20 and 200, depends on the size. Around 9,000 sensors today. And the new generation sends every five minutes during the irrigation season, so that's three times more messages.
+[Presales] What do you have in mind for the target?
+[Arthur] So my view, and tell me if I'm wrong, is Kafka for ingestion, Kubernetes for the services, and probably Cassandra or a proper time series database, because Postgres won't scale. And a data lake for the agronomists. I've been reading a lot about it.
+[Presales] Those are all options we can look at. Before choosing tools, I'd like to understand the constraints behind them. What must not happen?
+[Arthur] Losing readings. A reading lost during irrigation means a bad recommendation. The sensors have a small buffer, they can keep about two hours of readings if the network is down, and they resend. So if our side is down more than two hours, we lose data for good.
+[Presales] That's a very useful number. And how fast does a reading need to be in the app?
+[Arthur] Within a minute is great. Five minutes is acceptable. The irrigation decision is per hour, not per second. Except the frost alerts.
+[Presales] Frost alerts?
+[Léa] In spring, if the temperature drops near zero at night, the winegrower must be woken up to start the anti-frost systems. That alert must go out fast. A few minutes late and they can lose a year of harvest on some plots.
+[Arthur] We send it by SMS and push notification. Today it's a cron job every five minutes. That's not great.
+[Presales] So frost alerts are the most time-critical part. Who receives the alerts and uses the app?
+[Léa] Winegrowers and their vineyard managers, maybe two or three users per estate. Plus our three agronomists, who look at all the data to improve the irrigation model. And the distributor in Chile will want their own access to their customers only.
+[Presales] Where must the data live?
+[Arthur] Our European customers' data in Europe, that's what our contracts say. For Chile, I honestly don't know. Léa?
+[Léa] The distributor asked if the data could stay in South America, something about a local law and their customers being sensitive about it. I said we'd check. I didn't promise anything.
+[Presales] Okay, that's one to clarify. And the data itself, is it personal?
+[Arthur] Mostly sensor readings. But we have the estate location, the owner's name, phone numbers for the alerts, and the irrigation data, which some estates consider a trade secret. The big estates really don't want their neighbors to know their yields.
+[Presales] How long do you keep the readings?
+[Arthur] Forever, so far. The agronomists want at least ten seasons of history to train the irrigation model. Today we have four seasons, about 600 gigabytes in Postgres.
+[Presales] You mentioned an irrigation model, where does it run?
+[Arthur] It's a Python script that one of the agronomists runs on her laptop every night, and the results are copied into the database. I know. I know. It's on the list.
+[Presales] It's very common at this stage. Who runs the platform today?
+[Arthur] Me, mostly. And two backend developers. We're very comfortable with Python, Postgres, Docker, Linux. Kubernetes, I've done the tutorials. We have no one doing operations full time, and I'd rather keep it that way, I want the devs on the product.
+[Presales] So operations must stay light. How do you deploy today?
+[Arthur] GitHub Actions, building Docker images, then a script that SSHes into the VPS. It works.
+[Presales] Good. Integrations?
+[Arthur] The LoRaWAN network server, it's a hosted service from a network operator, they push to us through webhooks. Weather forecasts from a weather API we pay for. And some customers want to connect our recommendations to their irrigation controllers, there are three or four brands, each with its own API, we haven't built that yet.
+[Presales] Is the controller integration part of this project?
+[Léa] For two brands, yes, our biggest customers use them. The rest, later.
+[Presales] And money?
+[Léa] We raised a seed round, we're careful. Today the VPS costs us around 400 euros a month. I could see going to 3,000 a month in the next year if it scales with the number of estates. Above that I need to talk to the board.
+[Presales] And timing?
+[Léa] The irrigation season starts in April in Europe. The new platform must run before that, so we don't do a migration in the middle of the season. And Chile is the other side of the planet, their season is October to April, so they're starting now. Arthur, tell him about the harvest.
+[Arthur] Ah yes. The harvest, September, October in Europe, every winegrower opens the app ten times a day. That's when the VPS died. Peaks of maybe five times the normal app traffic, and everyone runs the season reports at the same time.
+[Presales] Clear. Anything you'd consider out of scope?
+[Léa] We're developing a drone imagery partnership, analysing the vines from above. Exciting, but it's next year, not this platform.
+[Presales] Noted, out of scope. Let me recap what I have. You want a platform that can grow from about 120 to 600 estates and from 9,000 sensors, now sending every five minutes in season, without losing readings: the sensors buffer about two hours, so an outage longer than that loses data. Readings in the app within five minutes, frost alerts much faster. European data in Europe, Chile to be clarified. Ten seasons of history for the agronomists. A small team that knows Python, Postgres and Docker, with light operations. A budget up to about 3,000 euros a month, and a go-live before April. I still have questions on the frost alert delay, Chile's data location, and the controller integrations. Does that sound right?
+[Arthur] Yes. And don't forget I'd like to use Kafka.
+[Presales] Noted as a preference, we'll weigh it against the operating effort for a team of three.
+[Léa] That's fair. Thanks, talk soon.

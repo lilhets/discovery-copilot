@@ -1,0 +1,354 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7084,
+    "output_tokens": 2606
+  },
+  "latency_s": 14.75,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws?",
+        "missing_info": "Exact retention period for exam images within the portal",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of 20 years",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The retention period for medical records is mentioned, but the specific requirement for the portal is not confirmed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget range for the yearly cost per clinic that the board is considering?",
+        "missing_info": "Budget range for yearly cost per clinic",
+        "why_it_matters": "This will influence the technology choices and the overall architecture of the solution.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year"
+        },
+        "assumption": "No budget constraint",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget is explicitly mentioned as not decided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the expected traffic on the portal, including peak times and user concurrency?",
+        "missing_info": "Expected traffic on the portal",
+        "why_it_matters": "This will affect the scalability and performance requirements of the solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Moderate traffic with peaks on Monday mornings",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of users is given, but specific traffic patterns are not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the process and frequency of pulling images from the PACS in each clinic?",
+        "missing_info": "Process and frequency of pulling images from PACS",
+        "why_it_matters": "This will impact the integration approach and data synchronization strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Images are pulled on demand",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The method of pulling images is not specified in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the portal?",
+        "missing_info": "Acceptable data loss and recovery time (RPO and RTO)",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The availability requirement is vague and does not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on how the PACS exposes its data, including the model and version of the PACS, and whether it can run in the cloud?",
+        "missing_info": "Details on how the PACS exposes its data, including model, version, and cloud compatibility",
+        "why_it_matters": "This will impact the integration approach and data synchronization strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "PACS exposes data via API",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L6",
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The method of exposing PACS data is not specified in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide the inventory and sizing of the PACS data that will be migrated, including CPU, memory, storage, and current data volume?",
+        "missing_info": "Inventory and sizing of the PACS data that will be migrated",
+        "why_it_matters": "This will impact the migration strategy and resource allocation.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard server sizing",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The sizing of the PACS data is not specified in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links the solution depends on, including those between sites, to the on-premises PACS, and to partners?",
+        "missing_info": "Details on network links the solution depends on",
+        "why_it_matters": "This will impact the network architecture and performance.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard network links",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The network links are not specified in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you confirm how referring doctors will log in to access the portal?",
+        "missing_info": "Login method for referring doctors",
+        "why_it_matters": "This will impact the authentication strategy and user experience.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard login method",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The login method for referring doctors is not specified in the transcript."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws?",
+        "missing_info": "Exact retention period for exam images within the portal",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of 20 years",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The retention period for medical records is mentioned, but the specific requirement for the portal is not confirmed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget range for the yearly cost per clinic that the board is considering?",
+        "missing_info": "Budget range for yearly cost per clinic",
+        "why_it_matters": "This will influence the technology choices and the overall architecture of the solution.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year"
+        },
+        "assumption": "No budget constraint",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget is explicitly mentioned as not decided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the expected traffic on the portal, including peak times and user concurrency?",
+        "missing_info": "Expected traffic on the portal",
+        "why_it_matters": "This will affect the scalability and performance requirements of the solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Moderate traffic with peaks on Monday mornings",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of users is given, but specific traffic patterns are not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the process and frequency of pulling images from the PACS in each clinic?",
+        "missing_info": "Process and frequency of pulling images from PACS",
+        "why_it_matters": "This will impact the integration approach and data synchronization strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Images are pulled on demand",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The method of pulling images is not specified in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the portal?",
+        "missing_info": "Acceptable data loss and recovery time (RPO and RTO)",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The availability requirement is vague and does not specify RPO and RTO."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175546Z_06_avea_step1.json"
+}

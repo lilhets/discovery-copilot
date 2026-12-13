@@ -1,0 +1,165 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4211,
+    "output_tokens": 1047
+  },
+  "latency_s": 7.21,
+  "calls": 1,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "Database and photos size",
+        "why_it_matters": "To determine the storage requirements and potential migration challenges.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Database size of 10 GB and photos size of 5 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current size of the database and photos is necessary for accurate storage planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders could you afford to lose in case of a system failure, and what is the maximum acceptable downtime for recovering the system?",
+        "missing_info": "Acceptable data loss and recovery time (RPO and RTO)",
+        "why_it_matters": "To design an appropriate backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Lose up to 1 hour of orders, RTO of 4 hours",
+            "Lose up to 1 day of orders, RTO of 24 hours",
+            "No data loss acceptable, RTO of 1 hour"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Clear need for defining RPO and RTO to ensure data integrity and system availability."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected traffic volume from Belgium and Switzerland after the launch?",
+        "missing_info": "Expected traffic in new countries",
+        "why_it_matters": "To scale the platform appropriately for the new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Additional 10,000 visitors per day from new countries.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R17"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary to plan for increased load and ensure the platform can handle it."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide an estimated budget range for the project, and what is the current cost you pay to your hoster for comparison?",
+        "missing_info": "Budget and current cost",
+        "why_it_matters": "To align the project costs with the customer's expectations and current expenses.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget range of 5,000 to 10,000 EUR per month.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for financial planning and approval process."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How does the warehouse software expose its data, and who owns it?",
+        "missing_info": "Data exposure and ownership of warehouse software",
+        "why_it_matters": "To understand integration requirements and ownership responsibilities.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Data exposed via file export, owned by Maison Lumen.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Necessary to ensure smooth integration with the existing systems."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

@@ -8,7 +8,9 @@
       "category": "feature",
       "statement": "Customers can browse the catalog, search, create an account and check out.",
       "evidence_quote": "Browse the catalog, search, create an account, checkout.",
-      "evidence_lines": ["L10"],
+      "evidence_lines": [
+        "L10"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Listed explicitly."
@@ -20,7 +22,9 @@
       "category": "feature",
       "statement": "Back office for the team to manage products and orders.",
       "evidence_quote": "There's also a back office where our team manages products and orders.",
-      "evidence_lines": ["L10"],
+      "evidence_lines": [
+        "L10"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Mentioned explicitly."
@@ -32,7 +36,9 @@
       "category": "scale",
       "statement": "Support the launch in Belgium and Switzerland next year.",
       "evidence_quote": "we're launching in Belgium and Switzerland next year",
-      "evidence_lines": ["L6"],
+      "evidence_lines": [
+        "L6"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Launch confirmed but no traffic figure for the new countries."
@@ -44,7 +50,9 @@
       "category": "users",
       "statement": "Baseline traffic of about 5,000 visitors per day.",
       "evidence_quote": "A normal day we have around 5,000 visitors.",
-      "evidence_lines": ["L16"],
+      "evidence_lines": [
+        "L16"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figure given explicitly."
@@ -56,7 +64,9 @@
       "category": "scale",
       "statement": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening.",
       "evidence_quote": "On Black Friday we get maybe ten times our usual traffic, mostly between 6 and 10 pm.",
-      "evidence_lines": ["L16"],
+      "evidence_lines": [
+        "L16"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Ratio and time window given explicitly."
@@ -68,7 +78,9 @@
       "category": "latency",
       "statement": "Pages load in under 2 seconds, including at peak.",
       "evidence_quote": "I'd like pages to load in under two seconds, even on Black Friday.",
-      "evidence_lines": ["L28"],
+      "evidence_lines": [
+        "L28"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Explicit numeric target."
@@ -80,7 +92,9 @@
       "category": "availability",
       "statement": "No downtime during Black Friday and sales periods; outages tolerated on normal days.",
       "evidence_quote": "Those periods have to hold.",
-      "evidence_lines": ["L30"],
+      "evidence_lines": [
+        "L30"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Need is clear but no availability target was given."
@@ -92,7 +106,9 @@
       "category": "compliance",
       "statement": "Customer personal data (names, addresses, emails) stored in Europe.",
       "evidence_quote": "I'd prefer it stays in Europe",
-      "evidence_lines": ["L37"],
+      "evidence_lines": [
+        "L37"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Stated as a preference, not a hard rule."
@@ -104,7 +120,9 @@
       "category": "other",
       "statement": "Simple enough to be operated by a 2-person team without cloud experience.",
       "evidence_quote": "it can't be something too complex to operate",
-      "evidence_lines": ["L43"],
+      "evidence_lines": [
+        "L43"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -116,7 +134,9 @@
       "category": "timeline",
       "statement": "Live before next Black Friday, ideally tested during the July sales.",
       "evidence_quote": "It has to be ready before next Black Friday",
-      "evidence_lines": ["L49"],
+      "evidence_lines": [
+        "L49"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Date given explicitly."
@@ -128,7 +148,9 @@
       "category": "feature",
       "statement": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live.",
       "evidence_quote": "Move it first. We don't have time to rewrite it before next November.",
-      "evidence_lines": ["L12"],
+      "evidence_lines": [
+        "L12"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly by the IT lead and confirmed in the playback."
@@ -140,7 +162,9 @@
       "category": "integration",
       "statement": "Keep the nightly file export to the warehouse software working.",
       "evidence_quote": "the warehouse software through a file export every night",
-      "evidence_lines": ["L41"],
+      "evidence_lines": [
+        "L41"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Integration is clear but the file format and volume are unknown."
@@ -152,7 +176,9 @@
       "category": "scale",
       "statement": "Other recurring peaks: winter and summer sales (a bit lower than Black Friday) and a small spike with each newsletter.",
       "evidence_quote": "The winter and summer sales, a bit lower than Black Friday. And each newsletter creates a small spike.",
-      "evidence_lines": ["L18"],
+      "evidence_lines": [
+        "L18"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -164,7 +190,9 @@
       "category": "integration",
       "statement": "Keep the integrations with the payment provider and the emailing tool.",
       "evidence_quote": "The payment provider, our emailing tool",
-      "evidence_lines": ["L41"],
+      "evidence_lines": [
+        "L41"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Integrations named, but how they connect is unknown."
@@ -176,7 +204,9 @@
       "category": "compliance",
       "statement": "Card data never touches the shop's servers; payments stay with the external payment provider.",
       "evidence_quote": "the card data never touches our servers",
-      "evidence_lines": ["L14"],
+      "evidence_lines": [
+        "L14"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -188,7 +218,9 @@
       "category": "data",
       "statement": "Stores orders and customer accounts, including personal data (names, addresses, emails).",
       "evidence_quote": "Orders and customer accounts, so names, addresses, emails.",
-      "evidence_lines": ["L35"],
+      "evidence_lines": [
+        "L35"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -200,7 +232,9 @@
       "category": "data",
       "statement": "The catalog holds about 12,000 products.",
       "evidence_quote": "About 12,000 products.",
-      "evidence_lines": ["L24"],
+      "evidence_lines": [
+        "L24"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly; database size still unknown (M2)."
@@ -212,7 +246,9 @@
       "category": "feature",
       "statement": "Customers log in with email and password, managed directly in the application.",
       "evidence_quote": "Email and password, managed directly in the application.",
-      "evidence_lines": ["L39"],
+      "evidence_lines": [
+        "L39"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly; relevant to a migration as is."
@@ -263,6 +299,18 @@
         "R6"
       ],
       "blocking": false
+    },
+    {
+      "id": "M6",
+      "missing_info": "Availability target, as a number, for Black Friday and the sales periods.",
+      "why_it_matters": "'Those periods have to hold' does not say how much redundancy is needed.",
+      "requirement_ids": [
+        "R7"
+      ],
+      "evidence_quote": "Those periods have to hold.",
+      "blocking": true,
+      "checklist": "REL1",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

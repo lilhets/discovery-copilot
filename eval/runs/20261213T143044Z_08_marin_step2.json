@@ -1,0 +1,316 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11347,
+    "output_tokens": 3151
+  },
+  "latency_s": 17.25,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a specific page speed target for mobile devices, especially during peak times?",
+        "missing_info": "specific page speed target",
+        "why_it_matters": "To ensure the solution meets the customer's expectations for performance.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load time on mobile devices.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned a vague improvement over the current 4-5 seconds."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products are currently in the WooCommerce store, and what is the size of the media library?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "To accurately size the new solution and ensure it can handle the current and future data volume.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products/GB"
+        },
+        "assumption": "1,000 products and a 10 GB media library as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of products and media library size were not mentioned in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many orders do you typically take per delivery slot at peak times?",
+        "missing_info": "orders per delivery slot at peak",
+        "why_it_matters": "To ensure the solution can handle the peak load and maintain the limited delivery slots per slot.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per delivery slot at peak as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of orders per delivery slot at peak was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Is there a specific RPO (Recovery Point Objective) and RTO (Recovery Time Objective) you require for the customer data?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "To design an appropriate backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours/minutes"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours as a starting point.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What version of WordPress and WooCommerce are you currently using?",
+        "missing_info": "version of WordPress and WooCommerce",
+        "why_it_matters": "To ensure compatibility and identify any necessary updates or migrations.",
+        "answer_format": {
+          "type": "text",
+          "unit": "version number"
+        },
+        "assumption": "Latest stable version as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The version of WordPress and WooCommerce was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the current hosting provider and plan you are using for your WordPress site?",
+        "missing_info": "current hosting provider and plan",
+        "why_it_matters": "To understand the current infrastructure and identify any limitations or constraints.",
+        "answer_format": {
+          "type": "text",
+          "unit": "provider name and plan details"
+        },
+        "assumption": "Shared hosting plan with a generic provider.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current hosting provider and plan details were not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the average size of an order in terms of data volume?",
+        "missing_info": "average order size",
+        "why_it_matters": "To estimate the total data volume and ensure the solution can handle it.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes/KB/MB"
+        },
+        "assumption": "1 KB per order as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The average order size was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Are there any specific security requirements or concerns you have for the customer data?",
+        "missing_info": "specific security requirements",
+        "why_it_matters": "To ensure the solution meets the customer's security expectations and complies with relevant regulations.",
+        "answer_format": {
+          "type": "text",
+          "unit": "security requirements"
+        },
+        "assumption": "Basic security measures as a starting point.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Specific security requirements were not mentioned in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a specific page speed target for mobile devices, especially during peak times?",
+        "missing_info": "specific page speed target",
+        "why_it_matters": "To ensure the solution meets the customer's expectations for performance.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load time on mobile devices.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned a vague improvement over the current 4-5 seconds."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products are currently in the WooCommerce store, and what is the size of the media library?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "To accurately size the new solution and ensure it can handle the current and future data volume.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products/GB"
+        },
+        "assumption": "1,000 products and a 10 GB media library as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of products and media library size were not mentioned in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many orders do you typically take per delivery slot at peak times?",
+        "missing_info": "orders per delivery slot at peak",
+        "why_it_matters": "To ensure the solution can handle the peak load and maintain the limited delivery slots per slot.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per delivery slot at peak as a starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of orders per delivery slot at peak was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Is there a specific RPO (Recovery Point Objective) and RTO (Recovery Time Objective) you require for the customer data?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "To design an appropriate backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours/minutes"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours as a starting point.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175632Z_08_marin_step1.json"
+}

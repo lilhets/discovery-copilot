@@ -8,7 +8,9 @@
       "category": "feature",
       "statement": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
       "evidence_quote": "If they could ask a chatbot on their phone, it would free up a lot of our time.",
-      "evidence_lines": ["L7"],
+      "evidence_lines": [
+        "L7"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Use case is clear but the content the chatbot relies on is not defined."
@@ -20,7 +22,9 @@
       "category": "feature",
       "statement": "Host the transport management software, accounting and shared files without an on-premises server.",
       "evidence_quote": "I want to get rid of the server room completely.",
-      "evidence_lines": ["L19"],
+      "evidence_lines": [
+        "L19"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Clear wish, but it conflicts with the data location statement."
@@ -32,7 +36,9 @@
       "category": "users",
       "statement": "About 80 drivers using the chatbot and about 15 office staff.",
       "evidence_quote": "The drivers, about 80 of them. And the office staff, maybe 15 people",
-      "evidence_lines": ["L21"],
+      "evidence_lines": [
+        "L21"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figures given explicitly."
@@ -44,7 +50,9 @@
       "category": "scale",
       "statement": "Peak usage early morning, 5 am to 8 am.",
       "evidence_quote": "Early morning, from 5 to 8, when the tours start.",
-      "evidence_lines": ["L23"],
+      "evidence_lines": [
+        "L23"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Time window given explicitly."
@@ -56,7 +64,10 @@
       "category": "availability",
       "statement": "Availability: the CEO says it must always work; the office manager says only the morning departures matter and nobody uses it at night.",
       "evidence_quote": "The mornings are what matters.",
-      "evidence_lines": ["L25", "L27"],
+      "evidence_lines": [
+        "L25",
+        "L27"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "The critical period is clear, but the CEO and the office manager disagree on the rest (C3)."
@@ -68,7 +79,9 @@
       "category": "other",
       "statement": "Chatbot wrong answers have a real cost (wrong dock, misplaced pallet), so answers must be reliable.",
       "evidence_quote": "A driver goes to the wrong dock or leaves a pallet in the wrong place.",
-      "evidence_lines": ["L11"],
+      "evidence_lines": [
+        "L11"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Impact of errors is clear but no accuracy target was given."
@@ -80,7 +93,9 @@
       "category": "other",
       "statement": "Operated by a non-technical office manager with occasional help from a local IT company.",
       "evidence_quote": "I'm not technical, I learned on the job.",
-      "evidence_lines": ["L39"],
+      "evidence_lines": [
+        "L39"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -92,7 +107,9 @@
       "category": "timeline",
       "statement": "Server warranty ends in June (to be confirmed), a natural deadline for the migration.",
       "evidence_quote": "The server warranty ends in June, I think.",
-      "evidence_lines": ["L43"],
+      "evidence_lines": [
+        "L43"
+      ],
       "confidence": {
         "level": "low",
         "reason": "Date given with uncertainty (\"I think\")."
@@ -104,7 +121,9 @@
       "category": "data",
       "statement": "No data loss accepted; conflicts with the lowest-cost requirement (R10).",
       "evidence_quote": "We cannot lose any data. Ever.",
-      "evidence_lines": ["L29"],
+      "evidence_lines": [
+        "L29"
+      ],
       "confidence": {
         "level": "low",
         "reason": "Stated by the CEO, but contradicts the cost constraint (C2); a realistic RPO is still to agree (M4)."
@@ -116,7 +135,10 @@
       "category": "budget",
       "statement": "As cheap as possible; no budget envelope or figure given.",
       "evidence_quote": "But it has to be as cheap as possible, we're a small company.",
-      "evidence_lines": ["L31", "L45"],
+      "evidence_lines": [
+        "L31",
+        "L45"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Stated twice by the CEO, with no figure."
@@ -128,7 +150,9 @@
       "category": "compliance",
       "statement": "Data must stay in the company's offices; conflicts with removing the on-premises server (R2).",
       "evidence_quote": "Our data must stay here, in our offices.",
-      "evidence_lines": ["L35"],
+      "evidence_lines": [
+        "L35"
+      ],
       "confidence": {
         "level": "low",
         "reason": "Stated by the CEO, but contradicts R2 (C1); the reason behind it is still to clarify (M5)."
@@ -140,7 +164,9 @@
       "category": "data",
       "statement": "Handles customer addresses, delivery details, driver information and accounting data, including personal data.",
       "evidence_quote": "Customer addresses, delivery details, driver information, and the accounting.",
-      "evidence_lines": ["L33"],
+      "evidence_lines": [
+        "L33"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Listed explicitly by the office manager."
@@ -203,6 +229,15 @@
       ],
       "evidence_quote": "I don't know exactly.",
       "blocking": false
+    },
+    {
+      "id": "M7",
+      "missing_info": "Data volume on the server (shared files, accounting, transport software).",
+      "why_it_matters": "Sizes storage and migration effort.",
+      "requirement_ids": [],
+      "blocking": false,
+      "checklist": "PERF3",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

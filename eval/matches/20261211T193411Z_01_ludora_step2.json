@@ -42,10 +42,13 @@
     "reviewed": true
   },
   "Q5": {
-    "gold_ids": [],
-    "label": "extra_useful",
+    "gold_ids": [
+      "M5"
+    ],
+    "label": "matched",
     "similarity": 0.0,
     "shared_lines": [],
-    "reviewed": true
+    "reviewed": true,
+    "relabelled": "checklist audit 2026-12-13"
   }
 }

@@ -1,0 +1,356 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7833,
+    "output_tokens": 2566
+  },
+  "latency_s": 16.29,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact method the ERP uses to expose its data for stock synchronization, and whether it can be moved to the cloud or must stay on-premises?",
+        "missing_info": "ERP data exposure method and location",
+        "why_it_matters": "This will determine the integration approach and whether a hybrid solution is needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP uses an API and can be accessed from the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned an API but needs to confirm with Marc."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific numbers for acceptable data loss (RPO) and recovery time (RTO) for the customer data and the web shop application?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will influence the choice of backup and disaster recovery solutions.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire mentioned backups but no specific RPO or RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the exact percentile and pages for the target product page load time under two seconds?",
+        "missing_info": "Load time details",
+        "why_it_matters": "This will help in fine-tuning performance optimizations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "95th percentile for all product pages",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Hugo mentioned under two seconds but no specific percentile or pages."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the growth rate of the 2 terabytes of images, such as a percentage increase per season?",
+        "missing_info": "Data growth rate",
+        "why_it_matters": "This will help in planning storage scalability.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percent"
+        },
+        "assumption": "10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned growth every season but no specific rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm who will be responsible for operating the solution once it is live?",
+        "missing_info": "Operation responsibility",
+        "why_it_matters": "This will influence the choice of managed services and support contracts.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Claire and her small tech team will operate it.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned not wanting to manage servers but did not specify who will operate the solution."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on the current inventory and sizing of the PHP application and MySQL database, including CPU, memory, storage, and current data volume?",
+        "missing_info": "Inventory and sizing of the application and database",
+        "why_it_matters": "This will help in planning the migration and ensuring the new environment can handle the current load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current environment is undersized for peak loads.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L6",
+          "L7"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current setup led to downtime during peak traffic."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you confirm the version, license, and cloud compatibility of the current PHP application and MySQL database?",
+        "missing_info": "Version, license, and cloud compatibility",
+        "why_it_matters": "This will determine if the application and database can be directly migrated to the cloud or if modifications are needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current version and license allow for cloud migration.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned not wanting to manage servers but did not specify the application's version or license."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links the solution depends on, particularly between the web shop and the on-premises ERP in Lyon?",
+        "missing_info": "Network links",
+        "why_it_matters": "This will help in planning the integration and ensuring reliable data synchronization.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network link is reliable but may need optimization for near real-time sync.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned a script that syncs stock every fifteen minutes, indicating a dependency on network links."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact method the ERP uses to expose its data for stock synchronization, and whether it can be moved to the cloud or must stay on-premises?",
+        "missing_info": "ERP data exposure method and location",
+        "why_it_matters": "This will determine the integration approach and whether a hybrid solution is needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP uses an API and can be accessed from the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned an API but needs to confirm with Marc."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific numbers for acceptable data loss (RPO) and recovery time (RTO) for the customer data and the web shop application?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will influence the choice of backup and disaster recovery solutions.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire mentioned backups but no specific RPO or RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the exact percentile and pages for the target product page load time under two seconds?",
+        "missing_info": "Load time details",
+        "why_it_matters": "This will help in fine-tuning performance optimizations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "95th percentile for all product pages",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Hugo mentioned under two seconds but no specific percentile or pages."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the growth rate of the 2 terabytes of images, such as a percentage increase per season?",
+        "missing_info": "Data growth rate",
+        "why_it_matters": "This will help in planning storage scalability.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percent"
+        },
+        "assumption": "10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned growth every season but no specific rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm who will be responsible for operating the solution once it is live?",
+        "missing_info": "Operation responsibility",
+        "why_it_matters": "This will influence the choice of managed services and support contracts.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Claire and her small tech team will operate it.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned not wanting to manage servers but did not specify who will operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

@@ -1,0 +1,323 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11514,
+    "output_tokens": 3397
+  },
+  "latency_s": 19.47,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the point-of-sale system expose its data, and what is its version, licence, and cloud compatibility?",
+        "missing_info": "Point-of-sale system data exposure, version, licence, and cloud compatibility",
+        "why_it_matters": "Determines how the platform will integrate with the existing point-of-sale system and whether it can be migrated to the cloud if needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The point-of-sale system sends data to a central SQL Server database every night.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "Point-of-sale system details were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the inventory and sizing of the SQL Server database (CPU, memory, storage) and the current data volume?",
+        "missing_info": "SQL Server database inventory, sizing, and current data volume",
+        "why_it_matters": "Determines if the current infrastructure can support the data transfer requirements or if upgrades are needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The SQL Server database has sufficient capacity for the data transfer needs.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L12"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "SQL Server database inventory and sizing were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "months"
+        },
+        "assumption": "Data will be kept for 60 months (5 years).",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How fresh does the e-commerce data need to be in the dashboards?",
+        "missing_info": "Freshness requirement for e-commerce data",
+        "why_it_matters": "Affects the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within an hour)",
+            "Daily"
+          ]
+        },
+        "assumption": "Daily freshness is acceptable.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Freshness requirement for e-commerce data was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the current network link capacity to the server room where the SQL Server database is located?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "Determines if the current infrastructure can support the data transfer requirements or if upgrades are needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "Mbps"
+        },
+        "assumption": "The network link has sufficient capacity for the data transfer needs.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network link capacity was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How do different types of users (store managers, head office staff, regional managers) log in to the platform?",
+        "missing_info": "Login methods for different user types",
+        "why_it_matters": "Determines the authentication and access control strategy for the platform.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Users will log in using their existing credentials.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "Login methods for different user types were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 4 hours and RTO of 24 hours",
+            "RPO of 24 hours and RTO of 48 hours"
+          ]
+        },
+        "assumption": "RPO of 4 hours and RTO of 24 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not specified, and the impact of data loss was mentioned."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "months"
+        },
+        "assumption": "Data will be kept for 60 months (5 years).",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How fresh does the e-commerce data need to be in the dashboards?",
+        "missing_info": "Freshness requirement for e-commerce data",
+        "why_it_matters": "Affects the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within an hour)",
+            "Daily"
+          ]
+        },
+        "assumption": "Daily freshness is acceptable.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Freshness requirement for e-commerce data was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the current network link capacity to the server room where the SQL Server database is located?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "Determines if the current infrastructure can support the data transfer requirements or if upgrades are needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "Mbps"
+        },
+        "assumption": "The network link has sufficient capacity for the data transfer needs.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network link capacity was mentioned as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 4 hours and RTO of 24 hours",
+            "RPO of 24 hours and RTO of 48 hours"
+          ]
+        },
+        "assumption": "RPO of 4 hours and RTO of 24 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not specified, and the impact of data loss was mentioned."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the platform on a day-to-day basis?",
+        "missing_info": "Day-to-day operator of the platform",
+        "why_it_matters": "Determines the level of management and support needed for the platform.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The data team and IT will operate the platform.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The day-to-day operator was not clearly specified."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

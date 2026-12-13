@@ -1,0 +1,346 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11542,
+    "output_tokens": 3507
+  },
+  "latency_s": 21.54,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the expected number of registrations in the first hours of the school registration period?",
+        "missing_info": "Expected number of registrations in the first hours",
+        "why_it_matters": "This information is crucial for designing the system to handle peak loads effectively.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "An estimate of 10,000 registrations in the first hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact number was not provided, but it is critical for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact current running cost of the server room, including all associated expenses?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "This information is necessary to ensure that the new solution's running costs remain within the budget.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "Running costs close to 90,000 euros a year.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact figure needs to be confirmed for accurate budgeting."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "For the sensitive data, can you specify the acceptable data loss (RPO) and recovery time (RTO) for the systems that hold this data?",
+        "missing_info": "RPO and RTO for sensitive data",
+        "why_it_matters": "This information is essential for designing the backup and recovery strategy for sensitive data.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard RPO and RTO values will be used until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO are critical for data protection and recovery planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the accessibility requirements beyond the RGAA compliance, such as specific features or standards that must be met?",
+        "missing_info": "Specific accessibility features or standards",
+        "why_it_matters": "This information is necessary to ensure the portal meets all accessibility requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "RGAA compliance will be the only requirement until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Additional accessibility details may be required for full compliance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the expected growth in data volume and user numbers over the next few years?",
+        "missing_info": "Expected growth in data volume and user numbers",
+        "why_it_matters": "This information is important for future-proofing the system and ensuring it can scale as needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No significant growth expected until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Growth projections are necessary for long-term planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on the inventory and sizing of the 60 virtual machines that will be migrated, including CPU, memory, and storage requirements?",
+        "missing_info": "Inventory and sizing of virtual machines",
+        "why_it_matters": "This information is necessary to ensure the new solution can accommodate the existing infrastructure.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard VM sizing will be used until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Detailed VM inventory is critical for migration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify the current data volume for the applications that will be migrated?",
+        "missing_info": "Current data volume",
+        "why_it_matters": "This information is necessary to ensure the new solution can handle the existing data load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard data volume will be used until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Current data volume is critical for migration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the network links that the solution will depend on, including those between sites, to on-premises systems, and to partners?",
+        "missing_info": "Network links",
+        "why_it_matters": "This information is necessary to ensure the new solution can integrate with existing network infrastructure.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard network links will be used until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network links are critical for solution integration."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the expected number of registrations in the first hours of the school registration period?",
+        "missing_info": "Expected number of registrations in the first hours",
+        "why_it_matters": "This information is crucial for designing the system to handle peak loads effectively.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "An estimate of 10,000 registrations in the first hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact number was not provided, but it is critical for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact current running cost of the server room, including all associated expenses?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "This information is necessary to ensure that the new solution's running costs remain within the budget.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "Running costs close to 90,000 euros a year.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact figure needs to be confirmed for accurate budgeting."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "For the sensitive data, can you specify the acceptable data loss (RPO) and recovery time (RTO) for the systems that hold this data?",
+        "missing_info": "RPO and RTO for sensitive data",
+        "why_it_matters": "This information is essential for designing the backup and recovery strategy for sensitive data.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard RPO and RTO values will be used until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO are critical for data protection and recovery planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the accessibility requirements beyond the RGAA compliance, such as specific features or standards that must be met?",
+        "missing_info": "Specific accessibility features or standards",
+        "why_it_matters": "This information is necessary to ensure the portal meets all accessibility requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "RGAA compliance will be the only requirement until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Additional accessibility details may be required for full compliance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the expected growth in data volume and user numbers over the next few years?",
+        "missing_info": "Expected growth in data volume and user numbers",
+        "why_it_matters": "This information is important for future-proofing the system and ensuring it can scale as needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No significant growth expected until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Growth projections are necessary for long-term planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T183341Z_10_valdelise_step1.json"
+}

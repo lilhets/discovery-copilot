@@ -1,0 +1,433 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13809,
+    "output_tokens": 4151
+  },
+  "latency_s": 25.41,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the format and frequency of sensor readings?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per second"
+        },
+        "assumption": "100 bytes per reading, 1 reading per second",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The data volume is critical for infrastructure sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data with your legal team?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine if sensor data can be stored and processed in the cloud or must remain on-premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Sensor data can be stored and processed in the cloud.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The legal constraints will impact the architecture design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How long can the dashboards be unavailable without causing significant issues?",
+        "missing_info": "acceptable dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Dashboards can be down for up to 1 hour.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The acceptable downtime will affect the dashboard design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the budget envelope for the pilot project?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of 50,000 to 100,000 EUR",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget will influence the technology and service choices."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected growth rate of data volume as new plants and machines are added?",
+        "missing_info": "data volume growth",
+        "why_it_matters": "This will impact the scalability of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "10% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The growth rate will affect the scalability planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the expected number of users as the solution scales to all plants?",
+        "missing_info": "number of users at full scale",
+        "why_it_matters": "This will influence the licensing and infrastructure requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "100 users at full scale",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of users will affect the licensing and infrastructure needs."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How does the SAP ERP expose its data, and what are its version, license, and cloud compatibility?",
+        "missing_info": "SAP ERP data exposure, version, license, cloud compatibility",
+        "why_it_matters": "This is necessary to integrate the new system with the existing SAP ERP.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "SAP ERP exposes data via API, version 7.5, standard license, cloud compatible",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Integration details are critical for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How does the MES expose its data, and what are its version, license, and cloud compatibility?",
+        "missing_info": "MES data exposure, version, license, cloud compatibility",
+        "why_it_matters": "This is necessary to integrate the new system with the existing MES.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "MES exposes data via API, version 3.0, standard license, cloud compatible",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Integration details are critical for system design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the current data volume in the SAP ERP and MES systems?",
+        "missing_info": "current data volume in SAP ERP and MES",
+        "why_it_matters": "This is necessary to understand the scale of the integration and data migration.",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes"
+        },
+        "assumption": "100 GB in SAP ERP, 50 GB in MES",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data volume will impact integration and migration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "What is the redundancy plan for the 100 megabit fiber link between each plant and the internet?",
+        "missing_info": "redundancy plan for fiber link",
+        "why_it_matters": "This is critical for ensuring the reliability of the system, especially for the automatic spindle stop function.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No redundancy plan in place",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Network reliability is crucial for system functionality."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the format and frequency of sensor readings?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per second"
+        },
+        "assumption": "100 bytes per reading, 1 reading per second",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The data volume is critical for infrastructure sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data with your legal team?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine if sensor data can be stored and processed in the cloud or must remain on-premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Sensor data can be stored and processed in the cloud.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The legal constraints will impact the architecture design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How long can the dashboards be unavailable without causing significant issues?",
+        "missing_info": "acceptable dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Dashboards can be down for up to 1 hour.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The acceptable downtime will affect the dashboard design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the budget envelope for the pilot project?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of 50,000 to 100,000 EUR",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The budget will influence the technology and service choices."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected growth rate of data volume as new plants and machines are added?",
+        "missing_info": "data volume growth",
+        "why_it_matters": "This will impact the scalability of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "10% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The growth rate will affect the scalability planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the expected number of users as the solution scales to all plants?",
+        "missing_info": "number of users at full scale",
+        "why_it_matters": "This will influence the licensing and infrastructure requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "100 users at full scale",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of users will affect the licensing and infrastructure needs."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

@@ -1,0 +1,213 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4109,
+    "output_tokens": 1397
+  },
+  "latency_s": 9.32,
+  "calls": 1,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the version of the PHP application and whether it can run in the cloud?",
+        "missing_info": "PHP application version and cloud compatibility",
+        "why_it_matters": "To ensure a smooth migration and to identify any necessary adjustments for cloud deployment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The PHP application is compatible with cloud environments.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The version and cloud compatibility of the PHP application were not discussed in detail."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "To determine the appropriate backup and disaster recovery strategies.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour",
+            "Other (please specify)"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the ERP system, including its name, version, and how it exposes data (API, files, database access)?",
+        "missing_info": "ERP system details",
+        "why_it_matters": "To ensure proper integration and data synchronization between the ERP and the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP system has an API for data exposure.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The ERP system details were not fully discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the target availability percentage for the system during peak traffic times?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "To set appropriate performance and reliability goals for the system.",
+        "answer_format": {
+          "type": "range",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability during peak traffic times",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1",
+          "R11"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific availability target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you provide more details on the network links between the new system and the on-premises ERP in Lyon?",
+        "missing_info": "Network links details",
+        "why_it_matters": "To ensure proper data synchronization and integration between the new system and the ERP.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Stable and secure network links between the new system and the ERP.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The network links between the new system and the ERP were not discussed in detail."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you confirm the current cost of hosting and any additional costs associated with the new system?",
+        "missing_info": "Current hosting cost and additional costs",
+        "why_it_matters": "To ensure the new system remains within the customer's budget constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Current hosting cost is 3,000 euros per month, with some flexibility during peak times.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L36",
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer provided an average monthly budget but did not specify additional costs."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify who will operate the new system, including any ongoing maintenance and support?",
+        "missing_info": "System operator",
+        "why_it_matters": "To ensure proper management and support of the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The customer's tech team will operate the new system.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned they want to reduce server management tasks but did not specify who will operate the new system."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

@@ -1,0 +1,267 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7845,
+    "output_tokens": 3825
+  },
+  "latency_s": 21.87,
+  "calls": 3,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Stock visibility across the four distribution centres to reduce food waste.",
+        "evidence_lines": [
+          "L7",
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim and confirmed by the presales engineer."
+        },
+        "evidence_quote": "Karim: And the stock is the big problem. We receive donations from super markets every day, fresh foot, and we don't know what we have in which centre. So we throw away food because it expires in one centre while another centre is missing it. / Presales: So stock visibility across the four centres is a key need. How much food goes to waste today?"
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow volunteers to manage stock using their own phones.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        },
+        "evidence_quote": "Karim: Their own phones mostly. We have two old laptops per centre. The wifi in the warehouses is, uh, it's bad. In the cold room there's no net work at all."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must handle bad or missing network connections in warehouses.",
+        "evidence_lines": [
+          "L17",
+          "L18",
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim and confirmed by the presales engineer."
+        },
+        "evidence_quote": "Karim: Their own phones mostly. We have two old laptops per centre. The wifi in the warehouses is, uh, it's bad. In the cold room there's no net work at all. / Presales: So the warehouse work must handle a bad or missing connection. / Karim: Yes. Ideally it works without network and it syncs after."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow families to book time slots for their visits.",
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie and Martine."
+        },
+        "evidence_quote": "Élodie: The volunteers at reception, to register the families and check them when they come. The volunteers in the warehouse for the stock. Me and Martine for the reports. And the families maybe, to book a time slot, because now they queue outside for one hour, in the rain sometimes. / Martine: That's important for me, the queue. It's not dignified."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The time slot booking system must be simple and available in multiple languages (Arabic, English, possibly Ukrainian).",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie."
+        },
+        "evidence_quote": "Élodie: Most of them yes. Some no. Some don't speak French well. So it must be very simple, and in several languages. Arabic, English, maybe you Ukrainian now."
+      },
+      {
+        "id": "R6",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow volunteers to register and check in families.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie."
+        },
+        "evidence_quote": "Élodie: The volunteers at reception, to register the families and check them when they come. The volunteers in the warehouse for the stock. Me and Martine for the reports. And the families maybe, to book a time slot, because now they queue outside for one hour, in the rain sometimes."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must manage a volunteer schedule.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implied by Élodie, who mentions the current mess with Excel files."
+        },
+        "evidence_quote": "Élodie: Today it's a shared excel too, the volunteers write their name. It's a mess. There's free tools for that, maybe we don't need something special. I don't know."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must handle sensitive data including names, addresses, number of people in the household, income levels, and social worker's notes.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie."
+        },
+        "evidence_quote": "Élodie: Name, address, number of people in the household, the income level, because there are conditions to receive help, and sometimes the social worker's notes. It's sensitive. Some families are in very difficult situations."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must comply with GDPR and the federation's data charter, ensuring data stays in Europe and income information is only visible to coordinators.",
+        "evidence_lines": [
+          "L22",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Martine and Élodie."
+        },
+        "evidence_quote": "Martine: We had the, the G D P R training from the federation last year. We know we have to be careful. The federation has rules too, I think, about the data. / Élodie: There's a charter. I can find it. I think it says the data must stay in Europe and only the coordinators see the income information."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must be used by around 320 volunteers and 4,000 families per week.",
+        "evidence_lines": [
+          "L3",
+          "L4",
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Martine, Karim, and Élodie."
+        },
+        "evidence_quote": "Karim: Three hundred and twenty. / Martine: Three hundred and twenty, thank you Karim. And we help around four thousand families every week. / Élodie: The volunteers at reception, to register the families and check them when they come. The volunteers in the warehouse for the stock. Me and Martine for the reports. And the families maybe, to book a time slot, because now they queue outside for one hour, in the rain sometimes."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle approximately 6,000 registered households and 2,000 different stock product references.",
+        "evidence_lines": [
+          "L27",
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie and Karim."
+        },
+        "evidence_quote": "Élodie: Around six thousand households in the files. Four thousand come every week. / Karim: And the stock, it's maybe two thousand products, different products I mean, references."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must be manageable without a dedicated technical team.",
+        "evidence_lines": [
+          "L31",
+          "L32",
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Martine and Karim."
+        },
+        "evidence_quote": "Presales: Okay. Who would manage the system, technically? / Martine: Nobody! (laughs) We're all retired or, I was a teacher. Karim works in logistics, he's the most technical. / Karim: I can do excel, macros. Not more. There's a student, the son of a volunteer, who made our website, maybe he can help, but he's not always available."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The system must be developed within a one-time budget of 5,000 euros and monthly running costs of 100 to 200 euros.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie."
+        },
+        "evidence_quote": "Élodie: Very little. We have a grant from a, the foundation of a super market chain, five thousand euro's, for the digital project. One time. And after, the running costs, maybe one hundred, two hundred euros a month maximum. Every euro we spend on computers is food we don't buy."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The stock management system must be operational before the November collection, and the time slot booking system must be operational before December.",
+        "evidence_lines": [
+          "L39",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Martine and Karim."
+        },
+        "evidence_quote": "Martine: The winter. In winter we have more families, and the cold, the queue outside is terrible. If we could have the time slots before December, it would change a lot. / Karim: And the stock before the big collection in November, the national collection weekend, we receive like ten times the usual donations in one weekend."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle around 6,000 registered households, with 4,000 coming every week.",
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Élodie."
+        },
+        "evidence_quote": "Élodie: Around six thousand households in the files. Four thousand come every week."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt"
+}

@@ -8,7 +8,10 @@
       "category": "feature",
       "statement": "Salespeople access quotes and customer files from their tablets at customers' homes (priority).",
       "evidence_quote": "Yes, from their tablets, at the customer's home.",
-      "evidence_lines": ["L8", "L39"],
+      "evidence_lines": [
+        "L8",
+        "L39"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly and named as the priority."
@@ -20,7 +23,10 @@
       "category": "feature",
       "statement": "Move the office server (accounting, quotes, customer files) to the cloud.",
       "evidence_quote": "So we want to put everything in the cloud.",
-      "evidence_lines": ["L2", "L4"],
+      "evidence_lines": [
+        "L2",
+        "L4"
+      ],
       "confidence": {
         "level": "low",
         "reason": "Stated as 'everything', then limited by the workshop exception (C1)."
@@ -32,7 +38,10 @@
       "category": "feature",
       "statement": "A customer app to follow their project; content not defined.",
       "evidence_quote": "And an app for the customers.",
-      "evidence_lines": ["L9", "L11"],
+      "evidence_lines": [
+        "L9",
+        "L11"
+      ],
       "confidence": {
         "level": "low",
         "reason": "The customer cannot say what it should do."
@@ -44,7 +53,9 @@
       "category": "availability",
       "statement": "The workshop computer and the CNC stay local and keep working without internet.",
       "evidence_quote": "The CNC must keep working even if the internet is down.",
-      "evidence_lines": ["L13"],
+      "evidence_lines": [
+        "L13"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -56,7 +67,9 @@
       "category": "users",
       "statement": "Five users of the office systems (owner, office manager, two salespeople, part-time accountant).",
       "evidence_quote": "Five people.",
-      "evidence_lines": ["L17"],
+      "evidence_lines": [
+        "L17"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figure given."
@@ -68,7 +81,9 @@
       "category": "data",
       "statement": "Office server is full; data volume unknown.",
       "evidence_quote": "The server is full, I know that",
-      "evidence_lines": ["L19"],
+      "evidence_lines": [
+        "L19"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Fact stated; no figure."
@@ -80,7 +95,9 @@
       "category": "other",
       "statement": "No IT skills in-house; a local IT contractor intervenes when something breaks.",
       "evidence_quote": "Nobody here knows anything about it.",
-      "evidence_lines": ["L21"],
+      "evidence_lines": [
+        "L21"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -92,7 +109,9 @@
       "category": "compliance",
       "statement": "Kitchen designs must not be hosted on an American server.",
       "evidence_quote": "I don't want our designs on an American server.",
-      "evidence_lines": ["L23"],
+      "evidence_lines": [
+        "L23"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Stated; what it means for provider choice is not clear."
@@ -104,7 +123,9 @@
       "category": "data",
       "statement": "Losing a day of quotes is acceptable; losing customer files is not; no backup today.",
       "evidence_quote": "Losing the customer files completely, that would be a catastrophe.",
-      "evidence_lines": ["L27"],
+      "evidence_lines": [
+        "L27"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Need clear; no figure."
@@ -116,7 +137,10 @@
       "category": "budget",
       "statement": "Cost no higher than today's IT spend (a few hundred EUR a year, to confirm); contradicts 'budget is not a problem'.",
       "evidence_quote": "we can't spend more than we do now on computers.",
-      "evidence_lines": ["L31", "L29"],
+      "evidence_lines": [
+        "L31",
+        "L29"
+      ],
       "confidence": {
         "level": "low",
         "reason": "Two contradictory statements (C2); amount unknown."
@@ -128,7 +152,10 @@
       "category": "timeline",
       "statement": "Start after the trade show in October.",
       "evidence_quote": "Not before the trade show in October, though.",
-      "evidence_lines": ["L36", "L37"],
+      "evidence_lines": [
+        "L36",
+        "L37"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Owner first said 'as soon as possible', then agreed (C3)."
@@ -139,30 +166,49 @@
     {
       "id": "M1",
       "missing_info": "What the customer app should do.",
-      "requirement_ids": ["R3"],
+      "requirement_ids": [
+        "R3"
+      ],
       "evidence_quote": "I don't know, something nice.",
       "blocking": false
     },
     {
       "id": "M2",
       "missing_info": "Data volume on the office server.",
-      "requirement_ids": ["R6"],
+      "requirement_ids": [
+        "R6"
+      ],
       "evidence_quote": "I have no idea.",
       "blocking": false
     },
     {
       "id": "M3",
       "missing_info": "Current IT spend and an actual budget.",
-      "requirement_ids": ["R10"],
+      "requirement_ids": [
+        "R10"
+      ],
       "evidence_quote": "I'd have to look.",
       "blocking": true
     },
     {
       "id": "M4",
       "missing_info": "What 'not on an American server' means for provider choice, and the legal rules for customer data.",
-      "requirement_ids": ["R8"],
+      "requirement_ids": [
+        "R8"
+      ],
       "evidence_quote": "Whatever is legal.",
       "blocking": true
+    },
+    {
+      "id": "M5",
+      "missing_info": "Name and version of the accounting and quote software, and whether a cloud or SaaS version exists.",
+      "why_it_matters": "Decides whether each application moves as is, is replaced by SaaS, or needs a remote access solution.",
+      "requirement_ids": [
+        "R2"
+      ],
+      "blocking": true,
+      "checklist": "INT1",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

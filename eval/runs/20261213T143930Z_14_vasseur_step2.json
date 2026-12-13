@@ -1,0 +1,434 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10520,
+    "output_tokens": 3131
+  },
+  "latency_s": 22.86,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can the existing document management software move to the cloud, or must it stay on-premises?",
+        "missing_info": "Cloud compatibility of document management software",
+        "why_it_matters": "Determines if a cloud-based solution is feasible.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Can move to the cloud",
+            "Must stay on-premises"
+          ]
+        },
+        "assumption": "The document management software can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R19"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify if the software can move to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the exact size of the data stored in the document management software?",
+        "missing_info": "Data size",
+        "why_it_matters": "Necessary for proper sizing of the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB, as a reasonable estimate for a law firm with case files dating back to 2004.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6",
+          "R21"
+        ],
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'a lot' but did not provide a specific size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable Recovery Point Objective (RPO) and Recovery Time Objective (RTO) for the system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Critical for designing the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours, as a reasonable default for a law firm.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12",
+          "R22",
+          "R32"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'no data loss' but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the detailed budget for the new system, including any additional costs?",
+        "missing_info": "Detailed budget",
+        "why_it_matters": "Necessary for accurate cost estimation and comparison with current expenses.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "Budget of 35,000 EUR, including server replacement and IT services.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R14",
+          "R24",
+          "R33"
+        ],
+        "evidence_lines": [
+          "L37",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer provided a rough estimate but not a detailed budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating and maintaining the new system?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "Necessary for planning the support and maintenance strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Inès and the current contractor will continue to handle IT, with possible additional support from the new solution provider.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate the new system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How does the existing document management software expose its data (API, files, database access, widget)?",
+        "missing_info": "Data exposure method of document management software",
+        "why_it_matters": "Necessary to understand how the new solution will integrate with the existing software.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software exposes data via API or database access.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R19"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not specify how the software exposes its data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the version, license, and cloud compatibility of the existing document management software?",
+        "missing_info": "Version, license, and cloud compatibility of document management software",
+        "why_it_matters": "Necessary to determine if the software can be migrated to the cloud and to understand its current state.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software is a recent version with a valid license and can run in the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R19"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not specify the version, license, or cloud compatibility of the software."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the inventory and sizing of the server that needs to be migrated (CPU, memory, storage)?",
+        "missing_info": "Server inventory and sizing",
+        "why_it_matters": "Necessary for proper planning of the server migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The server has standard specifications for a law firm.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R4",
+          "R10"
+        ],
+        "evidence_lines": [
+          "L5",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the server is seven years old but did not provide specific sizing details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What are the network links the solution depends on (between sites, to an on-premises system, to partners)?",
+        "missing_info": "Network links",
+        "why_it_matters": "Necessary to ensure the solution can communicate with all required systems and locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard network links for a law firm.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8",
+          "R9",
+          "R16"
+        ],
+        "evidence_lines": [
+          "L20",
+          "L43"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not specify the network links."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "How do the lawyers and other users log in to the current systems?",
+        "missing_info": "Login methods for users",
+        "why_it_matters": "Necessary to understand the current authentication methods and plan for improvements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard username and password login.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5",
+          "R18",
+          "R26"
+        ],
+        "evidence_lines": [
+          "L45",
+          "L46"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned using passwords but did not specify the exact login methods."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can the existing document management software move to the cloud, or must it stay on-premises?",
+        "missing_info": "Cloud compatibility of document management software",
+        "why_it_matters": "Determines if a cloud-based solution is feasible.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Can move to the cloud",
+            "Must stay on-premises"
+          ]
+        },
+        "assumption": "The document management software can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R19"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify if the software can move to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the exact size of the data stored in the document management software?",
+        "missing_info": "Data size",
+        "why_it_matters": "Necessary for proper sizing of the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB, as a reasonable estimate for a law firm with case files dating back to 2004.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6",
+          "R21"
+        ],
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'a lot' but did not provide a specific size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable Recovery Point Objective (RPO) and Recovery Time Objective (RTO) for the system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Critical for designing the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours, as a reasonable default for a law firm.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12",
+          "R22",
+          "R32"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'no data loss' but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the detailed budget for the new system, including any additional costs?",
+        "missing_info": "Detailed budget",
+        "why_it_matters": "Necessary for accurate cost estimation and comparison with current expenses.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "Budget of 35,000 EUR, including server replacement and IT services.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R14",
+          "R24",
+          "R33"
+        ],
+        "evidence_lines": [
+          "L37",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer provided a rough estimate but not a detailed budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating and maintaining the new system?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "Necessary for planning the support and maintenance strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Inès and the current contractor will continue to handle IT, with possible additional support from the new solution provider.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate the new system."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/14_vasseur.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261213T141419Z_14_vasseur_step1.json"
+}

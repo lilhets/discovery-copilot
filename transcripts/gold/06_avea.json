@@ -8,7 +8,9 @@
       "category": "feature",
       "statement": "Patients book and move appointments, download prescriptions and exam results.",
       "evidence_quote": "Patients book and move their appointments.",
-      "evidence_lines": ["L4"],
+      "evidence_lines": [
+        "L4"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -20,7 +22,9 @@
       "category": "feature",
       "statement": "Referring doctors see the exam images of the patients they referred.",
       "evidence_quote": "referring doctors, the general practitioners who send us patients, can see the exam images of the patients they referred.",
-      "evidence_lines": ["L4"],
+      "evidence_lines": [
+        "L4"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -32,7 +36,9 @@
       "category": "data",
       "statement": "About 15 TB of exam images (retinal scans, OCT) in an on-site PACS in each clinic, growing by about 3 TB a year.",
       "evidence_quote": "Today it's about 15 terabytes across the nine clinics, and it grows by roughly 3 terabytes a year.",
-      "evidence_lines": ["L6"],
+      "evidence_lines": [
+        "L6"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figures given."
@@ -44,7 +50,9 @@
       "category": "integration",
       "statement": "Use the existing online booking provider through its interface instead of replacing it.",
       "evidence_quote": "We want to keep it, the portal has to use its interface rather than replace it.",
-      "evidence_lines": ["L8"],
+      "evidence_lines": [
+        "L8"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -56,7 +64,9 @@
       "category": "integration",
       "statement": "Read prescriptions and results from the vendor-hosted patient record software through its API.",
       "evidence_quote": "The portal must read the prescriptions and results from it.",
-      "evidence_lines": ["L10"],
+      "evidence_lines": [
+        "L10"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -68,7 +78,9 @@
       "category": "integration",
       "statement": "Read exam images from the PACS in each clinic.",
       "evidence_quote": "are stored in a PACS, an imaging server, on site in each clinic.",
-      "evidence_lines": ["L6"],
+      "evidence_lines": [
+        "L6"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Implied by the need; how images are pulled is not settled."
@@ -80,7 +92,9 @@
       "category": "compliance",
       "statement": "Health data hosted by an HDS-certified provider (legal obligation), with data kept in France.",
       "evidence_quote": "any hosting of it must be done by a provider certified HDS",
-      "evidence_lines": ["L12"],
+      "evidence_lines": [
+        "L12"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Legal obligation stated by the DPO."
@@ -92,7 +106,9 @@
       "category": "compliance",
       "statement": "Two-factor authentication for patients.",
       "evidence_quote": "Patients must log in with two-factor authentication.",
-      "evidence_lines": ["L14"],
+      "evidence_lines": [
+        "L14"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -104,7 +120,9 @@
       "category": "compliance",
       "statement": "Log every access to patient data (who, what, when) and keep the logs at least six months.",
       "evidence_quote": "every access to a patient's data must be logged",
-      "evidence_lines": ["L14"],
+      "evidence_lines": [
+        "L14"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -116,7 +134,9 @@
       "category": "compliance",
       "statement": "Referring doctors only see the patients they referred, only for the care episode.",
       "evidence_quote": "A doctor only sees the patients they referred to us, nothing else.",
-      "evidence_lines": ["L16"],
+      "evidence_lines": [
+        "L16"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -128,7 +148,10 @@
       "category": "latency",
       "statement": "Referring doctors should see images immediately, from anywhere, within the HDS hosting and access rules.",
       "evidence_quote": "Ideally they'd see the images immediately, from anywhere.",
-      "evidence_lines": ["L17", "L18"],
+      "evidence_lines": [
+        "L17",
+        "L18"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Wish of the medical director, bounded by the DPO's rules."
@@ -140,7 +163,9 @@
       "category": "users",
       "statement": "About 30,000 patients a year if half use it, about 400 referring doctors and 140 staff; peaks on Monday mornings.",
       "evidence_quote": "If half of them use it, that's 30,000 people a year, with peaks on Monday mornings when people book.",
-      "evidence_lines": ["L20"],
+      "evidence_lines": [
+        "L20"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Estimate from the IT manager."
@@ -152,7 +177,9 @@
       "category": "availability",
       "statement": "Portal downtime of a few hours at night is acceptable; clinics must keep working without internet, independently of the portal.",
       "evidence_quote": "But the clinics themselves must keep working even if the internet is down.",
-      "evidence_lines": ["L22"],
+      "evidence_lines": [
+        "L22"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -164,7 +191,9 @@
       "category": "other",
       "statement": "Operated by a two-person IT team with Windows and network skills; relies on a provider or managed services.",
       "evidence_quote": "We'd rely on a provider or managed services, we can't operate something complex.",
-      "evidence_lines": ["L28"],
+      "evidence_lines": [
+        "L28"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -176,7 +205,9 @@
       "category": "timeline",
       "statement": "Pilot in Nantes and Angers by June, the other seven clinics by the end of the year.",
       "evidence_quote": "A pilot in two clinics, Nantes and Angers, by June.",
-      "evidence_lines": ["L30"],
+      "evidence_lines": [
+        "L30"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Dates given."
@@ -187,7 +218,9 @@
     {
       "id": "M1",
       "missing_info": "How long the portal itself must keep images and documents.",
-      "requirement_ids": ["R3"],
+      "requirement_ids": [
+        "R3"
+      ],
       "evidence_quote": "I need to check whether the portal itself has to keep them that long",
       "blocking": true
     },
@@ -201,14 +234,42 @@
     {
       "id": "M3",
       "missing_info": "How images are pulled from each PACS (model, interface, bandwidth per clinic).",
-      "requirement_ids": ["R6"],
+      "requirement_ids": [
+        "R6"
+      ],
       "blocking": true
     },
     {
       "id": "M4",
       "missing_info": "Real portal traffic and peak concurrency.",
-      "requirement_ids": ["R12"],
+      "requirement_ids": [
+        "R12"
+      ],
       "blocking": false
+    },
+    {
+      "id": "M5",
+      "missing_info": "How the online booking provider exposes its interface (API or embedded widget).",
+      "why_it_matters": "Decides how the portal integrates booking instead of replacing it.",
+      "requirement_ids": [
+        "R4"
+      ],
+      "evidence_quote": "the portal has to use its interface rather than replace it",
+      "blocking": true,
+      "checklist": "INT1",
+      "added_by": "checklist audit 2026-12-13"
+    },
+    {
+      "id": "M6",
+      "missing_info": "How referring doctors log in and prove their identity.",
+      "why_it_matters": "Decides the identity solution for external doctors, next to the patients' two-factor login.",
+      "requirement_ids": [
+        "R2",
+        "R10"
+      ],
+      "blocking": false,
+      "checklist": "SEC1",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

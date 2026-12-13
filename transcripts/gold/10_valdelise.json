@@ -8,7 +8,9 @@
       "category": "feature",
       "statement": "Resident portal for school registration, waste collection requests, and payments for school meals and nurseries.",
       "evidence_quote": "school registration, waste collection requests, and payments for school meals and nurseries.",
-      "evidence_lines": ["L2"],
+      "evidence_lines": [
+        "L2"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -20,7 +22,10 @@
       "category": "feature",
       "statement": "Move out of the flood-prone server room (about 60 VMware virtual machines: finance, HR, civil registry, file servers, current portal).",
       "evidence_quote": "we want to get out of our ageing server room",
-      "evidence_lines": ["L2", "L8"],
+      "evidence_lines": [
+        "L2",
+        "L8"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -32,7 +37,9 @@
       "category": "users",
       "statement": "About 180,000 inhabitants; about 25,000 households use the portal at least once a year.",
       "evidence_quote": "Today around 25,000 households use the current portal at least once a year.",
-      "evidence_lines": ["L4"],
+      "evidence_lines": [
+        "L4"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figures given."
@@ -44,7 +51,9 @@
       "category": "scale",
       "statement": "Strong peak when school registration opens in June: about half the year's registrations in the first two days.",
       "evidence_quote": "in the first two days we get maybe half of the year's registrations.",
-      "evidence_lines": ["L6"],
+      "evidence_lines": [
+        "L6"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -56,7 +65,9 @@
       "category": "other",
       "statement": "The civil registry software stays on premises (vendor support), probably at the second site.",
       "evidence_quote": "That one has to stay with us, so we'll need a small on-premises footprint",
-      "evidence_lines": ["L10"],
+      "evidence_lines": [
+        "L10"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Vendor constraint stated explicitly."
@@ -68,7 +79,9 @@
       "category": "compliance",
       "statement": "Sensitive data (social services, part of HR) on a SecNumCloud-qualified provider; all other data hosted in France by a provider subject only to European law.",
       "evidence_quote": "the hosting provider must have the SecNumCloud qualification.",
-      "evidence_lines": ["L12"],
+      "evidence_lines": [
+        "L12"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -80,7 +93,9 @@
       "category": "compliance",
       "statement": "Websites must comply with the RGAA accessibility standard (legal obligation, audited).",
       "evidence_quote": "our websites must comply with the RGAA",
-      "evidence_lines": ["L16"],
+      "evidence_lines": [
+        "L16"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Legal obligation."
@@ -92,7 +107,9 @@
       "category": "integration",
       "statement": "Residents log in with FranceConnect; agents with Active Directory.",
       "evidence_quote": "We want them to log in with FranceConnect",
-      "evidence_lines": ["L18"],
+      "evidence_lines": [
+        "L18"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -104,7 +121,9 @@
       "category": "users",
       "statement": "About 900 agents.",
       "evidence_quote": "About 900 agents across the agglomeration and the towns.",
-      "evidence_lines": ["L20"],
+      "evidence_lines": [
+        "L20"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Figure given."
@@ -116,7 +135,9 @@
       "category": "integration",
       "statement": "Payments through the Treasury's public payment service (redirect and result returned).",
       "evidence_quote": "Payments go through the Treasury's public payment service.",
-      "evidence_lines": ["L22"],
+      "evidence_lines": [
+        "L22"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -128,7 +149,9 @@
       "category": "integration",
       "statement": "Connect to the school management software and the waste collection planning tool through their APIs.",
       "evidence_quote": "The school management software, to create the registrations, and the waste collection planning tool.",
-      "evidence_lines": ["L24"],
+      "evidence_lines": [
+        "L24"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -140,7 +163,9 @@
       "category": "other",
       "statement": "Operated by the six-person infrastructure team (VMware, Windows, networks; no public cloud experience), who want to keep control and operate it themselves after training.",
       "evidence_quote": "We want to keep control and be able to operate it ourselves, with training.",
-      "evidence_lines": ["L26"],
+      "evidence_lines": [
+        "L26"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Stated explicitly."
@@ -152,7 +177,9 @@
       "category": "budget",
       "statement": "220,000 EUR of investment this year; running costs close to today's server room (about 90,000 EUR a year, to confirm).",
       "evidence_quote": "The council voted 220,000 euros of investment for the project this year.",
-      "evidence_lines": ["L28"],
+      "evidence_lines": [
+        "L28"
+      ],
       "confidence": {
         "level": "medium",
         "reason": "Investment is firm; running cost figure to confirm."
@@ -164,7 +191,9 @@
       "category": "timeline",
       "statement": "Portal live before school registration opens in June; the rest of the server room by the end of next year.",
       "evidence_quote": "The portal must be live before school registration opens in June.",
-      "evidence_lines": ["L30"],
+      "evidence_lines": [
+        "L30"
+      ],
       "confidence": {
         "level": "high",
         "reason": "Dates given."
@@ -175,22 +204,49 @@
     {
       "id": "M1",
       "missing_info": "Inventory of which applications hold sensitive data.",
-      "requirement_ids": ["R6"],
+      "requirement_ids": [
+        "R6"
+      ],
       "evidence_quote": "For the others I'd have to do an inventory with the data protection officer.",
       "blocking": true
     },
     {
       "id": "M2",
       "missing_info": "Confirmed current running cost of the server room.",
-      "requirement_ids": ["R13"],
+      "requirement_ids": [
+        "R13"
+      ],
       "evidence_quote": "but I need to check that figure with finance.",
       "blocking": false
     },
     {
       "id": "M3",
       "missing_info": "Expected registrations and users in the first hours after opening.",
-      "requirement_ids": ["R4"],
+      "requirement_ids": [
+        "R4"
+      ],
       "blocking": false
+    },
+    {
+      "id": "M4",
+      "missing_info": "Availability target and acceptable data loss for the resident portal, especially during the June registration peak.",
+      "why_it_matters": "Decides redundancy and backups for the portal.",
+      "requirement_ids": [],
+      "evidence_quote": "Last year the current portal was unusable the first morning.",
+      "blocking": false,
+      "checklist": "REL1",
+      "added_by": "checklist audit 2026-12-13"
+    },
+    {
+      "id": "M5",
+      "missing_info": "Inventory and sizing of the 60 VMware virtual machines (CPU, memory, storage).",
+      "why_it_matters": "Sizes the target platform and the migration of the server room.",
+      "requirement_ids": [
+        "R2"
+      ],
+      "blocking": false,
+      "checklist": "PERF3",
+      "added_by": "checklist audit 2026-12-13"
     }
   ],
   "should_not_extract": [

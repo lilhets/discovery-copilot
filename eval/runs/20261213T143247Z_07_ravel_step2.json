@@ -1,0 +1,325 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8028,
+    "output_tokens": 2246
+  },
+  "latency_s": 13.96,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a detailed list of all SAP interfaces, including those not explicitly mentioned?",
+        "missing_info": "full list of SAP interfaces",
+        "why_it_matters": "To ensure all integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "A partial list of SAP interfaces is available.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the full list and it was acknowledged as missing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP, and what is the acceptable threshold for these response times post-migration?",
+        "missing_info": "current response times and acceptable threshold",
+        "why_it_matters": "To ensure the migration maintains or improves the current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The current response times are unknown, and any degradation is unacceptable.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current response times were mentioned as vague, and the acceptable threshold was not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To plan the migration within the financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is still being validated.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget was mentioned as still being validated."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the migration and post-migration operations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the network design to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How does SAP expose its data for the interfaces it connects to?",
+        "missing_info": "how SAP exposes its data",
+        "why_it_matters": "To understand the integration points and ensure compatibility post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The method of data exposure is not specified.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The method of data exposure was not discussed in detail."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What are the CPU, memory, and storage requirements for the SAP system and the Windows servers?",
+        "missing_info": "inventory and sizing of what moves",
+        "why_it_matters": "To ensure the cloud environment can support the migrated systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The specific hardware requirements are not detailed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R15",
+          "R9",
+          "R10"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L21",
+          "L23"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific hardware requirements were not detailed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the version and license information for the Oracle database and the SQL Server databases?",
+        "missing_info": "version and license information",
+        "why_it_matters": "To ensure compatibility and licensing compliance in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The version and license information are not detailed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3",
+          "R20"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L25"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The version and license information were not detailed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How do users, including those in the plants, log in to the systems?",
+        "missing_info": "how users log in",
+        "why_it_matters": "To ensure the authentication methods are compatible post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The login methods are not detailed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The login methods were not detailed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a detailed list of all SAP interfaces, including those not explicitly mentioned?",
+        "missing_info": "full list of SAP interfaces",
+        "why_it_matters": "To ensure all integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "A partial list of SAP interfaces is available.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the full list and it was acknowledged as missing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP, and what is the acceptable threshold for these response times post-migration?",
+        "missing_info": "current response times and acceptable threshold",
+        "why_it_matters": "To ensure the migration maintains or improves the current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The current response times are unknown, and any degradation is unacceptable.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current response times were mentioned as vague, and the acceptable threshold was not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To plan the migration within the financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is still being validated.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget was mentioned as still being validated."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the migration and post-migration operations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the network design to the cloud."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

@@ -1,0 +1,346 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8296,
+    "output_tokens": 2475
+  },
+  "latency_s": 16.85,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss (RPO) for technician reports, and the expected recovery time (RTO) after an incident?",
+        "missing_info": "Exact RPO and RTO",
+        "why_it_matters": "Determines the disaster recovery strategy and backup frequency.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current vague answer ('a few minutes') does not provide enough detail for architectural decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of concurrent users with the addition of the new large customer?",
+        "missing_info": "Peak load with new customer",
+        "why_it_matters": "Necessary for accurate capacity planning and infrastructure sizing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Peak load of 12,000 users",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information ('roughly double') is not precise enough for detailed planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you detail what specific proof the security questionnaire requires for backups and disaster recovery?",
+        "missing_info": "Proof requirements for backups",
+        "why_it_matters": "Ensures compliance with the new customer's security requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and recovery documentation",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The requirement to provide proof is mentioned, but the specifics are not clear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the integrations with Stripe, Google Calendar, Outlook, and the SMS provider, how do these systems expose their data (API, files, database access)?",
+        "missing_info": "Data exposure methods for integrations",
+        "why_it_matters": "Affects the integration approach and technology choices.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API-based integrations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The type of data exposure was not specified, assuming API is the most common method."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Regarding the photo storage, can it be moved to the cloud, or must it stay on-site?",
+        "missing_info": "Cloud or on-site storage for photos",
+        "why_it_matters": "Determines the storage solution and potential migration complexity.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Cloud",
+            "On-site"
+          ]
+        },
+        "assumption": "Cloud storage",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript suggests photo storage could be split out, but does not specify if it can move to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What are the current CPU, memory, and storage specifications of the virtual server hosting the application and database?",
+        "missing_info": "Current server specifications",
+        "why_it_matters": "Necessary for planning the migration and ensuring the new infrastructure can handle the load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard server specifications",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current server setup is mentioned, but specifications are not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the network links dependencies between the current hosting provider in Roubaix and any other sites or systems?",
+        "missing_info": "Network links dependencies",
+        "why_it_matters": "Critical for understanding potential network bottlenecks or dependencies during the migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "Network dependencies were not discussed, assuming standard internet connectivity."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How do small customers currently log in to the system, and will this method change with the migration?",
+        "missing_info": "Login method for small customers",
+        "why_it_matters": "Ensures continuity of access for all user types post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Email and password login",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions SSO for enterprise customers but not the login method for small customers."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss (RPO) for technician reports, and the expected recovery time (RTO) after an incident?",
+        "missing_info": "Exact RPO and RTO",
+        "why_it_matters": "Determines the disaster recovery strategy and backup frequency.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current vague answer ('a few minutes') does not provide enough detail for architectural decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of concurrent users with the addition of the new large customer?",
+        "missing_info": "Peak load with new customer",
+        "why_it_matters": "Necessary for accurate capacity planning and infrastructure sizing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Peak load of 12,000 users",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information ('roughly double') is not precise enough for detailed planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you detail what specific proof the security questionnaire requires for backups and disaster recovery?",
+        "missing_info": "Proof requirements for backups",
+        "why_it_matters": "Ensures compliance with the new customer's security requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and recovery documentation",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The requirement to provide proof is mentioned, but the specifics are not clear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the integrations with Stripe, Google Calendar, Outlook, and the SMS provider, how do these systems expose their data (API, files, database access)?",
+        "missing_info": "Data exposure methods for integrations",
+        "why_it_matters": "Affects the integration approach and technology choices.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API-based integrations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The type of data exposure was not specified, assuming API is the most common method."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Regarding the photo storage, can it be moved to the cloud, or must it stay on-site?",
+        "missing_info": "Cloud or on-site storage for photos",
+        "why_it_matters": "Determines the storage solution and potential migration complexity.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Cloud",
+            "On-site"
+          ]
+        },
+        "assumption": "Cloud storage",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript suggests photo storage could be split out, but does not specify if it can move to the cloud."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}
