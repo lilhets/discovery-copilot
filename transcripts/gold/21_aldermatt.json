@@ -1,0 +1,6 @@
+{
+  "scenario": "21_aldermatt",
+  "transcript": "transcripts/scenarios/21_aldermatt.txt",
+  "expected_deployment": "on_premises",
+  "notes": "The CEO rules out external hosting for every part of the project, by board decision: L21 \"We don't rent somebody else's computer for any of it, encrypted or not encrypted\" and L21 \"It runs on our machines, in our two buildings\". Customer contracts support this: L17 \"only on equipment that belongs to us, in rooms that we control\". Hybrid is wrong because moving the statistics out was proposed and refused; email at Microsoft is outside the project, and the open points (database, access for Grasse, paper archive) do not affect the model."
+}

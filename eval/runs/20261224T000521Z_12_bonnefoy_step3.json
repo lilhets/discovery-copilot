@@ -1,0 +1,88 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3808,
+    "output_tokens": 429
+  },
+  "latency_s": 4.7,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the workshop computer to operate without internet access to control the CNC machine, a hybrid deployment is necessary. The office systems, including the server with accounting software, quotes, and customer files, can be moved to the cloud to enable remote access for salespeople and potentially customers.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The workshop computer must continue to send cutting programs to the CNC machine without requiring internet access."
+        }
+      ],
+      "on_premises_parts": [
+        "workshop computer"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Kitchen designs should not be hosted on an American server."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "EU-based cloud regions are acceptable for hosting kitchen designs.",
+          "question_ids": [
+            "Q4"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the requirement for the workshop computer to operate offline and the preference to avoid hosting kitchen designs on an American server. Clarification on acceptable cloud regions is needed to confirm the choice."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "workshop computer",
+        "line": "L13",
+        "words": "The CNC must keep working even if the internet is down.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "Kitchen designs should not be hosted on an American server.",
+        "rule_type": "unclear",
+        "could_change": "region",
+        "question_ids": [
+          "Q4"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step2_run": "eval/runs/20261213T143848Z_12_bonnefoy_step2.json"
+}

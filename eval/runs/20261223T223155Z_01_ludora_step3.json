@@ -1,0 +1,75 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4094,
+    "output_tokens": 319
+  },
+  "latency_s": 2.8,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for high availability, scalability, and managed services, a public cloud deployment is recommended. The customer data will be stored in an EU region to comply with GDPR regulations.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R5",
+            "R7"
+          ],
+          "reason": "The need for high availability, low latency, GDPR compliance, and managed services drives the public cloud choice."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with GDPR regulations, customer data must be stored within the EU."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer's requirements and constraints clearly point towards a public cloud deployment with data stored in an EU region."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

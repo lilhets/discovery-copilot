@@ -1,0 +1,6 @@
+{
+  "scenario": "18_corrigane",
+  "transcript": "transcripts/scenarios/18_corrigane.txt",
+  "expected_deployment": "needs_clarification",
+  "notes": "The two decision makers contradict each other on where the client files, the core of the project, may be hosted: L16 \"no servers in the new building\" against L19 \"their papers stay with us, in our building, behind our door\". The wording of the engagement letter is disputed (L22 \"You read that as the building. I read it as us being responsible for it\"), a major client's terms have not been checked, and the decision is postponed: L32 \"We'll have it out at the partners' meeting\". Public cloud or on-premises would each take one side of an open dispute, and hybrid is wrong because no confirmed obligation forces a part to stay on site."
+}

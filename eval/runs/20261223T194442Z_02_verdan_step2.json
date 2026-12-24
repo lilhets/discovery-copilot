@@ -1,0 +1,363 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 14646,
+    "output_tokens": 4366
+  },
+  "latency_s": 22.95,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the size of one reading and the total data produced per day?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per reading, GB per day"
+        },
+        "assumption": "Assuming a moderate data volume of 1 KB per reading and 10 GB per machine per day.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the need to ask the machine vendor for this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud as long as it doesn't reveal which part is being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether sensor data can be processed in the cloud or must stay on-premises.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Assuming sensor data can be stored and processed in the cloud until confirmed otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need to check this with the legal team."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the acceptable downtime for the dashboards, in terms of hours or days?",
+        "missing_info": "acceptable downtime for dashboards",
+        "why_it_matters": "This will influence the availability and redundancy requirements for the dashboard system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours or days"
+        },
+        "assumption": "Assuming an acceptable downtime of 1 hour until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates that dashboard downtime is not dramatic as long as the local safety stop works, but a specific number is needed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget envelope for the pilot phase, including any range or specific amount?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a moderate budget until specified otherwise.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the need to determine the pilot budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the RPO (Recovery Point Objective) and RTO (Recovery Time Objective) for the sensor data, in terms of minutes of data loss and hours to recover?",
+        "missing_info": "RPO and RTO for sensor data",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy for the sensor data.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "Assuming an RPO of 15 minutes and an RTO of 2 hours until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide specific RPO and RTO values, which are critical for data retention and recovery planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How does the SAP ERP expose its data, and what version and license does it have?",
+        "missing_info": "SAP ERP data exposure, version, license",
+        "why_it_matters": "This is necessary to understand how the new system will integrate with the existing SAP ERP.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the SAP ERP exposes data via API and has a standard license until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the SAP ERP but does not specify how it exposes data or its version and license."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How does the MES expose its data, and what version and license does it have?",
+        "missing_info": "MES data exposure, version, license",
+        "why_it_matters": "This is necessary to understand how the new system will integrate with the existing MES.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the MES exposes data via API and has a standard license until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the MES but does not specify how it exposes data or its version and license."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the network bandwidth and redundancy between the plants and the main data center?",
+        "missing_info": "network bandwidth and redundancy",
+        "why_it_matters": "This is necessary to ensure the solution can handle the data transfer requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "Mbps"
+        },
+        "assumption": "Assuming a minimum bandwidth of 100 Mbps and no redundancy until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the network link but does not specify the bandwidth or redundancy."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact data volume per machine, including the size of one reading and the total data produced per day?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per reading, GB per day"
+        },
+        "assumption": "Assuming a moderate data volume of 1 KB per reading and 10 GB per machine per day.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the need to ask the machine vendor for this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud as long as it doesn't reveal which part is being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether sensor data can be processed in the cloud or must stay on-premises.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Assuming sensor data can be stored and processed in the cloud until confirmed otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need to check this with the legal team."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the acceptable downtime for the dashboards, in terms of hours or days?",
+        "missing_info": "acceptable downtime for dashboards",
+        "why_it_matters": "This will influence the availability and redundancy requirements for the dashboard system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours or days"
+        },
+        "assumption": "Assuming an acceptable downtime of 1 hour until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates that dashboard downtime is not dramatic as long as the local safety stop works, but a specific number is needed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget envelope for the pilot phase, including any range or specific amount?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a moderate budget until specified otherwise.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the need to determine the pilot budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the RPO (Recovery Point Objective) and RTO (Recovery Time Objective) for the sensor data, in terms of minutes of data loss and hours to recover?",
+        "missing_info": "RPO and RTO for sensor data",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy for the sensor data.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "Assuming an RPO of 15 minutes and an RTO of 2 hours until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide specific RPO and RTO values, which are critical for data retention and recovery planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

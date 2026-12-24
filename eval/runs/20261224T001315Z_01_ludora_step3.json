@@ -1,0 +1,89 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9744,
+    "output_tokens": 807
+  },
+  "latency_s": 5.29,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for scalability and reliability, especially during peak sales periods, and the requirement to keep customer data within the EU, a public cloud deployment model is recommended. The web shop and associated services will be migrated to the cloud, while the ERP will remain on-premises for stock synchronization. Customer data will be stored in an EU region to comply with GDPR regulations.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R5"
+          ],
+          "reason": "Need for high availability during peak sales periods and compliance with GDPR regulations for data storage within the EU."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with GDPR regulations, customer data must be stored within the EU."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The ERP uses an API for data exposure.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for data location and integration with on-premises ERP."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "words": "it's on premises, in Lyon",
+        "strength": "must",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

@@ -1,0 +1,89 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5322,
+    "output_tokens": 404
+  },
+  "latency_s": 3.51,
+  "calls": 2,
+  "checks": [
+    {
+      "system": "central system for slot machines",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "the customer refers to a rule in the licence that requires the system to be inside the casino building",
+      "latency_s": 0.59
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment model is chosen due to the requirement that the central system for slot machines must remain on-site within the casino building, accessible to the gaming commission at any time. The rest of the application, including the loyalty program and customer data, will be hosted in the public cloud within Europe.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R14"
+          ],
+          "reason": "The central system for slot machines must remain inside the casino building, accessible to the gaming commission at any time."
+        }
+      ],
+      "on_premises_parts": [
+        "central system for slot machines"
+      ],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Customer data must be stored within Europe."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for on-site systems and data location within Europe."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "central system for slot machines",
+        "line": "L19",
+        "words": "The system that records the games and its journal are inside the casino building, accessible to the inspector at any hour.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L11",
+        "rule": "Customer data must be stored within Europe.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/23_montrevel.txt",
+  "step2_run": "eval/runs/20261224T003432Z_23_montrevel_step2.json"
+}

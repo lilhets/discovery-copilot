@@ -1,0 +1,84 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5357,
+    "output_tokens": 364
+  },
+  "latency_s": 3.62,
+  "calls": 2,
+  "checks": [
+    {
+      "system": "PC on the barge",
+      "question": "Does the customer say that this machine, server or site system must keep working when the internet connection is down?",
+      "proven": true,
+      "reason": "The customer explicitly states that the decision to stop must work on a night with no internet connection at all.",
+      "latency_s": 0.67
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment model is chosen to ensure that the critical feeding decision system on the barges can operate independently of internet connectivity, while the consolidated view and other non-critical functions can be hosted in the cloud for accessibility and scalability.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8"
+          ],
+          "reason": "The system must be able to operate without communication for up to three days."
+        }
+      ],
+      "on_premises_parts": [
+        "PC on the barge for feeding decisions"
+      ],
+      "regions": [],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirement for offline operation of the feeding decision system on the barges."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PC on the barge",
+        "line": "L22",
+        "words": "whatever you propose, that decision to stop has to work on a night with no line at all. I will not sign for something else.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L35",
+        "rule": "No specific rule about where the data is kept.",
+        "rule_type": "unclear",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/17_halmoy.txt",
+  "step2_run": "eval/runs/20261224T003327Z_17_halmoy_step2.json"
+}

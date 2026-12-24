@@ -145,5 +145,5 @@
   },
   "raw_text": null,
   "transcript": "transcripts/scenarios/06_avea.txt",
-  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175546Z_06_avea_step1.json"
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
 }

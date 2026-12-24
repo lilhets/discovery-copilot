@@ -1,0 +1,86 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4029,
+    "output_tokens": 405
+  },
+  "latency_s": 6.46,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment is recommended to meet the requirement of storing data within the European Union, while leveraging the scalability and managed services of the cloud. The point-of-sale system and the SQL Server database will remain on-premises as they are out of the project scope.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8"
+          ],
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirement to store data within the European Union and no constraints preventing a public cloud deployment."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "point-of-sale system",
+        "line": "L10",
+        "words": "sends each store's sales to a central SQL Server database in our server room every night",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      },
+      {
+        "system": "SQL Server database",
+        "line": "L10",
+        "words": "in our server room",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L18",
+        "rule": "data must be stored in the European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step2_run": "eval/runs/20261213T143754Z_09_orsel_step2.json"
+}

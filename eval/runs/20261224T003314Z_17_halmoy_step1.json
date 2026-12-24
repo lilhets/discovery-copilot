@@ -1,0 +1,364 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7725,
+    "output_tokens": 4583
+  },
+  "latency_s": 19.11,
+  "calls": 3,
+  "repairs": [
+    "R7: presales-only evidence, added the customer's answer L16",
+    "R14: presales-only evidence, added the customer's answer L42"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must replace the existing feeding software.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: The software that runs the feeding is from 2011 and the company that made it has closed. We want to replace it, and at the same time finally have one place where we see all the sites. Today I get eleven spreadsheets on a Monday. Eleven, and two of them are always late."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide a consolidated view of all sites.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: The software that runs the feeding is from 2011 and the company that made it has closed. We want to replace it, and at the same time finally have one place where we see all the sites. Today I get eleven spreadsheets on a Monday. Eleven, and two of them are always late."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must integrate with existing sensors to monitor oxygen levels, temperature, and cameras.",
+        "evidence_lines": [
+          "L10",
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night. / Sindre: Between six and ten per site, so around ninety. Each pen has an oxygen sensor, a temperature sensor and two cameras. The sensors give a value every ten seconds."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must stop feeding if oxygen levels fall below a certain threshold.",
+        "evidence_lines": [
+          "L10",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night. / Sindre: Three days without food, they survive, they get stressed, you lose growth. The bad case is the other way. The feeding continues when the oxygen falls. I have seen 40,000 fish dead in one night, at my former employer. So whatever you propose, that decision to stop has to work on a night with no line at all. I will not sign for something else."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must be able to learn fish appetite from camera images and compare data across sites.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Appetite. An experienced feeder looks at the camera and sees that the fish are finished. I want the software to learn that from the pictures, and to compare sites. Today what we learn on one site stays on that site."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must handle approximately 60 terabytes of video data.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Yes. We have about four years of video on hard drives in a cupboard. Maybe 60 terabytes. Nobody looks at it. If somebody has big computers I can rent for a few weeks to go through it, good, I don't want to buy that."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must communicate with barges via fiber, 4G, or satellite depending on the site.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: It depends. Four sites have fibre from the shore, more or less. The others have 4G, and two of them have satellite because they are behind the mountain."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must be able to operate without communication for up to three days.",
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: (laughs) It's the coast of Norway. In January we lost Ytterholmen for three days, the storm took the antenna. Nobody could go out either. The fish ate normally, because the PC is there with the silos and doesn't ask anybody for permission. / Sindre: Three days without food, they survive, they get stressed, you lose growth. The bad case is the other way. The feeding continues when the oxygen falls. I have seen 40,000 fish dead in one night, at my former employer. So whatever you propose, that decision to stop has to work on a night with no line at all. I will not sign for something else."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must have the same installation and operation across all sites.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Same. A boat cut the cable in Halsvik in the spring, it was two weeks before the repair. I want the same installation everywhere, so a guy can change site and know the equipment."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The consolidated view must be accessible to approximately 25 users from various locations.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: Me, the site managers, the biologist, the board. Perhaps 25 people. From the office in Ålesund, from home, from a phone. For that I really don't want a server in the office. The one we have is next to the coffee machine and somebody unplugged it in August to charge a drill."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The consolidated view must be updated within 24 hours for most users and within an hour for the biologist.",
+        "evidence_lines": [
+          "L30",
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: The day before is enough for me. / Sindre: For the biologist an hour is better. But if a site is silent for a day because of the weather it catches up after, no problem."
+      },
+      {
+        "id": "R12",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must prepare files for sea lice counts and biomass reports for submission to authorities.",
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Sea lice counts every week, and the biomass every month. Today we type it by hand in the public portal. If the new system can prepare the file, nice."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must keep oxygen history data for at least ten years for insurance claims.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: The insurance company wants to see the oxygen history when there is a claim. They asked for ten years."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the Visma accounting system to send feed consumption data monthly.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: The accounting is Visma, it is hosted by them already. We would like the feed consumption to go there every month. And the feed suppliers, they could receive orders automatically, but that is for later, not in this project."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must be simple to update remotely to accommodate the limited IT support.",
+        "evidence_lines": [
+          "L40",
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: One person, Jonas, and he also does the phones and the cameras in the harbour. So it must be simple to update. He can't take a boat to eleven barges every time there is a new version. / Presales: So updates sent remotely, when the line is there."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for the first year is four million kroner, with ongoing costs under 90,000 kroner per month.",
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: Four million kroner for the first year, everything included, with the installation. After that I want to be under 90,000 a month. First two sites before the smolt go to sea in April, the rest before winter."
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system must be installed at the first two sites before April and the rest before winter.",
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Berit: Four million kroner for the first year, everything included, with the installation. After that I want to be under 90,000 a month. First two sites before the smolt go to sea in April, the rest before winter."
+      },
+      {
+        "id": "R18",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must monitor oxygen levels and stop feeding if oxygen goes under a certain level.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sindre."
+        },
+        "evidence_quote": "Sindre: Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night."
+      },
+      {
+        "id": "R19",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow manual stopping of feeding by operators.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sindre."
+        },
+        "evidence_quote": "Sindre: Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night."
+      },
+      {
+        "id": "R20",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must decide how much feed goes to which pen, when, and it must look at the oxygen and the current.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Sindre: Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night."
+      },
+      {
+        "id": "R21",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must be able to train on images from all sites together.",
+        "evidence_lines": [
+          "L15",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Presales: Training on the images of all sites together, then. / Sindre: Yes. We have about four years of video on hard drives in a cupboard. Maybe 60 terabytes. Nobody looks at it. If somebody has big computers I can rent for a few weeks to go through it, good, I don't want to buy that."
+      },
+      {
+        "id": "R22",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow for remote updates.",
+        "evidence_lines": [
+          "L41",
+          "L42"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Presales: So updates sent remotely, when the line is there. / Sindre: Yes, and not in the middle of a feeding, please."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/17_halmoy.txt"
+}

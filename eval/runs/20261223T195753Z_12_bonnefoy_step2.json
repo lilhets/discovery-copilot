@@ -1,0 +1,447 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 16557,
+    "output_tokens": 6054
+  },
+  "latency_s": 31.05,
+  "calls": 4,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the office server expose its data (API, files, database access, widget)?",
+        "missing_info": "Data exposure method",
+        "why_it_matters": "To understand how to integrate with the existing system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The server uses a common method like file sharing or a local database.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the method, and common methods are assumed."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the version and license of the accounting software, and can it run in the cloud?",
+        "missing_info": "Software version, license, cloud compatibility",
+        "why_it_matters": "To determine if the software needs to be replaced or can be migrated.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software is a common desktop application that may not be cloud-compatible.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the software, and common desktop applications are assumed."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How much data do you have on your server, in gigabytes (GB)? If you're not sure, an estimate will help.",
+        "missing_info": "Data volume",
+        "why_it_matters": "To size the storage and understand the migration effort.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "500 GB, a common size for small businesses.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer explicitly said they have no idea how much data they have."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current data volume on the workshop computer, in gigabytes (GB)?",
+        "missing_info": "Workshop computer data volume",
+        "why_it_matters": "To understand the local storage requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB, a common size for local workshop data.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the data volume, and a common size is assumed."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L13"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the network link capacity between the office and the workshop, in megabits per second (Mbps)?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "To ensure the solution can handle the required data transfer.",
+        "answer_format": {
+          "type": "number",
+          "unit": "Mbps"
+        },
+        "assumption": "100 Mbps, a common local network speed.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the network link capacity, and a common speed is assumed."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L13"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How do the salespeople and the accountant log in to the office systems?",
+        "missing_info": "User login method",
+        "why_it_matters": "To ensure the new solution supports the existing authentication method.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Local username and password, a common method for small businesses.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the login method, and a common method is assumed."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What specific legal or contractual reason prevents kitchen designs from being hosted on an American server?",
+        "missing_info": "Reason for data location constraint",
+        "why_it_matters": "To choose the right cloud region and comply with regulations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific reason, defaulting to a European cloud region.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they don't want their designs on an American server but did not specify the reason."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How many minutes of data could you lose at most for quotes and customer files: for example 5, 60, or close to zero?",
+        "missing_info": "Acceptable data loss (RPO)",
+        "why_it_matters": "To choose the right backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 1 hour, a common default for small businesses.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they would redo the quotes from that day, which implies some data loss is acceptable."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "How many hours would it take to recover from a complete loss of the server: for example 1, 24, or more?",
+        "missing_info": "Acceptable recovery time (RTO)",
+        "why_it_matters": "To choose the right backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 24 hours, a common default for small businesses.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said losing the customer files completely would be a catastrophe, implying some recovery time is acceptable."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "What is your current annual expenditure on computers, in euros? If you're not sure, an estimate will help.",
+        "missing_info": "Current IT budget",
+        "why_it_matters": "To set a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "1,000 EUR per year, a common amount for small businesses with limited IT.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they would have to look for the exact amount."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q11",
+        "question": "What should customers be able to do in the app, beyond seeing their project?",
+        "missing_info": "Customer app features",
+        "why_it_matters": "To design the customer app correctly.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "View project only, as initially mentioned.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they don't know what the app should do beyond viewing the project."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How much data do you have on your server, in gigabytes (GB)? If you're not sure, an estimate will help.",
+        "missing_info": "Data volume",
+        "why_it_matters": "To size the storage and understand the migration effort.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "500 GB, a common size for small businesses.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer explicitly said they have no idea how much data they have."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is your current annual expenditure on computers, in euros? If you're not sure, an estimate will help.",
+        "missing_info": "Current IT budget",
+        "why_it_matters": "To set a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "1,000 EUR per year, a common amount for small businesses with limited IT.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they would have to look for the exact amount."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many minutes of data could you lose at most for quotes and customer files: for example 5, 60, or close to zero?",
+        "missing_info": "Acceptable data loss (RPO)",
+        "why_it_matters": "To choose the right backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 1 hour, a common default for small businesses.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they would redo the quotes from that day, which implies some data loss is acceptable."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many hours would it take to recover from a complete loss of the server: for example 1, 24, or more?",
+        "missing_info": "Acceptable recovery time (RTO)",
+        "why_it_matters": "To choose the right backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 24 hours, a common default for small businesses.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said losing the customer files completely would be a catastrophe, implying some recovery time is acceptable."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What specific legal or contractual reason prevents kitchen designs from being hosted on an American server?",
+        "missing_info": "Reason for data location constraint",
+        "why_it_matters": "To choose the right cloud region and comply with regulations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific reason, defaulting to a European cloud region.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they don't want their designs on an American server but did not specify the reason."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What should customers be able to do in the app, beyond seeing their project?",
+        "missing_info": "Customer app features",
+        "why_it_matters": "To design the customer app correctly.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "View project only, as initially mentioned.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer said they don't know what the app should do beyond viewing the project."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

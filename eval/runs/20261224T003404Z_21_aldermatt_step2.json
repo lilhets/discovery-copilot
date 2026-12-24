@@ -1,0 +1,406 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8986,
+    "output_tokens": 3280
+  },
+  "latency_s": 15.0,
+  "calls": 2,
+  "repairs": [
+    "Q5: removed unknown requirement ids R26"
+  ],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify how the current Oracle database exposes its data (API, files, database access) and provide details on its version, licence, and whether it can run in the cloud?",
+        "missing_info": "Details on Oracle database exposure, version, licence, and cloud compatibility",
+        "why_it_matters": "This will determine the integration approach and whether a migration to a different database or cloud environment is feasible.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The Oracle database uses standard database access methods and may have limitations on cloud deployment.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R7",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the Oracle database but does not provide details on its exposure, version, licence, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide the inventory and sizing details of the current servers, including CPU, memory, storage, and the current data volume of the Oracle database?",
+        "missing_info": "Inventory and sizing details of servers and data volume",
+        "why_it_matters": "This will help in planning the migration and ensuring the new system can handle the current and future load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The servers have standard configurations and the data volume is approximately 70 gigabytes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R7",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the Oracle database size but does not provide detailed server inventory and sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the details of the network links between the two machine rooms and the private line to the Grasse studio?",
+        "missing_info": "Details of network links",
+        "why_it_matters": "This will affect the network architecture and ensure reliable connectivity for the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network links are standard fibre connections with adequate bandwidth.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a fibre connection between machine rooms and a private line to Grasse but does not provide detailed specifications."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify how users, including those in the Grasse studio, log in to the current system and any specific authentication methods used?",
+        "missing_info": "User login methods",
+        "why_it_matters": "This will determine the authentication and access control mechanisms for the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Users log in using standard credentials, possibly with additional security measures for remote access.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8",
+          "R18",
+          "R21"
+        ],
+        "evidence_lines": [
+          "L32",
+          "L36"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions users in Grasse but does not specify the login methods."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you clarify the exact number of users in purchasing and any specific requirements they have for accessing the system?",
+        "missing_info": "Number of users in purchasing and their specific requirements",
+        "why_it_matters": "This will ensure the system meets the needs of all user groups.",
+        "answer_format": {
+          "type": "number"
+        },
+        "assumption": "There are a small number of users in purchasing with standard access requirements.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript mentions 'some in purchasing' but does not provide an exact number or specific requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you specify the exact legal or contractual reasons why all sensitive data must be stored and processed only on Aldermatt Aromen's own equipment in controlled rooms?",
+        "missing_info": "Legal or contractual reason for data storage location",
+        "why_it_matters": "This will determine whether any cloud-based solutions can be considered or if the system must be entirely on-premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "All sensitive data must be stored and processed on-premises due to unspecified legal or contractual obligations.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R14",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L17",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions strict data storage requirements but does not specify the exact reasons."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide more specific details on the acceptable data loss (RPO) and recovery time (RTO) for the system? For example, can you lose up to 5 minutes of data, and how long should it take to recover from a failure?",
+        "missing_info": "Specific RPO and RTO values",
+        "why_it_matters": "This will influence the design of the backup and recovery mechanisms, including whether a multi-zone or multi-region setup is needed.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 5 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9",
+          "R20"
+        ],
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions 'a few minutes' of data loss but does not provide specific values for RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you clarify whether the Grasse studio should have full access to the system, and if so, what specific limitations or additional security measures should be in place?",
+        "missing_info": "Access rights for Grasse studio",
+        "why_it_matters": "This will affect the network architecture and security configurations for remote access.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Grasse studio has limited access with standard security measures.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L42"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates hesitation about Grasse's access but does not provide clear requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you provide more details on the expected growth in the number of formulas and users over the next two years?",
+        "missing_info": "Expected growth in formulas and users",
+        "why_it_matters": "This will impact the scalability and future-proofing of the system.",
+        "answer_format": {
+          "type": "range",
+          "unit": "number of formulas, number of users"
+        },
+        "assumption": "Moderate growth in formulas and users",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5",
+          "R8"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript does not provide specific growth projections."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "Can you specify the exact hardware requirements for the similarity search functionality, including any special hardware needs beyond standard servers?",
+        "missing_info": "Hardware requirements for similarity search",
+        "why_it_matters": "This will affect the server specifications and potential need for specialized hardware.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard servers with possible need for one or two GPUs",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a prototype used one graphic card but does not specify exact requirements."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact legal or contractual reasons why all sensitive data must be stored and processed only on Aldermatt Aromen's own equipment in controlled rooms?",
+        "missing_info": "Legal or contractual reason for data storage location",
+        "why_it_matters": "This will determine whether any cloud-based solutions can be considered or if the system must be entirely on-premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "All sensitive data must be stored and processed on-premises due to unspecified legal or contractual obligations.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7",
+          "R14",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L17",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions strict data storage requirements but does not specify the exact reasons."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide more specific details on the acceptable data loss (RPO) and recovery time (RTO) for the system? For example, can you lose up to 5 minutes of data, and how long should it take to recover from a failure?",
+        "missing_info": "Specific RPO and RTO values",
+        "why_it_matters": "This will influence the design of the backup and recovery mechanisms, including whether a multi-zone or multi-region setup is needed.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 5 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9",
+          "R20"
+        ],
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions 'a few minutes' of data loss but does not provide specific values for RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you clarify whether the Grasse studio should have full access to the system, and if so, what specific limitations or additional security measures should be in place?",
+        "missing_info": "Access rights for Grasse studio",
+        "why_it_matters": "This will affect the network architecture and security configurations for remote access.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Grasse studio has limited access with standard security measures.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L42"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates hesitation about Grasse's access but does not provide clear requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the expected growth in the number of formulas and users over the next two years?",
+        "missing_info": "Expected growth in formulas and users",
+        "why_it_matters": "This will impact the scalability and future-proofing of the system.",
+        "answer_format": {
+          "type": "range",
+          "unit": "number of formulas, number of users"
+        },
+        "assumption": "Moderate growth in formulas and users",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5",
+          "R8"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript does not provide specific growth projections."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the exact hardware requirements for the similarity search functionality, including any special hardware needs beyond standard servers?",
+        "missing_info": "Hardware requirements for similarity search",
+        "why_it_matters": "This will affect the server specifications and potential need for specialized hardware.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard servers with possible need for one or two GPUs",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a prototype used one graphic card but does not specify exact requirements."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/21_aldermatt.txt",
+  "step1_run": "eval/runs/20261224T003349Z_21_aldermatt_step1.json"
+}

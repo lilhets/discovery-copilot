@@ -1,0 +1,339 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11932,
+    "output_tokens": 3498
+  },
+  "latency_s": 21.24,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the point-of-sale system expose its data, and what is its version, licence, and cloud compatibility?",
+        "missing_info": "Point-of-sale system data exposure, version, licence, cloud compatibility",
+        "why_it_matters": "Determines the integration method and whether the system can be migrated or replaced.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L26"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not provide specific details about the point-of-sale system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How fresh does the e-commerce data need to be for the dashboards? For example, do you need data from the last hour, the last 24 hours, or is once a day enough?",
+        "missing_info": "Freshness of e-commerce data",
+        "why_it_matters": "Determines the data ingestion frequency and potential need for real-time processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Last hour",
+            "Last 24 hours",
+            "Once a day"
+          ]
+        },
+        "assumption": "Once a day",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How does the loyalty program expose its data, and what is its version, licence, and cloud compatibility?",
+        "missing_info": "Loyalty program data exposure, version, licence, cloud compatibility",
+        "why_it_matters": "Determines the integration method and whether the system can be migrated or replaced.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not provide specific details about the loyalty program."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current network link capacity between the stores and the server room? For example, is it 10 Mbps, 100 Mbps, or 1 Gbps?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "Affects data transfer speed and potential need for network upgrades.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "10 Mbps",
+            "100 Mbps",
+            "1 Gbps"
+          ]
+        },
+        "assumption": "100 Mbps",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How long do you plan to keep the sales data in the platform? For example, 1 year, 5 years, or indefinitely?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Affects storage requirements and potential need for data archiving.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "1 year",
+            "5 years",
+            "Indefinitely"
+          ]
+        },
+        "assumption": "5 years",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data? For example, can you lose up to 1 hour of data, and do you need the system back up within 2 hours?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific numbers for RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the expected growth rate of the sales data volume per month? For example, 5%, 10%, or 20%?",
+        "missing_info": "Data volume growth rate",
+        "why_it_matters": "Affects storage and compute resource planning.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "10%",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide a specific growth rate."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How fresh does the e-commerce data need to be for the dashboards? For example, do you need data from the last hour, the last 24 hours, or is once a day enough?",
+        "missing_info": "Freshness of e-commerce data",
+        "why_it_matters": "Determines the data ingestion frequency and potential need for real-time processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Last hour",
+            "Last 24 hours",
+            "Once a day"
+          ]
+        },
+        "assumption": "Once a day",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How long do you plan to keep the sales data in the platform? For example, 1 year, 5 years, or indefinitely?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Affects storage requirements and potential need for data archiving.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "1 year",
+            "5 years",
+            "Indefinitely"
+          ]
+        },
+        "assumption": "5 years",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data? For example, can you lose up to 1 hour of data, and do you need the system back up within 2 hours?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide specific numbers for RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current network link capacity between the stores and the server room? For example, is it 10 Mbps, 100 Mbps, or 1 Gbps?",
+        "missing_info": "Network link capacity",
+        "why_it_matters": "Affects data transfer speed and potential need for network upgrades.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "10 Mbps",
+            "100 Mbps",
+            "1 Gbps"
+          ]
+        },
+        "assumption": "100 Mbps",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly mentioned this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected growth rate of the sales data volume per month? For example, 5%, 10%, or 20%?",
+        "missing_info": "Data volume growth rate",
+        "why_it_matters": "Affects storage and compute resource planning.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "10%",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide a specific growth rate."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

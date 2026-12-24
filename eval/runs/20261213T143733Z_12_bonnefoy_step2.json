@@ -335,5 +335,5 @@
   },
   "raw_text": null,
   "transcript": "transcripts/scenarios/12_bonnefoy.txt",
-  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
 }

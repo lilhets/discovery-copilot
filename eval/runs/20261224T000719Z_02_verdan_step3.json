@@ -1,0 +1,124 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4699,
+    "output_tokens": 651
+  },
+  "latency_s": 4.3,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment is required to meet the low-latency requirement for the automatic spindle stop and the data residency requirements for technical drawings and machining programs. The rest of the system can be hosted in the public cloud.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R7",
+            "R9"
+          ],
+          "reason": "The automatic spindle stop must react in under 10 milliseconds and work without internet connectivity, and technical drawings and machining programs must never leave the sites."
+        }
+      ],
+      "on_premises_parts": [
+        "automatic spindle stop",
+        "technical drawings and machining programs"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "All other data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The legal position on sensor data allows it to be stored and processed in the cloud.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer clearly stated the requirements for low-latency automatic spindle stop and data residency for technical drawings and machining programs."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "automatic spindle stop",
+        "line": "L24",
+        "words": "A plant cannot depend on the internet to protect a machine.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "technical drawings and machining programs",
+        "line": "L32",
+        "words": "must never leave our sites",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "SAP ERP",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "MES",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "Active Directory",
+        "line": "L36",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L34",
+        "rule": "all other data must stay in France",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "technical drawings and machining programs must never leave the sites",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

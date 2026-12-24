@@ -1,0 +1,118 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4683,
+    "output_tokens": 576
+  },
+  "latency_s": 3.47,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirement to move out of the Lyon data center and the need to store data in the European Union, a public cloud deployment in an EU region is recommended. The migration will include SAP ECC 6.0 with its Oracle database, two Active Directory domains, file servers, and SQL Server databases, all while maintaining the current response times and security requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R19",
+            "R20",
+            "R21",
+            "R22"
+          ],
+          "reason": "The migration timeline, feature requirements, integration needs, availability targets, latency requirements, and budget constraints drive the public cloud deployment."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The current response times are unknown, and any degradation is unacceptable.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The migration budget is still being validated.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+          "question_ids": [
+            "Q4"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer has clearly stated the need to move to the cloud, the requirements for the migration, and the location rules for data storage."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "plants' own industrial systems",
+        "line": "L27",
+        "words": "the plants' own industrial systems stay in the plants",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L31",
+        "rule": "data must be in the European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

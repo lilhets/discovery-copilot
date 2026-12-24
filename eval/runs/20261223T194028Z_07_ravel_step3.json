@@ -1,0 +1,156 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8016,
+    "output_tokens": 1382
+  },
+  "latency_s": 8.67,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The entire solution will be migrated to AWS, with data stored in the European Union to meet compliance requirements. The migration will include SAP ECC 6.0 with its Oracle database, two Active Directory domains, file servers, and SQL Server databases, all while reusing existing Microsoft licenses.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        },
+        {
+          "requirement_ids": [
+            "R21"
+          ],
+          "reason": "Email and the plants' own industrial systems are out of scope and will remain on-premises."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "A partial list of SAP interfaces is available.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "The current response times are unknown, and any degradation is unacceptable.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The migration budget is still being validated.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "The method of data exposure is not specified.",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "The specific hardware requirements are not detailed.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "The version and license information are not detailed.",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "The login methods are not detailed.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the requirements and assumptions, but some open questions could impact the final decision."
+      },
+      "blocking_question_ids": [
+        "Q1",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "status": "needs_clarification"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "No interfaces can be migrated to the cloud.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "The current response times are known and can be maintained in the cloud.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "The migration budget exceeds the annual cost of the data center.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "The current network design cannot be adapted for cloud connectivity.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "SAP exposes its data in a way that is incompatible with cloud services.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "The hardware requirements exceed the capacity of available cloud services.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "The database versions and licenses are incompatible with cloud services.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "The login methods are incompatible with cloud services.",
+      "model_then": "hybrid"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

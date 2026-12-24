@@ -1,0 +1,382 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7459,
+    "output_tokens": 2759
+  },
+  "latency_s": 17.81,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "software version, cloud support",
+        "why_it_matters": "Determines migration approach and compatibility with cloud services.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a rough estimate of the number of driver calls over one week to help us size the chatbot appropriately?",
+        "missing_info": "number of driver calls",
+        "why_it_matters": "Necessary for accurate system sizing and performance planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "Assuming 50 calls per day based on the vague 'dozens a day' statement.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript provides a vague estimate of 'dozens a day'."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify the legal or contractual reason for keeping the data locally within your offices?",
+        "missing_info": "reason for local data storage",
+        "why_it_matters": "Determines whether a cloud region is acceptable and influences data storage solutions.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming local data storage is required due to unspecified legal or contractual obligations.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a requirement for local data storage without specifying the reason."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide a rough estimate of your current IT costs to help us understand your budget constraints?",
+        "missing_info": "current IT costs",
+        "why_it_matters": "Necessary for comparing the proposed solution's cost-effectiveness.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Assuming current IT costs are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates a desire for cost-effectiveness without providing current IT costs."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you confirm the contact details of the IT company that installed and maintains your current systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Necessary for coordination and potential involvement in the migration process.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the IT company's contact details are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for the IT company's contact details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Could you provide details on how the transport management software, accounting, and shared files expose their data (API, files, database access, widget)?",
+        "missing_info": "data exposure method",
+        "why_it_matters": "Necessary to understand how data will be migrated and integrated into the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the data exposure method is unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify how the existing systems expose their data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Could you provide an inventory and sizing of the transport management software, accounting, and shared files (CPU, memory, storage)?",
+        "missing_info": "inventory and sizing",
+        "why_it_matters": "Necessary for accurate migration planning and resource allocation.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the inventory and sizing are unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide details on the inventory and sizing of the existing systems."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Could you describe the network links the solution depends on (between sites, to an on-premises system, to partners)?",
+        "missing_info": "network links",
+        "why_it_matters": "Necessary to ensure the solution can communicate effectively with all required systems and locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the network links are unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not mention any specific network links."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Could you describe how drivers and office staff currently log in to the existing systems?",
+        "missing_info": "login methods",
+        "why_it_matters": "Necessary to ensure the new solution supports the same or better login methods.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the login methods are unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify how users currently log in."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "software version, cloud support",
+        "why_it_matters": "Determines migration approach and compatibility with cloud services.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a rough estimate of the number of driver calls over one week to help us size the chatbot appropriately?",
+        "missing_info": "number of driver calls",
+        "why_it_matters": "Necessary for accurate system sizing and performance planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "Assuming 50 calls per day based on the vague 'dozens a day' statement.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript provides a vague estimate of 'dozens a day'."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify the legal or contractual reason for keeping the data locally within your offices?",
+        "missing_info": "reason for local data storage",
+        "why_it_matters": "Determines whether a cloud region is acceptable and influences data storage solutions.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming local data storage is required due to unspecified legal or contractual obligations.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a requirement for local data storage without specifying the reason."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide a rough estimate of your current IT costs to help us understand your budget constraints?",
+        "missing_info": "current IT costs",
+        "why_it_matters": "Necessary for comparing the proposed solution's cost-effectiveness.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Assuming current IT costs are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates a desire for cost-effectiveness without providing current IT costs."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you confirm the contact details of the IT company that installed and maintains your current systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Necessary for coordination and potential involvement in the migration process.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming the IT company's contact details are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for the IT company's contact details."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

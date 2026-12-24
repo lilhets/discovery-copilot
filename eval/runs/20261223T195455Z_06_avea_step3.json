@@ -1,0 +1,103 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3550,
+    "output_tokens": 453
+  },
+  "latency_s": 5.01,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the clinics to keep working even if the internet is down, and the requirement for HDS certification and data staying in France, a hybrid model is recommended. The PACS and clinic systems will remain on-premises, while the portal will be hosted in a certified HDS environment in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R11"
+          ],
+          "reason": "The need for HDS certification, data staying in France, and the clinics to keep working offline drives the hybrid model."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS",
+        "Clinic systems"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The PACS exposes data via API.",
+          "question_ids": [
+            "Q6"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for offline operation and data location, but there is an unclear rule about HDS certification and data staying in France that needs confirmation."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L12",
+            "L18"
+          ],
+          "explanation": "The requirement for HDS certification and data staying in France is unclear if it applies to the portal or only to the PACS.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PACS",
+        "line": "L6",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "Clinic systems",
+        "line": "L22",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "unclear_rule",
+        "lines": [
+          "L12",
+          "L18"
+        ],
+        "explanation": "The requirement for HDS certification and data staying in France is unclear if it applies to the portal or only to the PACS.",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

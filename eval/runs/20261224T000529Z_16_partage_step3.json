@@ -1,0 +1,97 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9710,
+    "output_tokens": 860
+  },
+  "latency_s": 5.98,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "location_rules 2: could_change must be one of on_site, provider, region"
+  ],
+  "retry_errors": [
+    "location_rules 2: could_change must be one of on_site, provider, region"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the system to handle bad or missing network connections in warehouses and to work offline, a hybrid deployment model is recommended. This will ensure that the system can function even in areas with poor or no network connectivity, syncing data when a connection is available.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The system must handle bad or missing network connections in warehouses."
+        }
+      ],
+      "on_premises_parts": [
+        "warehouse stock management on volunteers' phones"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "data must stay in Europe"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming data must stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The need for offline functionality in warehouses drives the hybrid model, but some assumptions about data rules are still to be confirmed."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "current Excel files",
+        "line": "L6",
+        "words": "",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L25",
+        "rule": "only coordinators see income information",
+        "rule_type": "unclear",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

@@ -1,0 +1,71 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4216,
+    "output_tokens": 280
+  },
+  "latency_s": 16.38,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The solution will be deployed in the public cloud, with customer data stored in an AWS Region within France or Europe to meet compliance requirements. The existing WordPress and WooCommerce setup will be migrated to a more robust cloud-based infrastructure to handle peak traffic and improve mobile page load times.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "Customer data must be stored in France or at least in Europe."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Customer data must be stored in France."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "Customer data must be stored in France or at least in Europe.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step2_run": "eval/runs/20261213T143305Z_08_marin_step2.json"
+}

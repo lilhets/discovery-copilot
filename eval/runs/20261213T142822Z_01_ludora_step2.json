@@ -352,5 +352,5 @@
   },
   "raw_text": null,
   "transcript": "transcripts/scenarios/01_ludora.txt",
-  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175401Z_01_ludora_step1.json"
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
 }

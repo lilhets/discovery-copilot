@@ -1,0 +1,89 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5112,
+    "output_tokens": 384
+  },
+  "latency_s": 3.45,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for a unified system across stores, website, and phone, and the preference for data storage within Brazil, a public cloud deployment is recommended. This will allow for scalability, availability, and compliance with data protection laws.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R4",
+            "R6",
+            "R16"
+          ],
+          "reason": "Unified system across channels, data storage preference in Brazil, scalability for order volume, and compliance with data protection laws."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "sa-east-1",
+          "reason": "Data storage preference in Brazil."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Compliance with Brazilian data protection laws.",
+          "question_ids": [
+            "Q5"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and preferences for a unified system, data storage in Brazil, and compliance with data protection laws."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "cutting machines' computers",
+        "line": "L25",
+        "words": "We don't change anything there.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L36",
+        "rule": "Data storage preference in Brazil",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/24_tabuara.txt",
+  "step2_run": "eval/runs/20261224T003435Z_24_tabuara_step2.json"
+}

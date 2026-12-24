@@ -1,0 +1,43 @@
+{
+  "_note": "Step 2 runs (prompt v2, refine) used as the fixed input of step 3, so step 3 is evaluated on the same questions every time.",
+  "dev": {
+    "01_ludora": "eval/runs/20261213T143059Z_01_ludora_step2.json",
+    "02_verdan": "eval/runs/20261213T143129Z_02_verdan_step2.json",
+    "03_belval": "eval/runs/20261213T143144Z_03_belval_step2.json",
+    "04_lumen": "eval/runs/20261213T143201Z_04_lumen_step2.json",
+    "05_kaplo": "eval/runs/20261213T143218Z_05_kaplo_step2.json",
+    "06_avea": "eval/runs/20261213T143233Z_06_avea_step2.json",
+    "07_ravel": "eval/runs/20261213T143247Z_07_ravel_step2.json",
+    "08_marin": "eval/runs/20261213T143305Z_08_marin_step2.json"
+  },
+  "test": {
+    "09_orsel": "eval/runs/20261213T143754Z_09_orsel_step2.json",
+    "10_valdelise": "eval/runs/20261213T143812Z_10_valdelise_step2.json",
+    "11_quillo": "eval/runs/20261213T143830Z_11_quillo_step2.json",
+    "12_bonnefoy": "eval/runs/20261213T143848Z_12_bonnefoy_step2.json"
+  },
+  "stress": {
+    "13_harbec": "eval/runs/20261213T143907Z_13_harbec_step2.json",
+    "14_vasseur": "eval/runs/20261213T143930Z_14_vasseur_step2.json",
+    "15_terravigne": "eval/runs/20261213T143947Z_15_terravigne_step2.json",
+    "16_partage": "eval/runs/20261213T144007Z_16_partage_step2.json"
+  },
+  "tune": {
+    "01_ludora": "eval/runs/20261213T143059Z_01_ludora_step2.json",
+    "02_verdan": "eval/runs/20261213T143129Z_02_verdan_step2.json",
+    "03_belval": "eval/runs/20261213T143144Z_03_belval_step2.json",
+    "04_lumen": "eval/runs/20261213T143201Z_04_lumen_step2.json",
+    "05_kaplo": "eval/runs/20261213T143218Z_05_kaplo_step2.json",
+    "06_avea": "eval/runs/20261213T143233Z_06_avea_step2.json",
+    "07_ravel": "eval/runs/20261213T143247Z_07_ravel_step2.json",
+    "08_marin": "eval/runs/20261213T143305Z_08_marin_step2.json",
+    "09_orsel": "eval/runs/20261213T143754Z_09_orsel_step2.json",
+    "10_valdelise": "eval/runs/20261213T143812Z_10_valdelise_step2.json",
+    "11_quillo": "eval/runs/20261213T143830Z_11_quillo_step2.json",
+    "12_bonnefoy": "eval/runs/20261213T143848Z_12_bonnefoy_step2.json",
+    "13_harbec": "eval/runs/20261213T143907Z_13_harbec_step2.json",
+    "14_vasseur": "eval/runs/20261213T143930Z_14_vasseur_step2.json",
+    "15_terravigne": "eval/runs/20261213T143947Z_15_terravigne_step2.json",
+    "16_partage": "eval/runs/20261213T144007Z_16_partage_step2.json"
+  }
+}

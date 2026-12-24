@@ -3,13 +3,14 @@
 Usage: python backend/functions/step2_questions/handler.py <step 1 run file>
 
 Switches (environment variables):
-  PROMPT_VERSION  prompt file in prompts/ (default step2_questions.v2; v3 adds a checklist review)
+  PROMPT_VERSION  prompt file in prompts/ (default step2_questions.v5; v3 adds a checklist review)
   HINTS           1 = give the model the checklist topics with no requirement (default 0: no gain measured)
   RETRY           1 = one retry with the validation errors (default 1)
   SAMPLES         number of generations merged (default 1)
   TEMPERATURE     default 0, or 0.5 when SAMPLES > 1
   REPAIR          1 = deterministic fixes before validation (default 1)
   REFINE          1 = a second call reviews the list and adds missed gaps (self-refine, default 1)
+  REFINE_VERSION  prompt file of the review call (default step2_refine.v2)
 """
 import json
 import os
@@ -29,13 +30,14 @@ from validation import validate_questions  # noqa: E402
 def config_from_env():
     samples = int(os.environ.get("SAMPLES", "1"))
     return {
-        "prompt_version": os.environ.get("PROMPT_VERSION", "step2_questions.v2"),
+        "prompt_version": os.environ.get("PROMPT_VERSION", "step2_questions.v5"),
         "hints": os.environ.get("HINTS", "0") == "1",
         "retry": os.environ.get("RETRY", "1") == "1",
         "samples": samples,
         "temperature": float(os.environ.get("TEMPERATURE", "0.5" if samples > 1 else "0")),
         "repair": os.environ.get("REPAIR", "1") == "1",
         "refine": os.environ.get("REFINE", "1") == "1",
+        "refine_version": os.environ.get("REFINE_VERSION", "step2_refine.v2"),
     }
 
 
@@ -96,7 +98,7 @@ def run_step2(transcript, requirements, cfg=None):
     first_pass = None
     if cfg["refine"] and output and not errors:
         # Self-refine: a second call reviews the list against targeted checks and returns the full list.
-        refine_system = (ROOT / "prompts" / "step2_refine.v1.md").read_text()
+        refine_system = (ROOT / "prompts" / f"{cfg['refine_version']}.md").read_text()
         refine_user = user + f"\n\n<questions>\n{json.dumps(output, indent=1, ensure_ascii=False)}\n</questions>"
         refined, refine_errors, _, _ = generate_once(refine_system, refine_user, lines, req_ids, cfg, totals)
         if refined and not refine_errors:
@@ -131,7 +133,8 @@ if __name__ == "__main__":
         transcript_path = ROOT / transcript_path
     run = run_step2(transcript_path.read_text(), step1["output"]["requirements"])
     run["transcript"] = str(transcript_path.relative_to(ROOT)) if transcript_path.is_relative_to(ROOT) else str(transcript_path)
-    run["step1_run"] = str(step1_path)
+    resolved = step1_path.resolve()
+    run["step1_run"] = str(resolved.relative_to(ROOT)) if resolved.is_relative_to(ROOT) else str(step1_path)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = ROOT / "eval" / "runs" / f"{stamp}_{transcript_path.stem}_step2.json"

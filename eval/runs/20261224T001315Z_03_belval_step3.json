@@ -1,0 +1,87 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9304,
+    "output_tokens": 715
+  },
+  "latency_s": 5.3,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the desire to move away from managing physical servers and the lack of specific on-site systems that must remain on-premises, a public cloud deployment model is recommended. However, due to the requirement to keep customer data on-site, a hybrid approach may be necessary to accommodate this constraint.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "Customer data must be stored locally within the company's offices."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [],
+      "assumptions": [],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the explicit requirement to keep customer data on-site, but there are contradictions and unclear points that need further clarification."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L19",
+            "L35"
+          ],
+          "explanation": "Gérard wants to get rid of the server room completely, but also insists that data must stay in the company's offices.",
+          "question_ids": []
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [],
+    "location_rules": [
+      {
+        "line": "L35",
+        "rule": "data must stay in the company's offices",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L19",
+          "L35"
+        ],
+        "explanation": "Gérard wants to get rid of the server room completely, but also insists that data must stay in the company's offices.",
+        "question_ids": []
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step2_run": "eval/runs/20261213T143144Z_03_belval_step2.json"
+}

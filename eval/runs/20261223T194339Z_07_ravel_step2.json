@@ -1,0 +1,296 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8307,
+    "output_tokens": 2262
+  },
+  "latency_s": 13.97,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a complete list of all the systems SAP ECC exchanges data with, including any additional interfaces not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design of the integration layer depends on knowing all the systems SAP connects to.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume there are forty interfaces as mentioned, until a complete list is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for a complete list and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network? Can you provide specific numbers or percentiles?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "The network design to the cloud must ensure the same or better response times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The architect will assume a reasonable response time based on typical enterprise applications until specific numbers are provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for numbers and it was stated that they would need to be measured."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration to the cloud?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The budget will influence the migration approach and any additional services or features that can be included.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The architect will assume a budget similar to the annual cost of the data center until a specific amount is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the budget and it was mentioned as'still being validated'."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network design will affect latency, security, and overall performance of the migrated systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a direct connection to the cloud provider's network until a specific design is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the network design and it was listed as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "For each of the 15 SQL Server databases, can you provide the exact size in gigabytes and the specific version of SQL Server they are running?",
+        "missing_info": "size and version of SQL Server databases",
+        "why_it_matters": "The sizing and version information is crucial for planning the migration and ensuring compatibility in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume typical versions and sizes until specific details are provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The sizes and versions were not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you confirm the exact version of the Oracle database used by SAP ECC and whether it is licensed to run in the cloud?",
+        "missing_info": "Oracle database version and cloud licensing",
+        "why_it_matters": "This information is critical for planning the migration of the Oracle database and ensuring it can run in the cloud environment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a common version and standard licensing until specific details are provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact version and cloud licensing details were not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide the current CPU, memory, and storage specifications for the 180 Windows servers that will be migrated?",
+        "missing_info": "specifications of Windows servers",
+        "why_it_matters": "These specifications are necessary for sizing the cloud resources and ensuring performance parity post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume typical enterprise server specifications until specific details are provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific server specifications were not detailed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a complete list of all the systems SAP ECC exchanges data with, including any additional interfaces not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design of the integration layer depends on knowing all the systems SAP connects to.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume there are forty interfaces as mentioned, until a complete list is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for a complete list and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network? Can you provide specific numbers or percentiles?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "The network design to the cloud must ensure the same or better response times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The architect will assume a reasonable response time based on typical enterprise applications until specific numbers are provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for numbers and it was stated that they would need to be measured."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration to the cloud?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The budget will influence the migration approach and any additional services or features that can be included.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The architect will assume a budget similar to the annual cost of the data center until a specific amount is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the budget and it was mentioned as 'still being validated'."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network design will affect latency, security, and overall performance of the migrated systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a direct connection to the cloud provider's network until a specific design is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the network design and it was listed as an open question."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

@@ -1,0 +1,79 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9677,
+    "output_tokens": 648
+  },
+  "latency_s": 4.26,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "location_rules 1: L30 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The migration will move all systems to the public cloud, with data stored in the European Union to meet compliance requirements. The plants' own industrial systems will remain on-site as they are out of scope for this project.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "plants' own industrial systems",
+        "line": "L27",
+        "words": "the plants' own industrial systems stay in the plants",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L31",
+        "rule": "data must be in the European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

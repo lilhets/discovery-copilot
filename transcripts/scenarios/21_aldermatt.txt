@@ -1,0 +1,104 @@
+Scenario 21: Aldermatt Aromen, flavour and fragrance manufacturer, Switzerland
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Regula (CEO, Aldermatt Aromen)
+  - Beat (Head of IT, Aldermatt Aromen)
+  - Noémie (Head of Creation, Aldermatt Aromen)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Good afternoon. I've read your website, but I'd rather hear it from you. What does Aldermatt do?
+
+[Regula] We compose flavours and perfumes for other brands. The strawberry in a yoghurt, the smell of a shampoo. We are 210 people near Solothurn, the third generation. You have eaten our work, but we're not allowed to tell you where.
+
+[Presales] And what is the subject for today?
+
+[Noémie] The formula book. We call it a book, it's an application from 2006. It holds every composition we have ever made, about 48,000 of them. The perfumers hate it. To find something similar to an old formula you must remember its number.
+
+[Presales] What would you like to be able to do?
+
+[Noémie] Say "something green, like fig leaf, under 40 francs a kilo, without this allergen", and get ten starting points from our own history. And see at once if an ingredient becomes forbidden in Europe, which formulas are touched. Today that is two weeks of work for a trainee.
+
+[Presales] So a new formula application, with search by similarity and a regulatory check. Is there anything else in the project?
+
+[Beat] Three parts. The formula application, the link to the weighing robots in the laboratory, and the statistics for management, consumption of raw materials, margin per customer.
+
+[Presales] What is there technically today?
+
+[Beat] An Oracle database, quite small, 70 gigabytes, and a Windows client. Two machine rooms, one here and one in the logistics building, two kilometres away, with our own fibre between them. Everything is doubled. I renewed the servers eighteen months ago, so they're half empty.
+
+[Presales] Is email also on your side?
+
+[Beat] No, email and Teams are with Microsoft, as everybody. No formula may be put in an email, we have a filter which checks for that. We caught a trainee once.
+
+[Presales] What happens if a formula leaks?
+
+[Regula] We lose the customer, and probably the two next ones who hear about it. A formula can't be patented in practice, you'd have to publish it. The secret is the only protection. My grandfather kept them in a safe, with the names of the ingredients in code.
+
+[Noémie] The codes are still in the application. Ingredient 4417. Nobody dares to change it.
+
+[Presales] How do your customers look at this?
+
+[Regula] Our three largest ones audit us every year. Their contracts say that their compositions, and anything derived from them, are only on equipment that belongs to us, in rooms that we control. They come and they look at the rack. One of them counts the disks.
+
+[Presales] These three represent how many of the formulas?
+
+[Noémie] A third, maybe. But it's mixed. A perfumer takes a piece of one and uses it in another. You couldn't separate them.
+
+[Presales] I see. For some parts, the statistics for example, there might be a case for using an outside service. The figures don't contain the compositions.
+
+[Regula] No. I'll be direct, because the last company lost three weeks with this. The consumption of raw materials tells a clever person what is in the product. We discussed it in the board in spring, with the auditors, and we decided for the complete project. Formulas, robots, statistics, the test environment, the backups. It runs on our machines, in our two buildings. We don't rent somebody else's computer for any of it, encrypted or not encrypted.
+
+[Presales] Thank you, that's very clear. And for developments, the partner who builds the application?
+
+[Beat] They come here, or they use a machine of ours through a controlled access. With invented formulas. We have a hundred invented formulas, some are quite good.
+
+[Noémie] One was sold in the end.
+
+[Presales] (laughs) Would the similarity search need special hardware, in your view?
+
+[Beat] That was my question to you. The student who made the prototype used one graphic card in a workstation, for 48,000 formulas it was enough. I have money for one or two proper servers.
+
+[Presales] It's a modest volume, so that sounds realistic, I'll check. How do updates get in? Can the servers reach the internet?
+
+[Beat] No. We download on a separate station, we check, we carry it over. It's slow and I like it slow. So no product that calls home every night for its licence, please. We refused one for that.
+
+[Presales] And the regulatory lists, the forbidden ingredients?
+
+[Noémie] They are published a few times a year as a file. Beat can bring it in the same way.
+
+[Presales] How many users?
+
+[Noémie] 35 in creation, 20 in the laboratory, some in purchasing. All on site. We have a small studio in Grasse with four perfumers, they connect here by a private line.
+
+[Presales] What interruption can you accept?
+
+[Beat] The laboratory works from six to eight in the evening. One hour is acceptable. If the first room stops, the second takes over, that must remain so. Data loss, a few minutes.
+
+[Presales] The access rights, are they the same for all perfumers?
+
+[Noémie] No. Each customer has a team. If you're not in the team, you see that a formula exists, but not what is in it. And we want to know who has opened what, for the audits.
+
+[Presales] Who will operate the new system?
+
+[Beat] My team, we are six. We know Oracle, Windows, some Linux. I'd be happy to leave Oracle because of the price. PostgreSQL perhaps. That is open.
+
+[Presales] What is the budget?
+
+[Regula] 1.2 million francs over two years, with the hardware. I would like the new search before the end of next year. The audits are in October, so nothing changes in October.
+
+[Presales] Is there something you hesitate about still?
+
+[Regula] Whether Grasse should have full access or not. And whether we take over the old paper formulas, before 1985. There are eleven boxes.
+
+[Noémie] We take them over!
+
+[Regula] As you hear, it's open.
+
+[Presales] I'd like to come and see the two rooms and the laboratory. Could we also have an extract of the audit clauses?
+
+[Beat] You can read them here. We don't send them.
+
+[Presales] Of course. Then let's fix a date for the visit. Thank you all.

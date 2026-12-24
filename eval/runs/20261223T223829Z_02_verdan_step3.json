@@ -1,0 +1,123 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4273,
+    "output_tokens": 681
+  },
+  "latency_s": 4.9,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid architecture is required to meet the low-latency and offline requirements for the automatic spindle stop, as well as the data residency requirements for technical drawings, machining programs, and other data. The solution will include on-premises components for the spindle stop and data storage, with cloud-based components for data analysis, alerting, and dashboards.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "reason": "The automatic spindle stop must react in under 10 milliseconds and work without internet connectivity."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "Technical drawings and machining programs for defense customers must never leave the sites."
+        }
+      ],
+      "on_premises_parts": [
+        "automatic spindle stop",
+        "technical drawings and machining programs"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "All other data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Sensor data can be stored and processed in the cloud.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for low-latency, offline operation, and data residency, but some assumptions about sensor data and other details need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "automatic spindle stop",
+        "line": "L24",
+        "words": "That has to react in under 10 milliseconds, and it has to work even if the internet connection is down. A plant cannot depend on the internet to protect a machine.",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "technical drawings and machining programs",
+        "line": "L32",
+        "words": "must never leave our sites",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "SAP ERP",
+        "line": "L38",
+        "words": "",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "MES",
+        "line": "L38",
+        "words": "",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L32",
+        "rule": "Technical drawings and machining programs must never leave the sites.",
+        "rule_type": "own_sites",
+        "question_ids": []
+      },
+      {
+        "line": "L34",
+        "rule": "All other data must stay in France.",
+        "rule_type": "region",
+        "question_ids": []
+      },
+      {
+        "line": "L36",
+        "rule": "Logins go through Active Directory, on-premises.",
+        "rule_type": "own_sites",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

@@ -1,0 +1,6 @@
+{
+  "scenario": "22_veldhorst",
+  "transcript": "transcripts/scenarios/22_veldhorst.txt",
+  "expected_deployment": "needs_clarification",
+  "notes": "Who may host the member data depends on a trustees' vote that has not taken place: L20 \"until they've voted on it we don't sign with anybody\". The result can change the model itself: L22 \"Or they say it stays in Amersfoort, with the engine\", and no outcome may be presumed: L25 \"So I'm not assuming\". Public cloud is tempting because of the successful proof of concept, but it is only the architect's preference (L23 \"I don't have a vote\"); hybrid is wrong because the on-site calculation engine is outside the programme."
+}

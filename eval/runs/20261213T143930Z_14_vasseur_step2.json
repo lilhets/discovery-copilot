@@ -430,5 +430,5 @@
   },
   "raw_text": null,
   "transcript": "transcripts/scenarios/14_vasseur.txt",
-  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261213T141419Z_14_vasseur_step1.json"
+  "step1_run": "eval/runs/20261213T141419Z_14_vasseur_step1.json"
 }

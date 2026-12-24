@@ -1,0 +1,337 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7390,
+    "output_tokens": 2590
+  },
+  "latency_s": 15.39,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws? Is it twenty years, or does the portal only need to show what the PACS keeps?",
+        "missing_info": "Exact retention period for exam images in the portal.",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of twenty years.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact retention period needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget range for the project, including a yearly cost per clinic? If not a range, at least an idea of what the board is willing to spend.",
+        "missing_info": "Budget for the project.",
+        "why_it_matters": "This will influence the technology choices and the overall project scope.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year per clinic"
+        },
+        "assumption": "No budget provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Budget is completely unknown."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the expected traffic on the portal, including the number of users and peak times? For example, how many users are expected during peak times on Monday mornings?",
+        "missing_info": "Detailed traffic information for the portal.",
+        "why_it_matters": "This will help in sizing the infrastructure and ensuring the portal can handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "30,000 users with unspecified peak times.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Need more specific traffic details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe how images are currently pulled from the PACS in each clinic, and if there are any specific requirements or constraints for this process in the new portal?",
+        "missing_info": "Details on how images are pulled from the PACS.",
+        "why_it_matters": "This will affect the integration approach and the technical design of the portal.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Images are pulled using an unspecified method.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Method for pulling images is unspecified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the portal? For example, how many minutes of data could you lose at most, and how many hours do you need to recover the portal after an outage?",
+        "missing_info": "RPO and RTO for the portal.",
+        "why_it_matters": "This will determine the disaster recovery strategy and the architecture of the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO are not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide the PACS model and version, and confirm if it can run in the cloud?",
+        "missing_info": "PACS model, version, and cloud compatibility.",
+        "why_it_matters": "This will determine the integration approach and whether the PACS needs to be migrated or can remain on-premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "PACS model and version unknown, cloud compatibility uncertain.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "PACS details are required for integration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you confirm the API documentation for the patient record software, and specify its version and licence?",
+        "missing_info": "Patient record software API documentation, version, and licence.",
+        "why_it_matters": "This will ensure the portal can correctly integrate with the patient record software.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API documentation, version, and licence unknown.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "API details are required for integration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links between the clinics and the central portal, including bandwidth and reliability requirements?",
+        "missing_info": "Network links between clinics and the central portal.",
+        "why_it_matters": "This will ensure the portal can communicate effectively with the clinics.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Network links unspecified.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Network links are critical for portal functionality."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws? Is it twenty years, or does the portal only need to show what the PACS keeps?",
+        "missing_info": "Exact retention period for exam images in the portal.",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of twenty years.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact retention period needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget range for the project, including a yearly cost per clinic? If not a range, at least an idea of what the board is willing to spend.",
+        "missing_info": "Budget for the project.",
+        "why_it_matters": "This will influence the technology choices and the overall project scope.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year per clinic"
+        },
+        "assumption": "No budget provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Budget is completely unknown."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the expected traffic on the portal, including the number of users and peak times? For example, how many users are expected during peak times on Monday mornings?",
+        "missing_info": "Detailed traffic information for the portal.",
+        "why_it_matters": "This will help in sizing the infrastructure and ensuring the portal can handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "30,000 users with unspecified peak times.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Need more specific traffic details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe how images are currently pulled from the PACS in each clinic, and if there are any specific requirements or constraints for this process in the new portal?",
+        "missing_info": "Details on how images are pulled from the PACS.",
+        "why_it_matters": "This will affect the integration approach and the technical design of the portal.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Images are pulled using an unspecified method.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Method for pulling images is unspecified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the portal? For example, how many minutes of data could you lose at most, and how many hours do you need to recover the portal after an outage?",
+        "missing_info": "RPO and RTO for the portal.",
+        "why_it_matters": "This will determine the disaster recovery strategy and the architecture of the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO are not specified."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

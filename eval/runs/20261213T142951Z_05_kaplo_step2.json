@@ -371,5 +371,5 @@
   },
   "raw_text": null,
   "transcript": "transcripts/scenarios/05_kaplo.txt",
-  "step1_run": "/Users/ethan/Desktop/discovery-copilot/eval/runs/20261211T175525Z_05_kaplo_step1.json"
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
 }

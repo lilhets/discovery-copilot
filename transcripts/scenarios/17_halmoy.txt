@@ -1,0 +1,111 @@
+Scenario 17: Halmoy Havbruk, salmon farming, Norway
+Call: first discovery call, 50 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Sindre (Operations Manager, Halmoy Havbruk)
+  - Berit (Finance Director, Halmoy Havbruk)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Good morning both. I'd like to understand the business first, then the project, then the constraints. Is that fine?
+
+[Berit] Fine. I have to leave ten minutes early, so ask me the money questions first if you can.
+
+[Presales] Noted. Tell me about Halmoy.
+
+[Berit] We are a family company, 140 people, we raise salmon at eleven sites along the coast. Turnover is about 900 million kroner. We are small compared to the big ones, so feed cost is everything for us. Feed is half of what we spend.
+
+[Presales] And what is the project?
+
+[Berit] The software that runs the feeding is from 2011 and the company that made it has closed. We want to replace it, and at the same time finally have one place where we see all the sites. Today I get eleven spreadsheets on a Monday. Eleven, and two of them are always late.
+
+[Presales] So new feeding software, and a consolidated view.
+
+[Berit] Yes, one project, one budget. The board approved it in October.
+
+[Presales] Sindre, how does the feeding work on a site?
+
+[Sindre] Each site has a barge, anchored next to the pens. On the barge there are silos, blowers, and a PC. The PC decides how much feed goes to which pen, when, and it looks at the oxygen and the current. If oxygen goes under a level, it stops the feeding. The guys can also stop it by hand but they are not there at night.
+
+[Presales] How many pens in total?
+
+[Sindre] Between six and ten per site, so around ninety. Each pen has an oxygen sensor, a temperature sensor and two cameras. The sensors give a value every ten seconds.
+
+[Presales] What do you want to do better than today?
+
+[Sindre] Appetite. An experienced feeder looks at the camera and sees that the fish are finished. I want the software to learn that from the pictures, and to compare sites. Today what we learn on one site stays on that site.
+
+[Presales] Training on the images of all sites together, then.
+
+[Sindre] Yes. We have about four years of video on hard drives in a cupboard. Maybe 60 terabytes. Nobody looks at it. If somebody has big computers I can rent for a few weeks to go through it, good, I don't want to buy that.
+
+[Presales] How do the barges communicate with the shore?
+
+[Sindre] It depends. Four sites have fibre from the shore, more or less. The others have 4G, and two of them have satellite because they are behind the mountain.
+
+[Presales] Is it reliable?
+
+[Sindre] (laughs) It's the coast of Norway. In January we lost Ytterholmen for three days, the storm took the antenna. Nobody could go out either. The fish ate normally, because the PC is there with the silos and doesn't ask anybody for permission.
+
+[Presales] What would have happened if they hadn't been fed?
+
+[Sindre] Three days without food, they survive, they get stressed, you lose growth. The bad case is the other way. The feeding continues when the oxygen falls. I have seen 40,000 fish dead in one night, at my former employer. So whatever you propose, that decision to stop has to work on a night with no line at all. I will not sign for something else.
+
+[Presales] Clear. And the fibre sites, same requirement?
+
+[Sindre] Same. A boat cut the cable in Halsvik in the spring, it was two weeks before the repair. I want the same installation everywhere, so a guy can change site and know the equipment.
+
+[Berit] I should say, when we started I hoped to have no machines at all to look after any more. Sindre has explained to me about the storm. Many times.
+
+[Sindre] The barges have a dry cabinet and a generator, it's not a problem to have a box there. We already have it.
+
+[Presales] And for the consolidated view, who uses it and from where?
+
+[Berit] Me, the site managers, the biologist, the board. Perhaps 25 people. From the office in Ålesund, from home, from a phone. For that I really don't want a server in the office. The one we have is next to the coffee machine and somebody unplugged it in August to charge a drill.
+
+[Presales] How fresh must these figures be?
+
+[Berit] The day before is enough for me.
+
+[Sindre] For the biologist an hour is better. But if a site is silent for a day because of the weather it catches up after, no problem.
+
+[Presales] Are there reports to the authorities?
+
+[Sindre] Sea lice counts every week, and the biomass every month. Today we type it by hand in the public portal. If the new system can prepare the file, nice.
+
+[Presales] Any rule about where the data is kept?
+
+[Sindre] No. It's fish. The authority wants that we keep the lice counts and medicines records for some years, they don't say where.
+
+[Berit] The insurance company wants to see the oxygen history when there is a claim. They asked for ten years.
+
+[Presales] Which other systems are involved?
+
+[Berit] The accounting is Visma, it is hosted by them already. We would like the feed consumption to go there every month. And the feed suppliers, they could receive orders automatically, but that is for later, not in this project.
+
+[Presales] Who looks after IT?
+
+[Berit] One person, Jonas, and he also does the phones and the cameras in the harbour. So it must be simple to update. He can't take a boat to eleven barges every time there is a new version.
+
+[Presales] So updates sent remotely, when the line is there.
+
+[Sindre] Yes, and not in the middle of a feeding, please.
+
+[Presales] Budget and timing?
+
+[Berit] Four million kroner for the first year, everything included, with the installation. After that I want to be under 90,000 a month. First two sites before the smolt go to sea in April, the rest before winter.
+
+[Presales] Which two sites?
+
+[Sindre] Ytterholmen and one easy one. If it works at Ytterholmen it works everywhere.
+
+[Presales] What still needs to be decided on your side?
+
+[Berit] If we keep the old cameras or buy new ones. And if the video is kept, how long, because Sindre wants to keep everything and I pay for it.
+
+[Presales] That's good to know. I'd like a visit to a barge, if possible, and a week of sensor data as a sample.
+
+[Sindre] Come in calm weather. I'll send you the data from Halsvik.
+
+[Berit] I have to go. Thank you, send the offer to both of us.

@@ -1,0 +1,113 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7359,
+    "output_tokens": 1058
+  },
+  "latency_s": 8.03,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment model will be implemented, with the chatbot and other applications running in the cloud, while customer data will be stored locally within the company's offices to meet the requirement of keeping data on-premises.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "Customer data must be stored locally within the company's offices."
+        }
+      ],
+      "on_premises_parts": [
+        "Customer data storage"
+      ],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "The company is based in Europe, and this region provides a balance of performance and cost."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The transport management software, accounting, and shared files can be migrated to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the requirement to keep customer data on-premises, but there are still open questions regarding the software version, cloud support, and data exposure methods."
+      },
+      "blocking_question_ids": [
+        "Q1",
+        "Q6",
+        "Q8",
+        "Q9"
+      ],
+      "status": "needs_clarification"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "The transport management software does not support cloud deployment.",
+      "model_then": "on_premises"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "The number of driver calls is significantly higher than estimated.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "The company is willing to accept some data loss and a longer recovery time.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "The current IT cost is significantly higher than expected.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "The success metrics for the chatbot are different from assumed.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "The data exposure methods are incompatible with cloud migration.",
+      "model_then": "on_premises"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "The server and data volume are significantly larger than expected.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "There are critical network dependencies that cannot be replicated in the cloud.",
+      "model_then": "on_premises"
+    },
+    {
+      "question_id": "Q9",
+      "other_answer": "The current login methods are incompatible with cloud-based solutions.",
+      "model_then": "on_premises"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step2_run": "eval/runs/20261213T143144Z_03_belval_step2.json"
+}

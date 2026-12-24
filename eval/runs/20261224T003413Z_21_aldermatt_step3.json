@@ -1,0 +1,168 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7244,
+    "output_tokens": 1012
+  },
+  "latency_s": 9.07,
+  "calls": 7,
+  "checks": [
+    {
+      "system": "Oracle database",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that none of the data or systems are allowed to be hosted on external computers, emphasizing the importance of keeping everything on their own premises.",
+      "latency_s": 0.74
+    },
+    {
+      "system": "Windows client",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that none of the data or systems are allowed to run on somebody else's computer, which includes the cloud.",
+      "latency_s": 0.62
+    },
+    {
+      "system": "Weighing robots",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that none of the data or systems are run on external computers, emphasizing their commitment to keeping everything on their own premises.",
+      "latency_s": 0.7
+    },
+    {
+      "system": "Statistics for management",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that none of the project components, including statistics, are allowed to run on somebody else's computer, which implies no cloud usage.",
+      "latency_s": 0.69
+    },
+    {
+      "system": "Test environment",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that none of the project components, including the test environment, are allowed to run on external systems.",
+      "latency_s": 1.04
+    },
+    {
+      "system": "Backups",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that all elements, including backups, run on their own machines and they do not rent any external computing resources.",
+      "latency_s": 0.7
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "on_premises",
+      "summary": "The entire project, including the new formula application, integration with weighing robots, and management statistics, must be deployed on-premises on Aldermatt Aromen's own equipment in controlled rooms due to strict data security and compliance requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7",
+            "R14",
+            "R15"
+          ],
+          "reason": "All sensitive data, including formulas, must be stored and processed only on Aldermatt Aromen's own equipment in controlled rooms to comply with audit requirements from major customers."
+        }
+      ],
+      "on_premises_parts": [
+        "Oracle database",
+        "Windows client",
+        "Weighing robots",
+        "Statistics for management",
+        "Test environment",
+        "Backups"
+      ],
+      "regions": [],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements for on-premises deployment due to data security and compliance needs."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Oracle database",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Windows client",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Weighing robots",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Statistics for management",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Test environment",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Backups",
+        "line": "L21",
+        "words": "We don't rent somebody else's computer for any of it, encrypted or not encrypted.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L17",
+        "rule": "Customers' compositions and derived data must be on Aldermatt Aromen's own equipment in controlled rooms.",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L21",
+        "rule": "All parts of the project must run on Aldermatt Aromen's own machines in their two buildings.",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/21_aldermatt.txt",
+  "step2_run": "eval/runs/20261224T003404Z_21_aldermatt_step2.json"
+}

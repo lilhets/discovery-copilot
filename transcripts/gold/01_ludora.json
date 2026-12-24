@@ -230,5 +230,7 @@
       "reason": "Mentioned as a possible later step, not for this project.",
       "evidence_quote": "Maybe we'll modernise some parts later"
     }
-  ]
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "The whole shop moves to the cloud; the warehouse ERP in Lyon stays on premises but is outside the project and only connected for stock sync."
 }

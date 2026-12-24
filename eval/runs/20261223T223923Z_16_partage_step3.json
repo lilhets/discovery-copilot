@@ -1,0 +1,108 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9013,
+    "output_tokens": 808
+  },
+  "latency_s": 5.46,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer",
+    "on_site_systems 1: words must be copied from L18 and say that it must stay. If no customer line says so, use connected_only, out_of_project or leaving"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the warehouse stock management system to work offline and sync later due to poor network conditions, a hybrid deployment model is recommended. The sensitive data will be hosted in Europe to comply with GDPR and the federation's data charter.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The system must handle bad or missing network connections in warehouses."
+        }
+      ],
+      "on_premises_parts": [
+        "warehouse stock management"
+      ],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must stay in Europe."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Data must stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The need for offline functionality in warehouses drives the hybrid model, but some assumptions about data rules need confirmation."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L25"
+          ],
+          "explanation": "only coordinators see income information",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q3"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "warehouse stock management",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "question_ids": []
+      },
+      {
+        "line": "L25",
+        "rule": "only coordinators see income information",
+        "rule_type": "unclear",
+        "question_ids": [
+          "Q3"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

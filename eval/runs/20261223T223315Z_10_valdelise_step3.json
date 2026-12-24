@@ -1,0 +1,74 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3759,
+    "output_tokens": 357
+  },
+  "latency_s": 3.09,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement to keep the civil registry software on premises due to vendor support constraints and the need for sensitive data to be hosted by a SecNumCloud-qualified provider, a hybrid deployment model is chosen. The civil registry will remain on-premises, while other systems and data will be hosted in the public cloud, ensuring compliance with data hosting rules.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "The civil registry software must stay on premises as it is only supported by its vendor on premises."
+        }
+      ],
+      "on_premises_parts": [
+        "civil registry software"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must be hosted in France by a provider subject only to European law."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements for on-premises support of the civil registry software and strict data hosting rules."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "civil registry software",
+        "line": "L10",
+        "reason_type": "vendor_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "Sensitive data on a SecNumCloud-qualified provider, everything else in France under European law only.",
+        "rule_type": "certification",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step2_run": "eval/runs/20261213T143812Z_10_valdelise_step2.json"
+}

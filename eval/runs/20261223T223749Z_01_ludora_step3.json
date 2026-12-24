@@ -1,0 +1,92 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8752,
+    "output_tokens": 731
+  },
+  "latency_s": 6.43,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, or fix on_site_systems"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for scalability and reliability, the web shop will be migrated to the cloud. The ERP will remain on-premises, but this does not require a hybrid deployment as it is only connected to the cloud-based system. Customer data will be stored within the EU to comply with GDPR regulations.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R14"
+          ],
+          "reason": "Requirements for scalability, performance, data storage, compliance, managed services, timeline, budget, and migration of the existing PHP application."
+        },
+        {
+          "requirement_ids": [
+            "R5"
+          ],
+          "reason": "Customer data must be stored within the EU."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Customer data must stay in the EU."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for cloud migration and data residency within the EU."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "words": "",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

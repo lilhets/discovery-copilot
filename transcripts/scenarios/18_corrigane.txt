@@ -1,0 +1,113 @@
+Scenario 18: Corrigane Solicitors, law firm, Ireland
+Call: first discovery call, 45 minutes, video, two participants in the same room
+Participants:
+  - Presales: presales engineer
+  - Fergal (Managing Partner, Corrigane Solicitors)
+  - Aoife (Operations Director, Corrigane Solicitors)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thanks for having me. Maybe start with the firm, and what made you pick up the phone?
+
+[Fergal] We're a firm of 85 people in Cork, 32 of them solicitors. Property, family law, and a good deal of commercial litigation. My father started it in 1974 over a butcher's shop. We're still in the same street, though not for long.
+
+[Aoife] The lease ends in June. We're moving to a new building on the quays, and that's really what started this. The document system has to be replaced before we go.
+
+[Presales] What's the document system today?
+
+[Aoife] It's a product called CaseKeep, version from 2014. It runs on two servers in the basement, and the basement floods. Not every year, but it floods. Every document on every matter is in there. About 5 million documents, 3 terabytes or so.
+
+[Presales] And what would you like instead?
+
+[Aoife] Something with a proper search, for a start. If I look for a clause we wrote in 2019, I ask Maureen. Maureen retires in September.
+
+[Fergal] Maureen is a national treasure. But yes. Search, and versions that make sense. And I'd like to open a file from the courthouse without ringing the office. The barristers send me things on WhatsApp, which I didn't say.
+
+[Presales] So mobile access for the solicitors, search across all matters, version control. Anything on the client side?
+
+[Aoife] A portal where clients upload their documents and sign. At the moment they email passports to the receptionist. That's in the project too.
+
+[Presales] How many people would log in on a given day?
+
+[Aoife] All 85 of ours, and a few hundred clients in a month. The busy part is the end of the month with property closings.
+
+[Presales] Who should see what? I imagine there are walls between matters.
+
+[Fergal] Very much so. Family law matters are only open to the team on them. And if we've a conflict, there are people who must not even see that the matter exists. That's a professional obligation, it's not a preference.
+
+[Presales] Understood. Tell me about the new building. Is there a place for equipment?
+
+[Aoife] No. It's an open floor with glass everywhere. The partners voted last September that there would be no servers in the new building, it's in the minutes. The fit-out was drawn on that basis, there's no cooling, there's nothing.
+
+[Fergal] We voted on the floor plan, Aoife. We did not vote on where the client files go.
+
+[Aoife] The two are the same question, Fergal.
+
+[Fergal] They are not. Our clients are told that their papers stay with us, in our building, behind our door. I've said it to clients myself. I said it to one on Tuesday. I'm not having divorce files on the computers of some company in Seattle.
+
+[Presales] Is that written somewhere, in the engagement letters for instance?
+
+[Fergal] It is. It says the file is held in our custody.
+
+[Aoife] In our custody, yes. You read that as the building. I read it as us being responsible for it, wherever it is. We've had archive boxes in a warehouse in Mallow for twenty years and nobody said we'd broken the letter.
+
+[Fergal] Paper in Mallow is a different thing.
+
+[Presales] Has anybody looked at it formally? Your professional body, or a data protection adviser?
+
+[Aoife] The Law Society has a guidance note, it says do your due diligence on the provider. It doesn't forbid anything. It doesn't settle it for us either.
+
+[Fergal] And there's one client, a bank, whose panel terms say something about where the documents are. I haven't read them since we signed. They're a fifth of the revenue.
+
+[Presales] Could you send me that section?
+
+[Fergal] I'll have to find it.
+
+[Presales] Let me ask it differently. If the project started tomorrow, who would decide this point?
+
+[Fergal] I'm the managing partner.
+
+[Aoife] And the partners gave me the mandate for the move, with the budget. So, both of us, I suppose. Which is why we're sitting in the same room.
+
+[Fergal] We'll have it out at the partners' meeting. The end of January. I'm not going to pretend to this man that it's done when it isn't.
+
+[Presales] That's helpful, I'd rather know. Let's go through the rest and leave this one open. How long can the firm work without the system?
+
+[Aoife] Half a day would be painful. On a closing day, an hour. When the basement flooded in 2022 we were down for four days, we did closings from printouts.
+
+[Presales] And data loss?
+
+[Aoife] None that we'd have to explain to a judge. If we lose the last ten minutes, somebody retypes a paragraph.
+
+[Presales] How long do you keep the files?
+
+[Aoife] Seven years after the matter closes, longer for wills and property. And we've to be able to delete, we're bad at that. There are files in there from people who are dead since the nineties.
+
+[Presales] Which other systems must connect?
+
+[Aoife] Outlook, because everything arrives by email. And the billing package, which is a separate thing, the accountants look after it and it's fine. It only needs the matter number and the client name.
+
+[Presales] Who does the IT?
+
+[Aoife] A local company, two days a week. They're good with laptops. They wouldn't be able to run something complicated.
+
+[Presales] What about the budget?
+
+[Aoife] 120,000 euro for the project itself, and about 3,500 a month after. We've a bit of room if it includes the migration of the old documents.
+
+[Fergal] And it can't be a year-long affair. We hand back the keys on the 30th of June.
+
+[Presales] Is there anything you'd like to keep from the current system?
+
+[Fergal] The matter numbers. They go back to my father. If you change the matter numbers there'll be blood.
+
+[Presales] The matter numbers stay. Anything for later?
+
+[Aoife] Some people would like automatic summaries of long files. Not in this phase, we've enough on our plate.
+
+[Presales] All right. I'll send you a list of questions. Fergal, I'd need the bank's terms, and Aoife, the September minutes and the floor plan. And we speak again once the partners have met.
+
+[Aoife] You'll have the minutes this afternoon.
+
+[Fergal] And I'll look for the bank thing. Mind yourself.

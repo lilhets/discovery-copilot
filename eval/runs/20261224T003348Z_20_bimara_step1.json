@@ -1,0 +1,394 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7893,
+    "output_tokens": 4120
+  },
+  "latency_s": 18.71,
+  "calls": 3,
+  "repairs": [
+    "R16: category 'language' -> 'other'",
+    "R17: category 'language' -> 'other'"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow customers to purchase insurance policies via mobile phones.",
+        "evidence_lines": [
+          "L2"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: I will. We sell very small insurance policies. A motorcycle taxi rider pays 40 shillings a day from his phone, and if he is in hospital he receives money per night. We have 310,000 active policies. Most of our customers don't have a smartphone, they use a menu with a star and a hash."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must process claims based on photos of discharge papers.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: He sends a photo of the discharge paper, or his cousin does it for him, or an agent does it. One of our nine claims people looks at it, and we pay. We promise to pay in 72 hours. Right now we're at six days, and that's my problem."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "Claims must be processed within 72 hours.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: He sends a photo of the discharge paper, or his cousin does it for him, or an agent does it. One of our nine claims people looks at it, and we pay. We promise to pay in 72 hours. Right now we're at six days, and that's my problem."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically read and process claims under 6,000 shillings.",
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: The photo comes in, something reads the hospital name, the dates, the patient name, and compares to the policy. If everything is clean and it is under 6,000 shillings, pay it. If not, a person looks."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle approximately 1,100 claims per week.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: About 1,100 a week. A photo is one or two megabytes. It's not big. The volume is in the payments, 200,000 small payments every day, and they come in a wave between six and eight in the morning when the riders start."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must process 200,000 small payments every day, with a peak between 6 and 8 AM.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: About 1,100 a week. A photo is one or two megabytes. It's not big. The volume is in the payments, 200,000 small payments every day, and they come in a wave between six and eight in the morning when the riders start."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the mobile money operator to receive payments.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: Yes, they call our address for each payment, and we have to answer in a few seconds or they mark it as failed. Then the rider thinks he's not covered, and he's right to be angry."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must comply with the data protection law and notify the regulator before changing the data location.",
+        "evidence_lines": [
+          "L19",
+          "L21",
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: That took me the whole of last year. We're supervised by the insurance authority, and there is the data protection law also. When you give your systems to an outside provider, you must notify them. They don't like surprises. / Wanjiru: In May. They asked us many questions. Where will the data be, who can open it, what happens if the provider closes. In August we got the letter. No objection, with two conditions: they can have a full extract within 48 hours if they ask, and we tell them before we change country. / Wanjiru: Our lawyer asked exactly that, because everybody told us so. A man at a conference told me I'd go to prison. The answer is no, for our category what they check is the access and the contract, not the place. She wrote it down for us, I can share it."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The payments part of the system must be always available.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: The payments part, always. If claims stops for a few hours, people can wait. And I can't lose a payment, not one, because the operator will have the money and we'll have nothing written."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The technical budget is $5,000 per month, including text messages.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: We raised a small round. I can put 5,000 dollars a month for everything technical, and that includes the text messages, which are expensive. If you tell me 9,000, we stop here and remain friends."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system must be off the office server by the end of March.",
+        "evidence_lines": [
+          "L42"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: We launch with a riders' association in Kisumu in May, 90,000 more people. I'd like to be off the office server by the end of March."
+      },
+      {
+        "id": "R12",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must support Swahili and English languages.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: Swahili and English. The discharge papers are in English, with doctors' handwriting, so good luck to your machine."
+      },
+      {
+        "id": "R13",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must process motorcycle taxi riders' insurance claims.",
+        "evidence_lines": [
+          "L2",
+          "L4",
+          "L11",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: I will. We sell very small insurance policies. A motorcycle taxi rider pays 40 shillings a day from his phone, and if he is in hospital he receives money per night. We have 310,000 active policies. Most of our customers don't have a smartphone, they use a menu with a star and a hash. / Wanjiru: He sends a photo of the discharge paper, or his cousin does it for him, or an agent does it. One of our nine claims people looks at it, and we pay. We promise to pay in 72 hours. Right now we're at six days, and that's my problem. / Wanjiru: Both. All of it. Policies, payments, claims, and the photos. I want that office machine to become a flower pot. / Otieno: The photo comes in, something reads the hospital name, the dates, the patient name, and compares to the policy. If everything is clean and it is under 6,000 shillings, pay it. If not, a person looks."
+      },
+      {
+        "id": "R14",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must handle payments for insurance policies.",
+        "evidence_lines": [
+          "L2",
+          "L11",
+          "L15",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: I will. We sell very small insurance policies. A motorcycle taxi rider pays 40 shillings a day from his phone, and if he is in hospital he receives money per night. We have 310,000 active policies. Most of our customers don't have a smartphone, they use a menu with a star and a hash. / Wanjiru: Both. All of it. Policies, payments, claims, and the photos. I want that office machine to become a flower pot. / Otieno: About 1,100 a week. A photo is one or two megabytes. It's not big. The volume is in the payments, 200,000 small payments every day, and they come in a wave between six and eight in the morning when the riders start. / Otieno: Yes, they call our address for each payment, and we have to answer in a few seconds or they mark it as failed. Then the rider thinks he's not covered, and he's right to be angry."
+      },
+      {
+        "id": "R15",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide access to claims statistics for the reinsurer.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned it as a preference but did not confirm the exact method."
+        },
+        "evidence_quote": "Wanjiru: They would like to look directly at the claims statistics. We haven't agreed whether they get a login or a report. I prefer a report."
+      },
+      {
+        "id": "R16",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must restrict access to medical photos to claims personnel only and log access.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: Honestly? Everybody who has the mailbox password. That has to end. Claims people only, and a trace of who opened what."
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must support 310,000 active policies.",
+        "evidence_lines": [
+          "L2"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: I will. We sell very small insurance policies. A motorcycle taxi rider pays 40 shillings a day from his phone, and if he is in hospital he receives money per night. We have 310,000 active policies. Most of our customers don't have a smartphone, they use a menu with a star and a hash."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must comply with the insurance authority and data protection law, including notifying them when systems are moved to an outside provider.",
+        "evidence_lines": [
+          "L19",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: That took me the whole of last year. We're supervised by the insurance authority, and there is the data protection law also. When you give your systems to an outside provider, you must notify them. They don't like surprises. / Wanjiru: In May. They asked us many questions. Where will the data be, who can open it, what happens if the provider closes. In August we got the letter. No objection, with two conditions: they can have a full extract within 48 hours if they ask, and we tell them before we change country."
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must allow the regulator to have a full data extract within 48 hours if requested.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: In May. They asked us many questions. Where will the data be, who can open it, what happens if the provider closes. In August we got the letter. No objection, with two conditions: they can have a full extract within 48 hours if they ask, and we tell them before we change country."
+      },
+      {
+        "id": "R20",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must enable customers to submit claims by sending a photo of the discharge paper.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: He sends a photo of the discharge paper, or his cousin does it for him, or an agent does it. One of our nine claims people looks at it, and we pay. We promise to pay in 72 hours. Right now we're at six days, and that's my problem."
+      },
+      {
+        "id": "R21",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide a trace of who accessed which medical photos.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: Honestly? Everybody who has the mailbox password. That has to end. Claims people only, and a trace of who opened what."
+      },
+      {
+        "id": "R22",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The system must respond to payment notifications from the mobile money operator within a few seconds.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Otieno: Yes, they call our address for each payment, and we have to answer in a few seconds or they mark it as failed. Then the rider thinks he's not covered, and he's right to be angry."
+      },
+      {
+        "id": "R23",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The regulator requires the ability to extract all data within 48 hours upon request.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: In May. They asked us many questions. Where will the data be, who can open it, what happens if the provider closes. In August we got the letter. No objection, with two conditions: they can have a full extract within 48 hours if they ask, and we tell them before we change country."
+      },
+      {
+        "id": "R24",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the insurer's legacy systems to send a file on the first of the month.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Wanjiru: There's a big insurer that carries the risk, and a reinsurer in Zurich. The insurer has its own systems, in its own building, very serious people with a mainframe. We send them a file on the first of the month. They don't want anything more modern than that."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/20_bimara.txt"
+}

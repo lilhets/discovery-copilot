@@ -1,0 +1,79 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4268,
+    "output_tokens": 378
+  },
+  "latency_s": 3.18,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "The project will use a hybrid deployment model, with the civil registry software remaining on-premises due to vendor support constraints. The rest of the systems will be hosted in the public cloud, with sensitive data on a SecNumCloud-qualified provider and other data hosted in France by a provider subject only to European law.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "The civil registry software must stay on premises as it is only supported by its vendor on premises."
+        }
+      ],
+      "on_premises_parts": [
+        "civil registry software"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must be hosted in France by a provider subject only to European law."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements and constraints from the customer regarding the deployment model and location rules."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "civil registry software",
+        "line": "L10",
+        "words": "The civil registry software is only supported by its vendor on premises.",
+        "strength": "must",
+        "reason_type": "no_cloud_support"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "Sensitive data on a SecNumCloud-qualified provider, everything else in France under European law only.",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step2_run": "eval/runs/20261213T143812Z_10_valdelise_step2.json"
+}

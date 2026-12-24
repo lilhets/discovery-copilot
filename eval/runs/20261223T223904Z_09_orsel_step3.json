@@ -1,0 +1,75 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3603,
+    "output_tokens": 289
+  },
+  "latency_s": 3.03,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The project will be deployed in the public cloud, with data stored within the European Union to comply with data storage requirements. The existing SQL Server database will remain on-premises as it is part of another project.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8"
+          ],
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "SQL Server database",
+        "line": "L10",
+        "words": "",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L18",
+        "rule": "In the European Union",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step2_run": "eval/runs/20261213T143754Z_09_orsel_step2.json"
+}

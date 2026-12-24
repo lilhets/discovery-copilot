@@ -1,0 +1,107 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v1",
+  "config": {
+    "prompt_version": "step3_deployment.v1",
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7948,
+    "output_tokens": 1096
+  },
+  "latency_s": 7.92,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "deployment/on_premises_parts: 'The ERP will remain on-premises in Lyon for near real-time stock synchronization and to remain compliant with GDPR by keeping data within the EU.' is not of type 'array'"
+  ],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "status": "needs_clarification",
+      "summary": "A hybrid model is proposed to ensure the web shop can handle peak traffic and comply with GDPR regulations. The web shop will be migrated to AWS for scalability and performance, while the ERP will remain on-premises in Lyon for near real-time stock synchronization.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1"
+          ],
+          "reason": "The system must ensure the website stays up during peak traffic times, especially during sales events like Black Friday."
+        },
+        {
+          "requirement_ids": [
+            "R5"
+          ],
+          "reason": "Customer data must be stored within the EU to comply with GDPR regulations."
+        },
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "The system must integrate with an on-premises ERP in Lyon to sync stock levels in near real-time."
+        }
+      ],
+      "on_premises_parts": "The ERP will remain on-premises in Lyon for near real-time stock synchronization and to remain compliant with GDPR by keeping data within the EU.",
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To store customer data within the EU as required by GDPR."
+        }
+      ],
+      "blocking_question_ids": [
+        "Q1",
+        "Q2",
+        "Q4",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "assumptions": [
+        {
+          "text": "RPO of 1 hour and RTO of 4 hours",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "API-based integration",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "99.9% availability",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "Standard server configurations",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard licenses and versions",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "Standard network configurations",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The model is based on clear requirements for scalability, GDPR compliance, and near real-time stock synchronization. However, several blocking questions need to be answered to confirm the assumptions and finalize the model."
+      }
+    }
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

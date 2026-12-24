@@ -1,0 +1,6 @@
+{
+  "scenario": "19_drevita",
+  "transcript": "transcripts/scenarios/19_drevita.txt",
+  "expected_deployment": "public_cloud",
+  "notes": "The project is only the new portal and the demand forecast (L7 \"These two things are the project\"), and the customer wants elastic capacity he does not maintain: L24 \"something that grows and shrinks and that I don't have to repair on Sunday\". The owner has approved hosting the prices outside, with conditions: L27 \"he agreed, on condition that the data is encrypted\". Hybrid is tempting because of the crane controller and the ERP, but both are outside the project and only exchange data: L16 \"That's all the portal needs to know about it\". The open points (partner, PHP) do not affect the model."
+}

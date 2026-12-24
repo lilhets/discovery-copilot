@@ -1,0 +1,393 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8447,
+    "output_tokens": 2795
+  },
+  "latency_s": 16.91,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the current Node.js application expose its data, and what version and license does it have? Can it run in the cloud?",
+        "missing_info": "application data exposure, version, license, cloud compatibility",
+        "why_it_matters": "necessary for migration planning and compatibility checks",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "application uses standard Node.js data exposure methods",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L7",
+          "L8",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned the application is a Node.js monolith, but did not specify how it exposes data or its version and license"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How does the current PostgreSQL database expose its data, and what version and license does it have? Can it run in the cloud?",
+        "missing_info": "database data exposure, version, license, cloud compatibility",
+        "why_it_matters": "necessary for migration planning and compatibility checks",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "database uses standard PostgreSQL data exposure methods",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L7",
+          "L8",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned the database is PostgreSQL, but did not specify how it exposes data or its version and license"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What are the CPU, memory, and storage requirements for the current Node.js application and PostgreSQL database?",
+        "missing_info": "application and database sizing",
+        "why_it_matters": "needed for accurate resource allocation in the new environment",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard sizing for a Node.js application and PostgreSQL database",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L7",
+          "L8"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "the customer did not provide specific sizing information for the application and database"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero?",
+        "missing_info": "exact data loss tolerance",
+        "why_it_matters": "determines the backup and recovery strategy",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a vague tolerance for data loss"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected peak load in terms of concurrent users when the new customer is onboarded?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "needed for accurate system sizing",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned an expectation to roughly double the load"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What specific requirements does the security questionnaire have for backups and disaster recovery?",
+        "missing_info": "backup and disaster recovery proof requirements",
+        "why_it_matters": "necessary to meet the customer's security requirements",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard industry practices for backups and disaster recovery",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a lack of a disaster recovery plan and the need to meet a security questionnaire"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you confirm the exact growth rate of the photo data in gigabytes per month?",
+        "missing_info": "exact growth rate of photo data",
+        "why_it_matters": "needed for accurate storage planning",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes per month"
+        },
+        "assumption": "50 gigabytes per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer provided an approximate growth rate"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How do enterprise customers log in through Microsoft Entra ID, and what is the process for small customers?",
+        "missing_info": "login methods for different customer types",
+        "why_it_matters": "necessary for implementing the correct authentication flows",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard login methods for Entra ID and email/password",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L14",
+          "L18"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned different login methods for enterprise and small customers"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Are there any specific compliance or regulatory requirements beyond data residency in the EU that we should be aware of?",
+        "missing_info": "additional compliance or regulatory requirements",
+        "why_it_matters": "ensures the solution meets all necessary legal obligations",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "only data residency in the EU is required",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "the customer only mentioned data residency in the EU, but there may be additional requirements"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "How does the system currently integrate with Stripe, Google Calendar, Outlook, and the SMS provider? What are the API endpoints or methods used?",
+        "missing_info": "integration details with third-party services",
+        "why_it_matters": "necessary for maintaining or migrating these integrations",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard API integrations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned integrations with these services, but did not specify the details"
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero?",
+        "missing_info": "exact data loss tolerance",
+        "why_it_matters": "determines the backup and recovery strategy",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a vague tolerance for data loss"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of concurrent users when the new customer is onboarded?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "needed for accurate system sizing",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned an expectation to roughly double the load"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What specific requirements does the security questionnaire have for backups and disaster recovery?",
+        "missing_info": "backup and disaster recovery proof requirements",
+        "why_it_matters": "necessary to meet the customer's security requirements",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard industry practices for backups and disaster recovery",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a lack of a disaster recovery plan and the need to meet a security questionnaire"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the exact growth rate of the photo data in gigabytes per month?",
+        "missing_info": "exact growth rate of photo data",
+        "why_it_matters": "needed for accurate storage planning",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes per month"
+        },
+        "assumption": "50 gigabytes per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer provided an approximate growth rate"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific compliance or regulatory requirements beyond data residency in the EU that we should be aware of?",
+        "missing_info": "additional compliance or regulatory requirements",
+        "why_it_matters": "ensures the solution meets all necessary legal obligations",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "only data residency in the EU is required",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "the customer only mentioned data residency in the EU, but there may be additional requirements"
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

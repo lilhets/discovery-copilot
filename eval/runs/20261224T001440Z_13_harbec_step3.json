@@ -1,0 +1,110 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12910,
+    "output_tokens": 1138
+  },
+  "latency_s": 5.88,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L42 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for reduced build times, parallel builds, and the requirement for dedicated game servers with low latency, the architecture will leverage public cloud services. This will allow for scalable infrastructure to handle the expected player load, ensure compliance with GDPR, and provide the necessary DDoS protection and high uptime during the launch week.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R8",
+            "R12",
+            "R13",
+            "R17"
+          ],
+          "reason": "The need for reduced build times, parallel builds, low latency for players, GDPR compliance, high uptime, and DDoS protection drives the choice for a public cloud deployment."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To serve players in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "To serve players in North America"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The uptime requirement during the launch week is 99.9%",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The budget for game servers is similar to the build tools, around 8000 EUR per month",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer provided clear requirements for reduced build times, parallel builds, low latency, GDPR compliance, high uptime, and DDoS protection, which are well-suited for a public cloud deployment."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L40",
+        "words": "We keep Perforce, the team knows it, the artists know it, we don't want to change that.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L22",
+        "rule": "Players mostly in Europe and North America",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "Comply with GDPR for European players",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}

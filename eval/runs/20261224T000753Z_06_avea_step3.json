@@ -1,0 +1,80 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4262,
+    "output_tokens": 361
+  },
+  "latency_s": 3.55,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement for the clinics to keep working even if the internet is down, the PACS must remain on-site. The rest of the portal can be hosted in the public cloud, provided it meets the HDS certification and is located in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R11"
+          ],
+          "reason": "The PACS must stay on-site due to the need for offline operation, and the portal must be HDS certified and located in France."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France"
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for on-site PACS and HDS certification in France."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PACS",
+        "line": "L6",
+        "words": "stored in a PACS, an imaging server, on site in each clinic",
+        "strength": "must",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "Hosting must be HDS certified and in France",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

@@ -1,0 +1,279 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13456,
+    "output_tokens": 2955
+  },
+  "latency_s": 17.05,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a complete list of all the systems SAP ECC exchanges data with, including any additional interfaces beyond the ones mentioned?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design of the integration layer depends on knowing all the systems SAP connects to.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume there are forty interfaces as mentioned, until a complete list is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the full list and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network? Can you provide specific numbers, such as average response time and any thresholds that trigger complaints?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "The network design to the cloud must ensure the same or better response times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The architect will assume typical response times for similar setups until specific numbers are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for numbers and they were not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project? Can you provide a specific amount or range?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The budget will influence the migration strategy and any additional services or features that can be included.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The architect will assume a budget similar to the annual data center cost until a specific amount is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the budget and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration? Specifically, how will the MPLS network connect to the cloud services?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network design will impact latency, security, and overall performance of the migrated systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a direct connection from the MPLS network to the cloud services until a detailed design is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the network design and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "For the Oracle database, can you provide details on how it exposes its data (API, files, database access, widget) and confirm if it can run in the cloud?",
+        "missing_info": "Oracle database data exposure and cloud compatibility",
+        "why_it_matters": "Understanding how the Oracle database exposes its data and its cloud compatibility is crucial for the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume standard database access until specific details are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer did not ask about the Oracle database's data exposure or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide the inventory and sizing details (CPU, memory, storage) for the 180 Windows servers and the current data volume on these servers?",
+        "missing_info": "Windows servers inventory and sizing",
+        "why_it_matters": "The inventory and sizing details are essential for planning the migration of the Windows servers.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume typical server sizing until specific details are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R8",
+          "R9",
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L21",
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer did not ask for the inventory and sizing details of the Windows servers."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a complete list of all the systems SAP ECC exchanges data with, including any additional interfaces beyond the ones mentioned?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design of the integration layer depends on knowing all the systems SAP connects to.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume there are forty interfaces as mentioned, until a complete list is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for the full list and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network? Can you provide specific numbers, such as average response time and any thresholds that trigger complaints?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "The network design to the cloud must ensure the same or better response times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The architect will assume typical response times for similar setups until specific numbers are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for numbers and they were not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project? Can you provide a specific amount or range?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The budget will influence the migration strategy and any additional services or features that can be included.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The architect will assume a budget similar to the annual data center cost until a specific amount is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the budget and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration? Specifically, how will the MPLS network connect to the cloud services?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network design will impact latency, security, and overall performance of the migrated systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a direct connection from the MPLS network to the cloud services until a detailed design is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the network design and it was not provided."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

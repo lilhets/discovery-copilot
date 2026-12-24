@@ -1,0 +1,162 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3659,
+    "output_tokens": 864
+  },
+  "latency_s": 5.6,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "The solution will be primarily hosted in AWS, with the ERP system remaining on-premises in Lyon. This setup ensures that customer data stays within the EU for GDPR compliance and allows for near real-time stock synchronization with the on-premises ERP.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R5"
+          ],
+          "reason": "Customer data must be stored within the EU to comply with GDPR regulations."
+        },
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "The system must integrate with an on-premises ERP in Lyon to sync stock levels in near real-time."
+        }
+      ],
+      "on_premises_parts": [
+        "ERP system in Lyon for near real-time stock synchronization"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To ensure customer data stays within the EU for GDPR compliance."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "RPO of 1 hour and RTO of 4 hours",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "API-based integration",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "10% growth per season",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "99.9% availability",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "Managed by Ludora's tech team",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "Standard server configurations",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard licenses and versions",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "Standard network configurations",
+          "question_ids": [
+            "Q8"
+          ]
+        },
+        {
+          "text": "Standard login methods",
+          "question_ids": [
+            "Q9"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for GDPR compliance and near real-time stock synchronization with the on-premises ERP. However, some assumptions were made regarding RPO, RTO, and other details that are still open questions."
+      },
+      "blocking_question_ids": [],
+      "status": "proposed"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "RPO of 15 minutes and RTO of 1 hour",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "Direct database access",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "20% growth per season",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "99.5% availability",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "Managed by a third-party provider",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "Custom server configurations",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "Custom PHP version with non-standard license",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "High-latency network links",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q9",
+      "other_answer": "Custom authentication methods",
+      "model_then": "hybrid"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

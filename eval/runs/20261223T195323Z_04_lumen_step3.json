@@ -1,0 +1,112 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8518,
+    "output_tokens": 1024
+  },
+  "latency_s": 6.9,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for scalability, performance, and the ability to launch in new markets, a hybrid deployment is recommended. The platform will be hosted in an AWS Region within Europe to comply with the customer's data storage preference, while the payment provider will remain on-premises due to vendor constraints.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R7",
+            "R10",
+            "R11",
+            "R15"
+          ],
+          "reason": "The need for scalability, performance, and timely launch in new markets, along with the requirement to store customer data in Europe and the necessity to keep the payment provider on-premises, drives the choice for a hybrid deployment."
+        }
+      ],
+      "on_premises_parts": [
+        "Payment provider"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To store customer data in Europe as per R7."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The existing PHP application is compatible with cloud environments.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard internet connectivity will be sufficient for the new platform.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for scalability, performance, and data location, but some assumptions about the existing application and network links need confirmation."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L37"
+          ],
+          "explanation": "The customer states a preference for data storage in Europe but does not specify if an AWS Region in Europe is acceptable.",
+          "question_ids": [
+            "Q7"
+          ]
+        }
+      ],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Payment provider",
+        "line": "L14",
+        "reason_type": "vendor_only"
+      },
+      {
+        "system": "Warehouse software",
+        "line": "L14",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "unclear_rule",
+        "lines": [
+          "L37"
+        ],
+        "explanation": "The customer states a preference for data storage in Europe but does not specify if an AWS Region in Europe is acceptable.",
+        "question_ids": [
+          "Q7"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step2_run": "eval/runs/20261213T143201Z_04_lumen_step2.json"
+}

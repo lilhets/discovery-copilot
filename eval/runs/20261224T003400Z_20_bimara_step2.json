@@ -1,0 +1,358 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9263,
+    "output_tokens": 2563
+  },
+  "latency_s": 12.31,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the current policy system expose its data, and what are its version, license, and cloud compatibility?",
+        "missing_info": "Current policy system details",
+        "why_it_matters": "Determines the integration approach and potential need for system replacement.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Python, Django, MySQL",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L11"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the current system is Python, Django, with MySQL, but did not specify version, license, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the inventory and sizing of the current server (CPU, memory, storage) and the current data volume?",
+        "missing_info": "Current server inventory and sizing",
+        "why_it_matters": "Determines the migration plan and target environment requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Single server with unspecified sizing",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L7",
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a single server but did not specify its inventory and sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What are the network links the solution depends on, especially between sites and to partners?",
+        "missing_info": "Network dependencies",
+        "why_it_matters": "Determines the network requirements and potential latency issues.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not specify network dependencies."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How do different types of users, including external ones like partners, log in to the system?",
+        "missing_info": "User login methods",
+        "why_it_matters": "Determines the authentication and authorization requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not specify user login methods."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the target number of minutes of data loss for claims processing?",
+        "missing_info": "RPO for claims",
+        "why_it_matters": "Determines the backup and recovery strategy for claims data.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 60 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned high availability for payments but did not specify RPO for claims."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the target number of hours the claims processing can be down before it becomes a problem?",
+        "missing_info": "RTO for claims",
+        "why_it_matters": "Determines the disaster recovery plan and redundancy needs for claims processing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned high availability for payments but did not specify RTO for claims."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can the insurer's legacy systems move to the cloud, or must they stay on-premises?",
+        "missing_info": "Cloud migration for insurer's systems",
+        "why_it_matters": "Determines the integration approach and potential need for hybrid solutions.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Can move to cloud",
+            "Must stay on-premises"
+          ]
+        },
+        "assumption": "Must stay on-premises",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R24"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the insurer has its own systems in its own building, but did not specify if they can move to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the expected growth rate for the number of active policies and daily payments?",
+        "missing_info": "Growth rate for active policies and payments",
+        "why_it_matters": "Determines the scalability requirements and future-proofing of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "10% growth per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R17",
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not provide a growth rate for active policies and payments."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Who will operate and maintain the new system once it is deployed?",
+        "missing_info": "Operation and maintenance team",
+        "why_it_matters": "Determines the support and monitoring requirements for the system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Bimara's internal team",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate and maintain the new system."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most for claims processing: for example 5, 60, or close to zero?",
+        "missing_info": "RPO for claims",
+        "why_it_matters": "Determines the backup and recovery strategy for claims data.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 60 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned high availability for payments but did not specify RPO for claims."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many hours can the claims processing be down before it becomes a problem: for example 1, 4, or 24 hours?",
+        "missing_info": "RTO for claims",
+        "why_it_matters": "Determines the disaster recovery plan and redundancy needs for claims processing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned high availability for payments but did not specify RTO for claims."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can the insurer's legacy systems move to the cloud, or must they stay on-premises?",
+        "missing_info": "Cloud migration for insurer's systems",
+        "why_it_matters": "Determines the integration approach and potential need for hybrid solutions.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Can move to cloud",
+            "Must stay on-premises"
+          ]
+        },
+        "assumption": "Must stay on-premises",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R24"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned the insurer has its own systems in its own building, but did not specify if they can move to the cloud."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the expected growth rate for the number of active policies and daily payments?",
+        "missing_info": "Growth rate for active policies and payments",
+        "why_it_matters": "Determines the scalability requirements and future-proofing of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "10% growth per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R17",
+          "R6"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer did not provide a growth rate for active policies and payments."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will operate and maintain the new system once it is deployed?",
+        "missing_info": "Operation and maintenance team",
+        "why_it_matters": "Determines the support and monitoring requirements for the system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Bimara's internal team",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate and maintain the new system."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/20_bimara.txt",
+  "step1_run": "eval/runs/20261224T003348Z_20_bimara_step1.json"
+}

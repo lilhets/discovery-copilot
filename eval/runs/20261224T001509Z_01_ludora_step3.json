@@ -1,0 +1,112 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4632,
+    "output_tokens": 500
+  },
+  "latency_s": 3.22,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for scalability, managed services, and the requirement to keep customer data within the EU, a public cloud solution is recommended. The existing on-premises ERP will continue to be used for stock synchronization.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R5",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "reason": "The need for scalability, managed services, GDPR compliance, and budget constraints drive the choice of a public cloud solution."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with GDPR regulations, customer data must be stored within the EU."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The ERP uses an API for stock synchronization.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The product images grow by 10% per season.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The solution aims for 99.9% availability.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "The current PHP application and MySQL database have standard licenses and versions.",
+          "question_ids": [
+            "Q7"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer's requirements and constraints are clear, and the chosen model aligns well with them."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "words": "it's on premises, in Lyon",
+        "strength": "must",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

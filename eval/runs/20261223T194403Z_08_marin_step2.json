@@ -1,0 +1,335 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12398,
+    "output_tokens": 3577
+  },
+  "latency_s": 23.63,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does WordPress expose its data for the migration? Is it through an API, files, or database access?",
+        "missing_info": "data exposure method for WordPress migration",
+        "why_it_matters": "Determines the migration strategy and tools required.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Database access",
+        "confidence": {
+          "level": "medium",
+          "reason": "WordPress typically uses database access for migrations."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the version of WordPress and WooCommerce you are currently using? Do you have the necessary licenses to run them in the cloud?",
+        "missing_info": "WordPress and WooCommerce version and cloud compatibility",
+        "why_it_matters": "Ensures compatibility and licensing for the cloud environment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Latest versions with valid licenses",
+        "confidence": {
+          "level": "medium",
+          "reason": "Customers typically use the latest versions and have valid licenses."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the current inventory and sizing of your WordPress and WooCommerce setup (CPU, memory, storage)? What is the current data volume?",
+        "missing_info": "inventory and sizing of WordPress and WooCommerce",
+        "why_it_matters": "Needed for accurate system sizing and performance tuning in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard shared hosting setup",
+        "confidence": {
+          "level": "medium",
+          "reason": "Typical shared hosting setups have standard configurations."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many minutes of data could you lose at most during an outage: for example 5, 60, or close to zero?",
+        "missing_info": "acceptable data loss (RPO)",
+        "why_it_matters": "Decides between a simple backup and a multi-zone or multi-region design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "1 hour",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but a disaster during peak times, indicating a need for specific RPO details."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How many hours would it take to recover the system after an outage: for example 1, 4, or 24 hours?",
+        "missing_info": "acceptable recovery time (RTO)",
+        "why_it_matters": "Decides between a simple backup and a multi-zone or multi-region design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "4 hours",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but a disaster during peak times, indicating a need for specific RTO details."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide a concrete page speed target for mobile devices, such as 2 seconds or 3 seconds?",
+        "missing_info": "concrete page speed target",
+        "why_it_matters": "Needed to design the performance optimization strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "2 seconds",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned faster than today but did not provide a specific target."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How many products are currently in your WooCommerce store, and what is the approximate size of your media library in GB?",
+        "missing_info": "number of products and size of media library",
+        "why_it_matters": "Needed for accurate system sizing and performance tuning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products, GB"
+        },
+        "assumption": "1,000 products and 10 GB media library",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer agreed to send last year's Valentine's Day statistics, but specific numbers were not provided in the call."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times?",
+        "missing_info": "number of orders per slot at peak",
+        "why_it_matters": "Needed to design the delivery slot management system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per slot",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer agreed to send last year's Valentine's Day statistics, but specific numbers were not provided in the call."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most during an outage: for example 5, 60, or close to zero?",
+        "missing_info": "acceptable data loss (RPO)",
+        "why_it_matters": "Decides between a simple backup and a multi-zone or multi-region design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but a disaster during peak times, indicating a need for specific RPO details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many hours would it take to recover the system after an outage: for example 1, 4, or 24 hours?",
+        "missing_info": "acceptable recovery time (RTO)",
+        "why_it_matters": "Decides between a simple backup and a multi-zone or multi-region design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivable data loss during normal days but a disaster during peak times, indicating a need for specific RTO details."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide a concrete page speed target for mobile devices, such as 2 seconds or 3 seconds?",
+        "missing_info": "concrete page speed target",
+        "why_it_matters": "Needed to design the performance optimization strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "2 seconds",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned faster than today but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many products are currently in your WooCommerce store, and what is the approximate size of your media library in GB?",
+        "missing_info": "number of products and size of media library",
+        "why_it_matters": "Needed for accurate system sizing and performance tuning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products, GB"
+        },
+        "assumption": "1,000 products and 10 GB media library",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer agreed to send last year's Valentine's Day statistics, but specific numbers were not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times?",
+        "missing_info": "number of orders per slot at peak",
+        "why_it_matters": "Needed to design the delivery slot management system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per slot",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer agreed to send last year's Valentine's Day statistics, but specific numbers were not provided in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json"
+}

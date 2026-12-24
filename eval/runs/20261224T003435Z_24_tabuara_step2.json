@@ -1,0 +1,356 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8954,
+    "output_tokens": 2674
+  },
+  "latency_s": 11.35,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the sales system? For example, can you lose up to 1 hour of data, and need the system back up within 4 hours?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing the backup and recovery strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact number of users expected to use the system concurrently, especially during peak times like Black Friday?",
+        "missing_info": "Number of concurrent users",
+        "why_it_matters": "Necessary for proper system sizing and performance tuning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "10,000 concurrent users during Black Friday",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for system scalability but can be adjusted based on initial assumptions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you provide more details on the data volume and growth expectations for the system?",
+        "missing_info": "Data volume and growth",
+        "why_it_matters": "Essential for storage planning and system architecture.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB per month"
+        },
+        "assumption": "100 GB per month, with a 10% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for storage planning but can be refined with initial assumptions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the exact budget allocated for the project, beyond the operational budget?",
+        "missing_info": "Project budget",
+        "why_it_matters": "Necessary for proposal alignment and resource allocation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "reais"
+        },
+        "assumption": "500,000 reais",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for financial planning and proposal alignment."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you clarify the security and compliance obligations beyond the data protection law, especially concerning the storage of personal and credit data?",
+        "missing_info": "Security and compliance obligations",
+        "why_it_matters": "Necessary for ensuring the system meets all regulatory requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Compliance with Brazilian data protection laws",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for regulatory compliance but can be adjusted based on initial assumptions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you specify how the current sales program in the stores exposes its data, and what version, licence, and cloud compatibility it has?",
+        "missing_info": "Current sales program data exposure, version, licence, cloud compatibility",
+        "why_it_matters": "Necessary for understanding how to integrate or replace the existing system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L7"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for system integration or replacement."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide details on the inventory and sizing of the 26 small servers in the stores, including CPU, memory, and storage?",
+        "missing_info": "Inventory and sizing of store servers",
+        "why_it_matters": "Necessary for understanding the current infrastructure and planning the migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L7"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for system migration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the network links the solution depends on, especially between the stores and the head office?",
+        "missing_info": "Network links between stores and head office",
+        "why_it_matters": "Necessary for ensuring the solution can communicate effectively across locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for system availability and communication."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you specify how different types of users (store employees, website users, phone users) will log in to the system?",
+        "missing_info": "User login methods",
+        "why_it_matters": "Necessary for ensuring secure and convenient access for all users.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for user authentication and access control."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "Can you clarify the number of old quotes that need to be taken over, and the scope of this requirement?",
+        "missing_info": "Number of old quotes and scope",
+        "why_it_matters": "Necessary for understanding the data migration requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "quotes"
+        },
+        "assumption": "200,000 quotes",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for data migration planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the sales system? For example, can you lose up to 1 hour of data, and need the system back up within 4 hours?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing the backup and recovery strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact number of users expected to use the system concurrently, especially during peak times like Black Friday?",
+        "missing_info": "Number of concurrent users",
+        "why_it_matters": "Necessary for proper system sizing and performance tuning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "10,000 concurrent users during Black Friday",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for system scalability but can be adjusted based on initial assumptions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you provide more details on the data volume and growth expectations for the system?",
+        "missing_info": "Data volume and growth",
+        "why_it_matters": "Essential for storage planning and system architecture.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB per month"
+        },
+        "assumption": "100 GB per month, with a 10% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for storage planning but can be refined with initial assumptions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the exact budget allocated for the project, beyond the operational budget?",
+        "missing_info": "Project budget",
+        "why_it_matters": "Necessary for proposal alignment and resource allocation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "reais"
+        },
+        "assumption": "500,000 reais",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for financial planning and proposal alignment."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you clarify the security and compliance obligations beyond the data protection law, especially concerning the storage of personal and credit data?",
+        "missing_info": "Security and compliance obligations",
+        "why_it_matters": "Necessary for ensuring the system meets all regulatory requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Compliance with Brazilian data protection laws",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for regulatory compliance but can be adjusted based on initial assumptions."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/24_tabuara.txt",
+  "step1_run": "eval/runs/20261224T003423Z_24_tabuara_step1.json"
+}

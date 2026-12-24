@@ -1,0 +1,289 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11887,
+    "output_tokens": 3255
+  },
+  "latency_s": 20.47,
+  "calls": 3,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q1: answer_format cleaned"
+  ],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does WordPress expose its data today, and what version and licence does it use? Can it run in the cloud?",
+        "missing_info": "R10",
+        "why_it_matters": "It affects the migration strategy and compatibility with cloud services.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "WordPress exposes data through its API, and it should be a version compatible with cloud hosting.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned using WordPress with WooCommerce but did not specify how it exposes data, its version, licence, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the current data volume of your customer accounts, and how much storage does your media library require?",
+        "missing_info": "R5",
+        "why_it_matters": "It affects storage requirements and migration planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "The data volume for 25,000 customer accounts and the media library is significant but within typical e-commerce ranges.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned 25,000 customer accounts but did not specify the data volume or storage requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero? And how many hours would it take to recover the system after a failure?",
+        "missing_info": "R8",
+        "why_it_matters": "It decides between a simple backup and a more complex high-availability design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "An RPO of 1 hour and an RTO of 4 hours would be reasonable for an e-commerce site.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivability of downtime but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a specific target for page load time on mobile devices during peak times?",
+        "missing_info": "R7, R15",
+        "why_it_matters": "It affects the choice of technologies and optimizations needed to meet the target.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load time on mobile devices during peak times would be a good goal.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned faster than today but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How many products do you currently have in your catalog, and what is the approximate size of your media library in gigabytes?",
+        "missing_info": "Number of products and size of media library",
+        "why_it_matters": "It affects storage and bandwidth requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products, GB"
+        },
+        "assumption": "An assumption of 1,000 products and a 100 GB media library would be a reasonable starting point.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for this information but it was not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times?",
+        "missing_info": "R13",
+        "why_it_matters": "It affects the capacity planning for the delivery system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "An assumption of 50 orders per slot would be a reasonable estimate for peak times.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for this information but it was not provided in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero? And how many hours would it take to recover the system after a failure?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "It decides between a simple backup and a more complex high-availability design.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned survivability of downtime but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a specific target for page load time on mobile devices during peak times?",
+        "missing_info": "Concrete page speed target",
+        "why_it_matters": "It affects the choice of technologies and optimizations needed to meet the target.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "2 seconds page load time",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned faster than today but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many products do you currently have in your catalog, and what is the approximate size of your media library in gigabytes?",
+        "missing_info": "Number of products and size of media library",
+        "why_it_matters": "It affects storage and bandwidth requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products, GB"
+        },
+        "assumption": "1,000 products and 100 GB media library",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for this information but it was not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times?",
+        "missing_info": "Orders per slot at peak",
+        "why_it_matters": "It affects the capacity planning for the delivery system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "50 orders per slot",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for this information but it was not provided in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json"
+}

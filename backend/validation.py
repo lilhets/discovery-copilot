@@ -71,3 +71,24 @@ def validate_questions(data, lines, requirement_ids):
             if line_id not in lines:
                 errors.append(f"{q['id']}: {line_id} does not exist in the transcript")
     return errors
+
+
+def validate_deployment(data, requirement_ids, question_ids):
+    """Step 3 checks: JSON schema, known requirement and question IDs."""
+    schema = json.loads((SCHEMAS_DIR / "deployment.schema.json").read_text())
+    validator = Draft202012Validator(schema, registry=_registry())
+    errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
+    if errors:
+        return errors
+    d = data["deployment"]
+    for n, driver in enumerate(d["drivers"], 1):
+        for rid in driver["requirement_ids"]:
+            if rid not in requirement_ids:
+                errors.append(f"driver {n}: requirement {rid} does not exist")
+    cited_q = list(d["blocking_question_ids"]) + [q for a in d["assumptions"] for q in a["question_ids"]]
+    for qid in cited_q:
+        if qid not in question_ids:
+            errors.append(f"question {qid} does not exist")
+    if d["status"] == "needs_clarification" and not d["blocking_question_ids"] and not d.get("location_conflicts"):
+        errors.append("status is needs_clarification but no blocking question or location conflict is listed")
+    return errors

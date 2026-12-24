@@ -1,0 +1,113 @@
+Scenario 19: Drevita Parts, spare parts distribution for farm machinery, Poland
+Call: first discovery call, 55 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Marcin (Head of IT, Drevita Parts)
+  - Kinga (Sales Director, Drevita Parts)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you for the time. Could you first describe the company in a few words?
+
+[Kinga] We sell spare parts for tractors and harvesters. Belts, filters, bearings, 180,000 references. Our customers are 2,600 repair shops and dealers, in Poland mainly, also Lithuania and Slovakia. When a harvester stops in July, the farmer wants the part tomorrow morning. That is our whole business.
+
+[Presales] And the project?
+
+[Kinga] The ordering portal. It is ugly, it is slow, and in July it falls down. Last summer it was down on two Mondays, my team took orders by phone until ten in the evening. I lost at least one big dealer because of that.
+
+[Marcin] I confirm, sadly. The portal is a PHP application from 2013, on one server here in Poznań. In winter it sleeps. In the harvest it receives maybe twelve times more visits.
+
+[Presales] So you want to rebuild it?
+
+[Marcin] Rebuild, yes. New portal, with a search that understands wrong part numbers, and with prices per customer. And a second piece, a forecast of the demand, so we order the right belts before the season. These two things are the project.
+
+[Presales] What does the forecast need as data?
+
+[Marcin] Nine years of orders, the weather, and the crop areas, which are public. We made a small test with a student, on his laptop, and it was already better than our buyers. Don't tell the buyers.
+
+[Kinga] The buyers know.
+
+[Presales] How does the warehouse work, once an order is placed?
+
+[Marcin] We have an automatic warehouse in Poznań. Cranes, shuttles, 40,000 boxes. The orders go to the warehouse controller, and it moves the boxes.
+
+[Presales] Where does that controller run?
+
+[Marcin] In a cabinet beside the cranes. It must be there, it gives commands to the motors every few milliseconds, and the safety certificate is for exactly this cabinet, in this hall. If somebody moves it even to the next room the inspector has to come again.
+
+[Presales] Is it something you'd like us to look at?
+
+[Marcin] No, no. The manufacturer maintains it, we have a contract with them until 2031. It works very well, please nobody touch it. It gives a file with the stock, every five minutes, and it takes a file with the orders. That's all the portal needs to know about it.
+
+[Presales] And if the exchange is interrupted for an hour?
+
+[Marcin] Then the cranes finish the orders they have, and the portal shows a stock which is a little old. Not a drama. It happened when we changed the firewall.
+
+[Presales] What about the ERP?
+
+[Marcin] It's an old one, also in our server room. There is another project to replace it, with another supplier, it starts in 2028 perhaps. For you it's prices, customers and invoices, by an interface. I have already the interface, my colleague wrote it for the mobile scanners.
+
+[Presales] So it stays where it is and you give us access to the interface.
+
+[Marcin] Exactly.
+
+[Presales] Where do you see the new portal and the forecast running?
+
+[Marcin] I don't want a second summer like this one. I can't buy twelve servers for July and look at them in January. So something that grows and shrinks and that I don't have to repair on Sunday. We have a small account already, for the website of the company, with the product photos. I liked that.
+
+[Kinga] Our owner asked if it was safe to have the prices of customers outside. Because each dealer has his discount, and if a competitor sees this list, it's very bad for us.
+
+[Presales] And what was the answer?
+
+[Marcin] He spoke with our lawyer and with the insurance, and he agreed, on condition that the data is encrypted and that we know who opened the price list. It's in the document I'll send you. He signed it in November.
+
+[Presales] Good. Any constraint on the country?
+
+[Marcin] European Union. There are names and phone numbers of people in the repair shops, so GDPR, the normal thing.
+
+[Presales] How do the repair shops log in?
+
+[Kinga] Email and password, and they lose it all the time. Some shops have one account for eight people. I would like that each person has his own, because sometimes nobody knows who ordered the gearbox.
+
+[Presales] How expensive is a gearbox?
+
+[Kinga] 30,000 zloty. So we would like to know, yes.
+
+[Presales] What availability do you need?
+
+[Kinga] From June to September, always. From five in the morning, seven days. In February you can stop it for a day, I will not notice.
+
+[Presales] And how many users at the peak?
+
+[Marcin] Around 1,800 at the same time on a Monday morning in July, if I believe the logs. The database is small, 90 gigabytes. The pictures and the technical drawings are more, 600 gigabytes.
+
+[Presales] What about the team that will run it?
+
+[Marcin] We are five. Two developers, they know PHP and a bit of Python. I would prefer that they write code and don't administrate machines.
+
+[Presales] Would they build the portal, or do you expect a partner?
+
+[Marcin] Together. A partner for the start, and then my people take over. This is not decided, which partner. And I also don't know yet if we keep PHP.
+
+[Presales] That can wait. What is the deadline?
+
+[Kinga] The first of June. If it is the first of July, it's useless, we do it next year.
+
+[Presales] And the budget?
+
+[Marcin] For running it, around 15,000 zloty a month on average. More in summer, less in winter. For the construction Kinga has the number.
+
+[Kinga] Kinga has a number and will say it when she sees an offer.
+
+[Presales] (laughs) Fair enough. Other countries later?
+
+[Kinga] Romania, in two years maybe. So the portal must accept a new language and a new currency. But we don't start with that.
+
+[Presales] Fine. To move forward I'd need the logs from last July, an example of the stock file, the description of the ERP interface and the document from your owner.
+
+[Marcin] You will have the first three tomorrow. The document I must scan.
+
+[Kinga] And please, a search which finds the belt even if they type the letter O and not zero.
+
+[Presales] I've written that down in capitals. Thank you both.

@@ -1,0 +1,137 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10190,
+    "output_tokens": 1490
+  },
+  "latency_s": 7.92,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 3: L35 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment is required to meet the low-latency and offline requirements for the automatic safety stop, as well as the data residency requirements for technical drawings, machining programs, and sensor data. The automatic safety stop will run locally in each plant, while the rest of the system will be hosted in the cloud with data stored in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R7"
+          ],
+          "reason": "The automatic spindle stop must react in under 10 milliseconds and work without internet connectivity."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "Technical drawings and machining programs for defense customers must never leave the sites."
+        },
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "All other data must stay in France."
+        }
+      ],
+      "on_premises_parts": [
+        "automatic safety stop",
+        "technical drawings and machining programs"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Sensor data and other non-sensitive data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The legal position on sensor data allows it to be stored and processed in the cloud, with data residency in France.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The deployment model is driven by clear requirements for low-latency, offline capabilities, and data residency. However, the legal position on sensor data is still to be confirmed, which could impact the final deployment model."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "automatic safety stop",
+        "line": "L24",
+        "words": "A plant cannot depend on the internet to protect a machine.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "technical drawings and machining programs",
+        "line": "L32",
+        "words": "must never leave our sites",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Active Directory",
+        "line": "L36",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "SAP ERP",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "MES",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L34",
+        "rule": "sensor data must stay in France",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "technical drawings and machining programs must never leave the sites",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

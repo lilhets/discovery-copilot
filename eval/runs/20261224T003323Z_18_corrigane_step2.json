@@ -1,0 +1,381 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8432,
+    "output_tokens": 2709
+  },
+  "latency_s": 13.05,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can the current document system, CaseKeep, move to the cloud, or must it stay on-premises?",
+        "missing_info": "Cloud migration feasibility for CaseKeep",
+        "why_it_matters": "Determines whether a cloud-based solution is viable or if an on-premises solution is required.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "CaseKeep can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L19",
+          "L23"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current system's location and the firm's stance on data storage are unclear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the legal or contractual reason for keeping client files on-site, and does this apply to digital files as well?",
+        "missing_info": "Legal/contractual reason for on-site data storage",
+        "why_it_matters": "Determines whether a cloud region is acceptable or if on-premises storage is required.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Digital files can be stored in the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L19",
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's stance on digital file storage is unclear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the new system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the required backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L34",
+          "L35",
+          "L36"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's tolerance for data loss and recovery time is vague."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How will the new system integrate with Outlook and the billing package?",
+        "missing_info": "Integration details",
+        "why_it_matters": "Determines the technical approach for system integration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Integration via API or file transfer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific integration method is not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will operate and maintain the new system?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "Determines the support model and any additional costs.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Local IT company will operate and maintain the system.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L41",
+          "L42"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's IT support model is not clearly defined."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the version, license, and cloud compatibility of the current CaseKeep system?",
+        "missing_info": "CaseKeep version, license, and cloud compatibility",
+        "why_it_matters": "Determines if the current system can be upgraded or if a new system is needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "CaseKeep 2014 version with standard license, cloud compatibility unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "Version and license details are known, but cloud compatibility is not."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the current data volume and server sizing of the CaseKeep system?",
+        "missing_info": "Current data volume and server sizing",
+        "why_it_matters": "Determines the required resources for the new system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes of data, CPU, memory, storage"
+        },
+        "assumption": "Approximately 3 terabytes of data, server sizing unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data volume is known, but server sizing is not."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How do external users (clients) log in to the current system, and how will they log in to the new system?",
+        "missing_info": "External user login method",
+        "why_it_matters": "Determines the authentication method for external users.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Clients currently email documents, new system will have a portal.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Current method is known, but new method is assumed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What network links does the solution depend on, especially between the new building and any cloud services?",
+        "missing_info": "Network link dependencies",
+        "why_it_matters": "Ensures the solution can communicate effectively with all required systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "Network dependencies are not explicitly mentioned."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can the current document system, CaseKeep, move to the cloud, or must it stay on-premises?",
+        "missing_info": "Cloud migration feasibility for CaseKeep",
+        "why_it_matters": "Determines whether a cloud-based solution is viable or if an on-premises solution is required.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "CaseKeep can move to the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L19",
+          "L23"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current system's location and the firm's stance on data storage are unclear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the legal or contractual reason for keeping client files on-site, and does this apply to digital files as well?",
+        "missing_info": "Legal/contractual reason for on-site data storage",
+        "why_it_matters": "Determines whether a cloud region is acceptable or if on-premises storage is required.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Digital files can be stored in the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L19",
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's stance on digital file storage is unclear."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the new system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the required backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L34",
+          "L35",
+          "L36"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's tolerance for data loss and recovery time is vague."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How will the new system integrate with Outlook and the billing package?",
+        "missing_info": "Integration details",
+        "why_it_matters": "Determines the technical approach for system integration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Integration via API or file transfer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific integration method is not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will operate and maintain the new system?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "Determines the support model and any additional costs.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Local IT company will operate and maintain the system.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L41",
+          "L42"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The firm's IT support model is not clearly defined."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/18_corrigane.txt",
+  "step1_run": "eval/runs/20261224T003310Z_18_corrigane_step1.json"
+}

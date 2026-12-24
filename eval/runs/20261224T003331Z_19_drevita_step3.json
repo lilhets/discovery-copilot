@@ -1,0 +1,110 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10290,
+    "output_tokens": 1078
+  },
+  "latency_s": 7.43,
+  "calls": 3,
+  "checks": [
+    {
+      "system": "Warehouse controller",
+      "question": "Does the customer give a reaction time of a few milliseconds that this system must meet?",
+      "proven": true,
+      "reason": "the customer clearly states that the system gives commands every few milliseconds",
+      "latency_s": 0.69
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "deployment/drivers/0/requirement_ids/3: 'L14' does not match '^R[1-9][0-9]*$'"
+  ],
+  "retry_errors": [
+    "model is public_cloud but an on-site system has a reason that forces it to stay: the model should be hybrid, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "The new portal and demand forecast will be deployed in a public cloud to ensure scalability and reliability, with the warehouse controller remaining on-site due to low-latency requirements. Data will be encrypted and stored in an EU region to comply with GDPR and customer data security requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R15",
+            "R9",
+            "R10",
+            "L14"
+          ],
+          "reason": "The need for a scalable infrastructure (R15), GDPR compliance (R9), encrypted data storage (R10), and the low-latency requirement for the warehouse controller (L14) drive the choice for a hybrid deployment."
+        }
+      ],
+      "on_premises_parts": [
+        "Warehouse controller"
+      ],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To comply with GDPR and store data within the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The acceptable data loss (RPO) and recovery time (RTO) for the new portal are assumed to be 1 hour and 4 hours, respectively.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and preferences for scalability, security, GDPR compliance, and low-latency requirements support the choice of a hybrid deployment with the warehouse controller on-site and the rest in a public cloud in an EU region."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Warehouse controller",
+        "line": "L14",
+        "words": "It must be there, it gives commands to the motors every few milliseconds, and the safety certificate is for exactly this cabinet, in this hall. If somebody moves it even to the next room the inspector has to come again.",
+        "strength": "must",
+        "reason_type": "low_latency"
+      },
+      {
+        "system": "ERP",
+        "line": "L22",
+        "words": "Exactly.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L29",
+        "rule": "European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/19_drevita.txt",
+  "step2_run": "eval/runs/20261224T003323Z_19_drevita_step2.json"
+}

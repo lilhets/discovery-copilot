@@ -1,0 +1,370 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8473,
+    "output_tokens": 2633
+  },
+  "latency_s": 16.52,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero?",
+        "missing_info": "exact data loss acceptable",
+        "why_it_matters": "determines the backup and recovery strategy",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a vague 'few minutes' without a specific number"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the new customer on board?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "needed for accurate system sizing and performance testing",
+        "answer_format": {
+          "type": "number",
+          "unit": "users, transactions per second"
+        },
+        "assumption": "double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned an expectation to roughly double the load but did not provide specific numbers"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you share the specific requirements from the security questionnaire regarding backups and disaster recovery that need to be met?",
+        "missing_info": "specific backup and disaster recovery requirements",
+        "why_it_matters": "necessary to design a compliant backup and disaster recovery plan",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard industry practices for backups and disaster recovery",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned missing requirements but did not specify them"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the integrations with Stripe, Google Calendar, Outlook, and the SMS provider, how does each system expose its data (API, files, database access)?",
+        "missing_info": "data exposure methods for integrations",
+        "why_it_matters": "determines the integration approach and technology stack",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API-based integrations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned integrations but did not specify how data is exposed"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the legal or contractual reason for keeping all data within the European Union?",
+        "missing_info": "legal or contractual reason for data location",
+        "why_it_matters": "determines the choice of cloud region and compliance with data residency laws",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "general data protection regulations",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned the need to keep data in the EU but did not specify the reason"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the current version of the Node.js application and PostgreSQL database, and are they licensed in a way that allows running in the cloud?",
+        "missing_info": "version and license of Node.js and PostgreSQL for cloud compatibility",
+        "why_it_matters": "ensures the application and database can be migrated to the cloud without license issues",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard licenses that allow cloud deployment",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L28",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned the current setup but did not specify versions or licenses"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the current inventory and sizing of the virtual server in terms of CPU, memory, and storage?",
+        "missing_info": "inventory and sizing of the current virtual server",
+        "why_it_matters": "needed for accurate migration planning and resource allocation",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard virtual server configurations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L10",
+          "L12"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned the current setup but did not provide specific sizing details"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Are there any network links between sites, to an on-premises system, or to partners that the solution depends on?",
+        "missing_info": "network links dependencies",
+        "why_it_matters": "identifies potential network bottlenecks or dependencies",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "no specific network dependencies mentioned",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "the customer did not mention any specific network dependencies"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "How do small customers log in to the system?",
+        "missing_info": "login method for small customers",
+        "why_it_matters": "ensures all user types are accounted for in the authentication process",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "email and password for small customers",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned SSO for enterprise customers but did not specify the login method for small customers"
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many minutes of data could you lose at most: for example 5, 60, or close to zero?",
+        "missing_info": "exact data loss acceptable",
+        "why_it_matters": "determines the backup and recovery strategy",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned a vague 'few minutes' without a specific number"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the new customer on board?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "needed for accurate system sizing and performance testing",
+        "answer_format": {
+          "type": "number",
+          "unit": "users, transactions per second"
+        },
+        "assumption": "double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned an expectation to roughly double the load but did not provide specific numbers"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you share the specific requirements from the security questionnaire regarding backups and disaster recovery that need to be met?",
+        "missing_info": "specific backup and disaster recovery requirements",
+        "why_it_matters": "necessary to design a compliant backup and disaster recovery plan",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "standard industry practices for backups and disaster recovery",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned missing requirements but did not specify them"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "For the integrations with Stripe, Google Calendar, Outlook, and the SMS provider, how does each system expose its data (API, files, database access)?",
+        "missing_info": "data exposure methods for integrations",
+        "why_it_matters": "determines the integration approach and technology stack",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API-based integrations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "the customer mentioned integrations but did not specify how data is exposed"
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the legal or contractual reason for keeping all data within the European Union?",
+        "missing_info": "legal or contractual reason for data location",
+        "why_it_matters": "determines the choice of cloud region and compliance with data residency laws",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "general data protection regulations",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "the customer mentioned the need to keep data in the EU but did not specify the reason"
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

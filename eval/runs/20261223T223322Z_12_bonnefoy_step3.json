@@ -1,0 +1,95 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3367,
+    "output_tokens": 389
+  },
+  "latency_s": 3.11,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the workshop computer to operate without internet access and the requirement to keep kitchen designs off American servers, a hybrid deployment is recommended. The workshop computer will remain on-premises, while other systems and data will be moved to the cloud.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3",
+            "R6"
+          ],
+          "reason": "The workshop computer must work offline (R3) and kitchen designs must not be hosted on an American server (R6)."
+        }
+      ],
+      "on_premises_parts": [
+        "workshop computer"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with the requirement to keep kitchen designs off American servers."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "EU-based cloud regions are acceptable for hosting data.",
+          "question_ids": [
+            "Q4"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on clear requirements for offline operation and data residency, but the exact cloud regions for data hosting need confirmation."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L23"
+          ],
+          "explanation": "Kitchen designs should not be hosted on an American server.",
+          "question_ids": [
+            "Q4"
+          ]
+        }
+      ],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "workshop computer",
+        "line": "L13",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "Kitchen designs should not be hosted on an American server.",
+        "rule_type": "unclear",
+        "question_ids": [
+          "Q4"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step2_run": "eval/runs/20261213T143848Z_12_bonnefoy_step2.json"
+}

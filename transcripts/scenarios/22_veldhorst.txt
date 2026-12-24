@@ -1,0 +1,109 @@
+Scenario 22: Veldhorst Pensioen, pension administration, Netherlands
+Call: first discovery call, 55 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Marloes (Programme Manager, Veldhorst Pensioen)
+  - Ruben (Lead Architect, Veldhorst Pensioen)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Hi Marloes, hi Ruben. I have your two-page brief in front of me, thanks for that. Could you tell the story behind it?
+
+[Marloes] Sure. We administer the pension of about 410,000 people, mostly from the building trades. Painters, plasterers, roofers. We're a foundation, so no shareholders, but a board of trustees with employers and unions. The pension rules in the Netherlands are changing completely, and everyone will ask us the same question at the same time: what does it mean for me?
+
+[Presales] And today they ask it how?
+
+[Marloes] By phone. We have 60 people on the phones. In a normal week it's 5,000 calls. When we sent the first letter about the reform it was 23,000. People waited fifty minutes. It was in the newspaper.
+
+[Presales] So the project is a new way to answer.
+
+[Marloes] A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member.
+
+[Presales] What exists already?
+
+[Ruben] A portal from 2015 that shows a PDF once a year. We'll throw it away. The calculation engine is a different matter, it's a package, it was renewed two years ago, it has a good API, it's outside this programme. We ask it a question and we get a number.
+
+[Presales] Where does the engine run?
+
+[Ruben] In Amersfoort, in our building. We have two rooms there, reasonably modern. But again, not our topic today.
+
+[Presales] How do you imagine the new part technically?
+
+[Ruben] My drawing has managed containers, a managed Postgres, a queue, a bit of serverless for the documents. My team did a proof of concept in the spring with invented members, on Azure, and later the same on AWS. Both worked. The load test with 30,000 people at once was impressive, and it cost us 80 euros.
+
+[Presales] So the team has some experience.
+
+[Ruben] Eight developers, .NET and TypeScript. Three of them are certified now. They're enthusiastic, maybe a bit too much.
+
+[Presales] What sort of information is on the page?
+
+[Marloes] Salary history, the partner, children, divorce, incapacity for work. And the citizen service number. So sensitive, yes. Members log in with the national digital identity, that's an obligation for us.
+
+[Presales] And what are the rules for the hosting?
+
+[Marloes] Well. There's the European rule for the financial sector on IT risk, so register of suppliers, exit plan, tests. That's a lot of paper but we know how to do it, my colleague in risk has the templates ready.
+
+[Ruben] The exit plan is on my desk. Fine.
+
+[Marloes] And then there's the trustees. In November there was a discussion about American law, whether an authority over there could ask a provider for our members' data, even if it's stored here. One of the union trustees has made it his subject. So they've asked for an outside legal opinion, and until they've voted on it we don't sign with anybody.
+
+[Presales] What could come out of that vote?
+
+[Marloes] Anything, frankly. They can say go ahead with the big providers with our own keys. They can say only a Dutch or European company. Or they say it stays in Amersfoort, with the engine. All three were on the slide.
+
+[Ruben] I showed the slide. I have my favourite, you've guessed it, but I don't have a vote.
+
+[Presales] Is there a tendency?
+
+[Marloes] The employers' side is relaxed. The unions are split. The chair said to me, "Marloes, don't assume." So I'm not assuming.
+
+[Presales] When is it?
+
+[Marloes] The opinion comes in the middle of February, the board meets on the 11th of March.
+
+[Presales] All right. If they chose Amersfoort, would you have the capacity there?
+
+[Ruben] Not for 30,000 people at once. We'd buy equipment, and we'd do it in waves, by birth year or so. Possible. Less fun.
+
+[Presales] Let's continue with what's needed in any case. What volumes do you expect?
+
+[Marloes] The big letter goes out in October. We think 120,000 people will come in the first week, in the evenings mainly, after work and after dinner. A quarter of them have never logged in before.
+
+[Presales] And how long must a page take?
+
+[Ruben] Two seconds for the overview. The simulation can take five, the engine needs time. We'll need to protect the engine, it can't take 30,000 questions together. So a queue, or prepare the results in the night.
+
+[Presales] Good point. Which documents do people upload?
+
+[Marloes] Divorce agreements, mostly. Also birth certificates from abroad. Twelve thousand a year, and somebody reads each of them. If that could be faster, wonderful, but a person must decide.
+
+[Presales] Languages?
+
+[Marloes] Dutch and Polish, and English. Many of our plasterers are Polish. And simple language, please, we have members who don't read easily. The accessibility standard is mandatory for us.
+
+[Presales] What about availability?
+
+[Ruben] 99.8 is in the brief. At night we may do maintenance. For the week of the letter nothing may go wrong, obviously.
+
+[Presales] And the data retention?
+
+[Ruben] Pension data practically for life. For the uploaded documents we're still discussing, seven years probably.
+
+[Presales] What budget do you have?
+
+[Marloes] 2.8 million for the programme, over two years. Running costs, we've put 45,000 a month in the plan. Finance would like less. I have some margin, I won't tell you how much.
+
+[Presales] (laughs) I'll pretend I didn't hear. How do you select the supplier?
+
+[Marloes] Three companies, you're one of them. We'd like a first vision from you at the end of January. I know, it's before the vote. Everybody has the same difficulty.
+
+[Presales] Then I'll say what is the same in every case and what differs. Who should I talk to for the phone side?
+
+[Marloes] Our contact centre manager, Joke. She has recordings, and strong opinions.
+
+[Ruben] I'll send the API description of the engine and the load test report.
+
+[Presales] Thanks. Could you also send the slide you mentioned?
+
+[Ruben] Yes, that's public within the tender. You'll have it tonight.

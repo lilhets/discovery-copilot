@@ -1,0 +1,77 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3520,
+    "output_tokens": 330
+  },
+  "latency_s": 2.78,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The solution will be deployed in a public cloud, with data stored within the European Union to meet compliance requirements. The point-of-sale system and the SQL Server database will remain on-site as they are out of the project scope or only connected systems.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8"
+          ],
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "point-of-sale system",
+        "line": "L10",
+        "reason_type": "out_of_project"
+      },
+      {
+        "system": "SQL Server database",
+        "line": "L10",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L18",
+        "rule": "In the European Union",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step2_run": "eval/runs/20261213T143754Z_09_orsel_step2.json"
+}

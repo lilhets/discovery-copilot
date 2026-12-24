@@ -1,0 +1,6 @@
+{
+  "scenario": "20_bimara",
+  "transcript": "transcripts/scenarios/20_bimara.txt",
+  "expected_deployment": "public_cloud",
+  "notes": "The whole system leaves the office server: L11 \"Both. All of it. Policies, payments, claims, and the photos\". The regulator has already accepted external hosting (L21 \"No objection, with two conditions\") and nothing has to stay in the country: L23 \"what they check is the access and the contract, not the place\". The choice between two regions is open but changes neither the model nor the permission to host, so needs_clarification is wrong; the insurer's own systems only receive a monthly file, so hybrid is wrong."
+}

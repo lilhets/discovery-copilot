@@ -1,0 +1,395 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 15188,
+    "output_tokens": 4016
+  },
+  "latency_s": 17.68,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the system, or should we assume a default value for now?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the exact legal or contractual reason for any data that must stay on-site or in a specific country, to determine if a cloud region is acceptable?",
+        "missing_info": "Legal or contractual reason for data location",
+        "why_it_matters": "This will influence the choice of cloud region or on-site hosting.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Data can be stored in any compliant cloud region",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L24",
+          "L25",
+          "L26",
+          "L27",
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions concerns about data storage location but does not specify the exact reason."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the expected peak load, including any anticipated growth or new markets?",
+        "missing_info": "Peak load details and growth",
+        "why_it_matters": "This will help in sizing the system and ensuring it can handle future demands.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users, growth rate"
+        },
+        "assumption": "Peak load of 120,000 users with no growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R22"
+        ],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions an expected load but does not provide detailed growth projections."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you clarify the budget range for the project, including any flexibility or additional margin available?",
+        "missing_info": "Budget range and flexibility",
+        "why_it_matters": "This will influence the choice of technologies and solutions within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget of 2.8 million over two years with no additional margin",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a budget but does not specify any additional margin or flexibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the solution once it is deployed?",
+        "missing_info": "Operation responsibility",
+        "why_it_matters": "This will influence the design for maintainability and support.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Veldhorst Pensioen will operate the solution",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify who will operate the solution."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on the existing systems that the new solution must integrate with, including how they expose their data (API, files, database access, etc.)?",
+        "missing_info": "Details on existing systems and data exposure methods",
+        "why_it_matters": "This will help in designing the integration points and ensuring compatibility.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Integration with existing systems via API",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the calculation engine and its API but does not provide details on other existing systems."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify the inventory and sizing of the existing systems that will be migrated or replaced, including CPU, memory, storage, and current data volume?",
+        "missing_info": "Inventory and sizing of existing systems",
+        "why_it_matters": "This will help in planning the migration and ensuring the new solution can handle the load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific inventory or sizing provided",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L8",
+          "L10",
+          "L29"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the calculation engine but does not provide detailed inventory or sizing information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you identify the network links the solution depends on, including those between sites, to on-premises systems, or to partners?",
+        "missing_info": "Network links dependencies",
+        "why_it_matters": "This will help in ensuring the solution can communicate effectively across different locations and systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific network links identified",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not mention specific network links."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you specify the types of users, including external ones (partners, referring professionals, distributors), and how they will log in?",
+        "missing_info": "Types of users and login methods",
+        "why_it_matters": "This will help in designing the authentication and authorization mechanisms.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Users will log in using the national digital identity",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R17",
+          "R24"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions users logging in with the national digital identity but does not specify other types of users."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "Can you clarify the target number of users for the system, including any specific scope it applies to?",
+        "missing_info": "Target number of users and scope",
+        "why_it_matters": "This will help in ensuring the solution can scale to meet user demands.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Target of 120,000 users in the first week",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R22"
+        ],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions an expected load but does not provide a clear target number of users."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the system, or should we assume a default value for now?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the exact legal or contractual reason for any data that must stay on-site or in a specific country, to determine if a cloud region is acceptable?",
+        "missing_info": "Legal or contractual reason for data location",
+        "why_it_matters": "This will influence the choice of cloud region or on-site hosting.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Data can be stored in any compliant cloud region",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L24",
+          "L25",
+          "L26",
+          "L27",
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions concerns about data storage location but does not specify the exact reason."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on the expected peak load, including any anticipated growth or new markets?",
+        "missing_info": "Peak load details and growth",
+        "why_it_matters": "This will help in sizing the system and ensuring it can handle future demands.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users, growth rate"
+        },
+        "assumption": "Peak load of 120,000 users with no growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R22"
+        ],
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions an expected load but does not provide detailed growth projections."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you clarify the budget range for the project, including any flexibility or additional margin available?",
+        "missing_info": "Budget range and flexibility",
+        "why_it_matters": "This will influence the choice of technologies and solutions within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget of 2.8 million over two years with no additional margin",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a budget but does not specify any additional margin or flexibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the solution once it is deployed?",
+        "missing_info": "Operation responsibility",
+        "why_it_matters": "This will influence the design for maintainability and support.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Veldhorst Pensioen will operate the solution",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify who will operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/22_veldhorst.txt",
+  "step1_run": "eval/runs/20261224T003348Z_22_veldhorst_step1.json"
+}

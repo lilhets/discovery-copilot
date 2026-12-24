@@ -1,0 +1,93 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9857,
+    "output_tokens": 830
+  },
+  "latency_s": 11.44,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer",
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment model is recommended to centralize data management and reporting, while ensuring data compliance with the requirement to stay in Europe. The warehouse stock management system will be designed to handle bad or missing network connections, allowing volunteers to manage stock using their own phones even in offline conditions.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The system must handle bad or missing network connections in warehouses."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "The system must comply with GDPR and the federation's data charter, ensuring data stays in Europe."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "data must stay in Europe"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming the federation's data charter requires data to stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the need for centralized data management and compliance with data location requirements, but some assumptions about data access controls are still to be confirmed."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "warehouse stock management",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "strength": "wish",
+        "reason_type": "offline_app"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

@@ -1,0 +1,80 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8073,
+    "output_tokens": 682
+  },
+  "latency_s": 5.99,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: words must be copied from L6 and say that it must stay. If no customer line says so, use connected_only, out_of_project or leaving"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the PACS to remain on-site for offline operation and the requirement for HDS certification and data residency in France, a hybrid deployment model is recommended. The PACS will stay on-site, while the patient portal will be hosted in a certified HDS environment in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R11"
+          ],
+          "reason": "The need for HDS certification, data residency in France, and the PACS to remain on-site for offline operation."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data residency requirement in France."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for data residency, certification, and offline operation of the PACS."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PACS",
+        "line": "L22",
+        "words": "the clinics themselves must keep working even if the internet is down",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "Hosting must be HDS certified and in France",
+        "rule_type": "certification",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

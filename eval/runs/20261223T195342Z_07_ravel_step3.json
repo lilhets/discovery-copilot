@@ -1,0 +1,86 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8306,
+    "output_tokens": 746
+  },
+  "latency_s": 6.66,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The project will migrate to a public cloud, with data stored in an EU region to meet compliance requirements. The migration will include SAP ECC 6.0, Oracle database, two Active Directory domains, file servers, and SQL Server databases, aiming to minimize changes and leverage existing Microsoft licenses.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "An AWS EU region is acceptable for storing data in the European Union.",
+          "question_ids": []
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer clearly stated the need to move to the cloud and specified requirements for the migration, including data location in the EU."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L31"
+          ],
+          "explanation": "The customer states data must be in the EU but does not clarify if an AWS EU region is acceptable.",
+          "question_ids": []
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Plants' own industrial systems",
+        "line": "L27",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "unclear_rule",
+        "lines": [
+          "L31"
+        ],
+        "explanation": "The customer states data must be in the EU but does not clarify if an AWS EU region is acceptable.",
+        "question_ids": []
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}
