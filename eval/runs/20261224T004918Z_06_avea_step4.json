@@ -1,0 +1,633 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v3",
+  "config": {
+    "plan_version": "step4_plan.v3",
+    "prompt_version": "step4_architecture.v3",
+    "verify_version": "step4_verify.v1",
+    "passages": 8,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13165,
+    "output_tokens": 3983
+  },
+  "latency_s": 21.0,
+  "calls": 4,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [
+    "component 1: AWS Elastic Beanstalk is not in the catalogue"
+  ],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Portal Application",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R10",
+          "R11",
+          "R13",
+          "R15"
+        ],
+        "query": "run a web application with auto-scaling"
+      },
+      {
+        "name": "Patient Data Storage",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "query": "host a relational database with encryption at rest and audit logging"
+      },
+      {
+        "name": "Exam Images Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R3",
+          "R6",
+          "R12"
+        ],
+        "query": "store and serve large binary objects with long-term retention"
+      },
+      {
+        "name": "User Authentication",
+        "service": "Amazon Cognito",
+        "location": "aws",
+        "requirement_ids": [
+          "R7",
+          "R10"
+        ],
+        "query": "multi-factor authentication for web application users"
+      },
+      {
+        "name": "Access Logging",
+        "service": "AWS CloudTrail",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "log management and retention for six months"
+      },
+      {
+        "name": "Data Backup",
+        "service": "AWS Backup",
+        "location": "aws",
+        "requirement_ids": [
+          "R6",
+          "R12"
+        ],
+        "query": "automated backup of RDS and S3 data"
+      },
+      {
+        "name": "Online Booking Integration",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "integrate with existing online booking provider"
+      },
+      {
+        "name": "Patient Record API Integration",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R5"
+        ],
+        "query": "read data from patient record software via API"
+      },
+      {
+        "name": "PACS Integration",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R3",
+          "R11"
+        ],
+        "query": "integrate with on-premises PACS for exam images"
+      },
+      {
+        "name": "DDoS Protection",
+        "service": "AWS Shield",
+        "location": "aws",
+        "requirement_ids": [
+          "R11",
+          "R13"
+        ],
+        "query": "protect web application from DDoS attacks"
+      },
+      {
+        "name": "Web Application Firewall",
+        "service": "AWS WAF",
+        "location": "aws",
+        "requirement_ids": [
+          "R11",
+          "R13"
+        ],
+        "query": "protect web application from common web exploits"
+      },
+      {
+        "name": "Monitoring and Alerting",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R11",
+          "R13"
+        ],
+        "query": "monitor web application performance and set alarms"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D1221",
+    "D1197",
+    "D1155",
+    "D1196",
+    "D1158",
+    "D1131",
+    "D1149",
+    "D1157",
+    "D2517",
+    "D2518",
+    "D2520",
+    "D2560",
+    "D2519",
+    "D2531",
+    "D2522",
+    "D2525",
+    "D3035",
+    "D3027",
+    "D3131",
+    "D3048",
+    "D3001",
+    "D3040",
+    "D3045",
+    "D3003",
+    "D741",
+    "D710",
+    "D715",
+    "D737",
+    "D730",
+    "D740",
+    "D686",
+    "D702",
+    "D591",
+    "D603",
+    "D604",
+    "D581",
+    "D589",
+    "D579",
+    "D585",
+    "D566",
+    "D314",
+    "D319",
+    "D287",
+    "D305",
+    "D304",
+    "D243",
+    "D285",
+    "D310",
+    "D3271",
+    "D3275",
+    "D3267",
+    "D3272",
+    "D3288",
+    "D3290",
+    "D3301",
+    "D3289",
+    "D3807",
+    "D3780",
+    "D3810",
+    "D3796",
+    "D3777",
+    "D3812",
+    "D3799",
+    "D3790",
+    "D630",
+    "D615",
+    "D632",
+    "D622",
+    "D648",
+    "D662",
+    "D651",
+    "D624"
+  ],
+  "citations": {
+    "cited": 18,
+    "proven": 13,
+    "rejected": [
+      {
+        "n": 2,
+        "service": "Amazon EC2",
+        "purpose": "Run a web application with auto-scaling to handle patient bookings, appointment changes, and user authentication.",
+        "sentence": "Automatically distribute incoming application traffic across multiple instances."
+      },
+      {
+        "n": 4,
+        "service": "Amazon RDS",
+        "purpose": "Host a relational database with encryption at rest and audit logging to store patient data securely.",
+        "sentence": "You can use database engines that you are already familiar with: IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, and PostgreSQL."
+      },
+      {
+        "n": 9,
+        "service": "AWS CloudTrail",
+        "purpose": "Log management and retention for six months to track every access to patient data.",
+        "sentence": "You can import any existing CloudTrail logs from your S3 buckets into an existing or new event data store."
+      },
+      {
+        "n": 10,
+        "service": "AWS CloudTrail",
+        "purpose": "Log management and retention for six months to track every access to patient data.",
+        "sentence": "You can also use your own third-party solutions or solutions such as Amazon Athena to search and analyze your CloudTrail logs."
+      },
+      {
+        "n": 14,
+        "service": "AWS Shield",
+        "purpose": "Protect the web application from DDoS attacks to ensure availability.",
+        "sentence": "A DDoS attack is an attack in which multiple compromised systems try to flood a target with traffic."
+      }
+    ]
+  },
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "Portal Application",
+          "service": "Amazon EC2",
+          "location": "aws",
+          "purpose": "Run a web application with auto-scaling to handle patient bookings, appointment changes, and user authentication.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R10",
+            "R11",
+            "R13",
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1131",
+              "quote": "Amazon Elastic Compute Cloud (Amazon EC2) provides on-demand, scalable computing capacity in the Amazon Web Services (AWS) Cloud.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "EC2 is chosen for its scalability and cost-effectiveness, but other services like Lambda could also be considered."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "Patient Data Storage",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Host a relational database with encryption at rest and audit logging to store patient data securely.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2517",
+              "quote": "Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "RDS is chosen for its managed database services, but other managed database services could also be considered."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Exam Images Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Store and serve large binary objects with long-term retention for exam images.",
+          "requirement_ids": [
+            "R3",
+            "R6",
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3035",
+              "quote": "When you set a retention period on a bucket, you specify a duration, in either days or years, for how long to protect every object version placed in the bucket.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+            },
+            {
+              "passage_id": "D3131",
+              "quote": "For example, you might archive digital media, financial, and healthcare records, raw genomics sequence data, long-term database backups, and data that must be retained for regulatory compliance.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "S3 is chosen for its scalability and long-term retention capabilities, but other storage services could also be considered."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "User Authentication",
+          "service": "Amazon Cognito",
+          "location": "aws",
+          "purpose": "Provide multi-factor authentication for web application users.",
+          "requirement_ids": [
+            "R7",
+            "R10"
+          ],
+          "citations": [
+            {
+              "passage_id": "D741",
+              "quote": "Set up multi-factor authentication (MFA) for your users.",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            },
+            {
+              "passage_id": "D710",
+              "quote": "User pools are a user directory with both self-service and administrator-driven user creation, management, and authentication.",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Cognito is directly required for multi-factor authentication."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Access Logging",
+          "service": "AWS CloudTrail",
+          "location": "aws",
+          "purpose": "Log management and retention for six months to track every access to patient data.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Data Backup",
+          "service": "AWS Backup",
+          "location": "aws",
+          "purpose": "Automated backup of RDS and S3 data to ensure data durability and recovery.",
+          "requirement_ids": [
+            "R6",
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D314",
+              "quote": "In some cases, AWS Backup uses the same underlying backup infrastructure as the native service (for example, Amazon RDS continuous backups).",
+              "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+            },
+            {
+              "passage_id": "D287",
+              "quote": "Incremental backups enable you to benefit from the data protection of frequent backups while minimizing storage costs.",
+              "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Backup is chosen for its automated backup capabilities, but other backup services could also be considered."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Online Booking Integration",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrate with the existing online booking provider to allow patients to book and change appointments.",
+          "requirement_ids": [
+            "R4"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by the integration requirement."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Patient Record API Integration",
+          "service": null,
+          "location": "external",
+          "purpose": "Read prescriptions and results from the patient record software via its API.",
+          "requirement_ids": [
+            "R5"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by the integration requirement."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "PACS Integration",
+          "service": null,
+          "location": "on_premises",
+          "purpose": "Integrate with on-premises PACS for exam images to ensure offline access.",
+          "requirement_ids": [
+            "R3",
+            "R11"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by the integration and availability requirements."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "DDoS Protection",
+          "service": "AWS Shield",
+          "location": "aws",
+          "purpose": "Protect the web application from DDoS attacks to ensure availability.",
+          "requirement_ids": [
+            "R11",
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3272",
+              "quote": "When you build your application on AWS, you receive automatic protection by AWS against common volumetric DDoS attack vectors, like UDP reflection attacks and TCP SYN floods.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Shield is chosen for its DDoS protection capabilities, but other security services could also be considered."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Web Application Firewall",
+          "service": "AWS WAF",
+          "location": "aws",
+          "purpose": "Protect the web application from common web exploits to enhance security.",
+          "requirement_ids": [
+            "R11",
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3807",
+              "quote": "AWS WAF is a web application firewall that lets you monitor the HTTP(S) requests that are forwarded to your protected web application resources.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+            },
+            {
+              "passage_id": "D3780",
+              "quote": "AWS WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests that are forwarded to your protected web application resources.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "WAF is chosen for its web application firewall capabilities, but other security services could also be considered."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "Monitoring and Alerting",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Monitor web application performance and set alarms to ensure operational visibility.",
+          "requirement_ids": [
+            "R11",
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D630",
+              "quote": "You can set up alarms that continuously monitor CloudWatch metrics against user-defined thresholds.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            },
+            {
+              "passage_id": "D615",
+              "quote": "Amazon CloudWatch monitors your Amazon Web Services (AWS) resources and the applications you run on AWS in real time, and offers many tools to give you system-wide observability of your application performance, operational health, and resource utilization.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "CloudWatch is chosen for its monitoring and alerting capabilities, but other monitoring services could also be considered."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "label": "data storage"
+        },
+        {
+          "from": "C1",
+          "to": "C3",
+          "label": "image storage"
+        },
+        {
+          "from": "C1",
+          "to": "C4",
+          "label": "user authentication"
+        },
+        {
+          "from": "C1",
+          "to": "C5",
+          "label": "access logging"
+        },
+        {
+          "from": "C1",
+          "to": "C6",
+          "label": "data backup"
+        },
+        {
+          "from": "C1",
+          "to": "C7",
+          "label": "booking integration"
+        },
+        {
+          "from": "C1",
+          "to": "C8",
+          "label": "record integration"
+        },
+        {
+          "from": "C1",
+          "to": "C9",
+          "label": "PACS integration"
+        },
+        {
+          "from": "C1",
+          "to": "C10",
+          "label": "DDoS protection"
+        },
+        {
+          "from": "C1",
+          "to": "C11",
+          "label": "web security"
+        },
+        {
+          "from": "C1",
+          "to": "C12",
+          "label": "monitoring"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R14",
+          "reason": "The timeline requirement is not directly addressed by any component."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Retention period different from 20 years",
+          "change": "Adjust the retention period in Amazon S3 for exam images."
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Adjust the backup strategy in AWS Backup to meet the new RPO and RTO."
+        },
+        {
+          "question_ids": [
+            "Q6"
+          ],
+          "if_answer": "PACS cannot run in the cloud",
+          "change": "Re-evaluate the PACS integration strategy to ensure it meets the availability and integration requirements."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"Portal Application<br/>Amazon EC2\"]\n    C2[\"Patient Data Storage<br/>Amazon RDS\"]\n    C3[\"Exam Images Storage<br/>Amazon S3\"]\n    C4[\"User Authentication<br/>Amazon Cognito\"]\n    C5[\"Access Logging<br/>AWS CloudTrail\"]\n    C6[\"Data Backup<br/>AWS Backup\"]\n    C10[\"DDoS Protection<br/>AWS Shield\"]\n    C11[\"Web Application Firewall<br/>AWS WAF\"]\n    C12[\"Monitoring and Alerting<br/>Amazon CloudWatch\"]\n  end\n  subgraph on_premises[\"Customer site\"]\n    C9[\"PACS Integration\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C7[\"Online Booking Integration\"]\n    C8[\"Patient Record API Integration\"]\n  end\n  C1 -->|\"data storage\"| C2\n  C1 -->|\"image storage\"| C3\n  C1 -->|\"user authentication\"| C4\n  C1 -->|\"access logging\"| C5\n  C1 -->|\"data backup\"| C6\n  C1 -->|\"booking integration\"| C7\n  C1 -->|\"record integration\"| C8\n  C1 -->|\"PACS integration\"| C9\n  C1 -->|\"DDoS protection\"| C10\n  C1 -->|\"web security\"| C11\n  C1 -->|\"monitoring\"| C12"
+    }
+  },
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step3_run": "eval/runs/20261224T003743Z_06_avea_step3.json"
+}

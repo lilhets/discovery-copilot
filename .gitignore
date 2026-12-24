@@ -13,3 +13,6 @@ node_modules/
 
 # macOS
 .DS_Store
+
+# AWS documentation text, rebuilt with corpus/fetch.py
+corpus/passages.jsonl

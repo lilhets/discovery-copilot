@@ -25,3 +25,23 @@ Strict = right model, right status and valid output.
 Limits: 8 exam cases, synthetic transcripts, one run. The exam and the stress set are different, so 2/4 and 7/8 are not directly comparable. In the run without the `Type:` line, the requirements and questions given to step 3 still came from runs that had seen it.
 
 Known failure (19_drevita): a system outside the project, but with a real reason to stay on site, makes the project hybrid.
+
+## Step 4 results (first version, not frozen)
+
+`python eval/score_step4.py <run> ...` gives automatic checks only. They do not say if the design is good: there is no expected answer for step 4 yet.
+
+| Version | Set | Valid | Citations accepted by the check |
+| --- | --- | --- | --- |
+| plan v1, design v1 | dev | 5/8 | not checked |
+| plan v2, design v2 | dev | 6/8 | not checked |
+| plan v3, design v3, verify v1 | dev | 7/8 | 76/111 |
+| plan v3, design v3, verify v2 | 01_ludora and 05_kaplo only | 1/2 | 17/18 |
+
+The citation check was compared with 50 citations labelled by hand: verify v1 agrees on 36, verify v2 on 42. Verify v2 was written after seeing the errors of v1 on the same citations, so 42 is optimistic.
+
+Known problems, seen by reading the designs:
+
+- The plan changes from one run to the next, and can ignore the database engine the customer already uses.
+- 01_ludora is still invalid: "managed services" is read as a product.
+- 02_verdan: nothing runs the failure prediction. 07_ravel: Windows file servers are sent to Amazon EFS, which does not fit Windows.
+- Some options are wrong or useless ("add a component for budget tracking").

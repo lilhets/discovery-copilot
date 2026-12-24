@@ -1,0 +1,456 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v3",
+  "config": {
+    "plan_version": "step4_plan.v3",
+    "prompt_version": "step4_architecture.v3",
+    "verify_version": "step4_verify.v1",
+    "passages": 8,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10009,
+    "output_tokens": 2387
+  },
+  "latency_s": 13.5,
+  "calls": 3,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Amazon Cognito",
+        "service": "Amazon Cognito",
+        "location": "aws",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "support single sign-on with customers' identity providers"
+      },
+      {
+        "name": "Amazon API Gateway",
+        "service": "Amazon API Gateway",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "integrate with Stripe for billing, Google Calendar and Outlook for job synchronization, and an SMS provider for notifications to end customers"
+      },
+      {
+        "name": "Amazon RDS",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R6",
+          "R10",
+          "R15"
+        ],
+        "query": "isolate each large customer's data in a dedicated database upon request, ensure data is stored within the European Union"
+      },
+      {
+        "name": "Amazon S3",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R10",
+          "R16"
+        ],
+        "query": "store photo data, ensure data is stored within the European Union"
+      },
+      {
+        "name": "AWS Lambda",
+        "service": "AWS Lambda",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R12",
+          "R17"
+        ],
+        "query": "provide scheduling for companies, allow dispatchers to plan and technicians to receive jobs, generate reports, operate using managed services for automated deployments"
+      },
+      {
+        "name": "Amazon CloudFront",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "query": "handle approximately 6,000 daily users with peaks, scale to handle a doubling of the current user load, guarantee 99.9% availability"
+      },
+      {
+        "name": "AWS Backup",
+        "service": "AWS Backup",
+        "location": "aws",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "minimize data loss to a few minutes"
+      },
+      {
+        "name": "AWS WAF",
+        "service": "AWS WAF",
+        "location": "aws",
+        "requirement_ids": [],
+        "query": "protect web applications from common web exploits"
+      },
+      {
+        "name": "Amazon CloudWatch",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [],
+        "query": "monitor system performance and availability"
+      },
+      {
+        "name": "External Systems",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "integrate with Stripe, Google Calendar, Outlook, and an SMS provider"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D711",
+    "D722",
+    "D718",
+    "D692",
+    "D750",
+    "D698",
+    "D712",
+    "D687",
+    "D23",
+    "D7",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D2585",
+    "D2620",
+    "D2564",
+    "D2584",
+    "D2595",
+    "D2670",
+    "D2685",
+    "D2556",
+    "D2847",
+    "D2879",
+    "D2820",
+    "D2867",
+    "D2886",
+    "D2928",
+    "D2832",
+    "D2927",
+    "D2091",
+    "D2085",
+    "D2086",
+    "D2083",
+    "D2082",
+    "D2078",
+    "D2075",
+    "D2076",
+    "D510",
+    "D511",
+    "D505",
+    "D539",
+    "D509",
+    "D498",
+    "D507",
+    "D500",
+    "D319",
+    "D243",
+    "D285",
+    "D287",
+    "D309",
+    "D271",
+    "D304",
+    "D310",
+    "D3807",
+    "D3780",
+    "D3810",
+    "D3796",
+    "D3777",
+    "D3812",
+    "D3799",
+    "D3790",
+    "D662",
+    "D634",
+    "D615",
+    "D638",
+    "D632",
+    "D666",
+    "D664",
+    "D669"
+  ],
+  "citations": {
+    "cited": 7,
+    "proven": 1,
+    "rejected": [
+      {
+        "n": 2,
+        "service": "Amazon API Gateway",
+        "purpose": "Integrates with Stripe for billing, Google Calendar and Outlook for job synchronization, and an SMS provider for notifications to end customers.",
+        "sentence": "Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs at any scale."
+      },
+      {
+        "n": 3,
+        "service": "Amazon RDS",
+        "purpose": "Isolates each large customer's data in a dedicated database upon request and ensures data is stored within the European Union.",
+        "sentence": "Each data center location is called an AWS Region."
+      },
+      {
+        "n": 4,
+        "service": "Amazon S3",
+        "purpose": "Stores photo data and ensures data is stored within the European Union.",
+        "sentence": "Amazon S3 is an object storage service that stores data as objects, hierarchical data, or tabular data within buckets."
+      },
+      {
+        "n": 5,
+        "service": "AWS Lambda",
+        "purpose": "Provides scheduling for companies, allows dispatchers to plan and technicians to receive jobs, generates reports, and operates using managed services for automated deployments.",
+        "sentence": "Designed for workloads needing a dedicated compute environment for each individual user or job."
+      },
+      {
+        "n": 6,
+        "service": "Amazon CloudFront",
+        "purpose": "Handles approximately 6,000 daily users with peaks, scales to handle a doubling of the current user load, and guarantees 99.9% availability.",
+        "sentence": "Using the AWS network dramatically reduces the number of networks that your users' requests must pass through, which improves performance."
+      },
+      {
+        "n": 7,
+        "service": "AWS Backup",
+        "purpose": "Minimizes data loss to a few minutes to prevent the loss of technician reports.",
+        "sentence": "The first backup of an AWS resource backs up a full copy of your data."
+      }
+    ]
+  },
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "User Authentication",
+          "service": "Amazon Cognito",
+          "location": "aws",
+          "purpose": "Provides single sign-on with customers' identity providers, specifically Microsoft Entra ID for enterprise customers.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [
+            {
+              "passage_id": "D712",
+              "quote": "You can provide single sign-on (SSO) in your app for your organization's workforce identities in SAML 2.0 and OIDC IdPs with user pools.",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R7 and no open question affects this choice."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "API Gateway",
+          "service": "Amazon API Gateway",
+          "location": "aws",
+          "purpose": "Integrates with Stripe for billing, Google Calendar and Outlook for job synchronization, and an SMS provider for notifications to end customers.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Customer Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Isolates each large customer's data in a dedicated database upon request and ensures data is stored within the European Union.",
+          "requirement_ids": [
+            "R6",
+            "R10",
+            "R15"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Photo Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Stores photo data and ensures data is stored within the European Union.",
+          "requirement_ids": [
+            "R10",
+            "R16"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Business Logic",
+          "service": "AWS Lambda",
+          "location": "aws",
+          "purpose": "Provides scheduling for companies, allows dispatchers to plan and technicians to receive jobs, generates reports, and operates using managed services for automated deployments.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R12",
+            "R17"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Content Delivery",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Handles approximately 6,000 daily users with peaks, scales to handle a doubling of the current user load, and guarantees 99.9% availability.",
+          "requirement_ids": [
+            "R4",
+            "R5",
+            "R8"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Data Backup",
+          "service": "AWS Backup",
+          "location": "aws",
+          "purpose": "Minimizes data loss to a few minutes to prevent the loss of technician reports.",
+          "requirement_ids": [
+            "R9"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "External Integrations",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrates with Stripe, Google Calendar, Outlook, and an SMS provider.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R11 and no open question affects this choice."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C5",
+          "label": "Authenticate users"
+        },
+        {
+          "from": "C2",
+          "to": "C5",
+          "label": "API integration"
+        },
+        {
+          "from": "C3",
+          "to": "C5",
+          "label": "Data storage"
+        },
+        {
+          "from": "C4",
+          "to": "C5",
+          "label": "Photo storage"
+        },
+        {
+          "from": "C5",
+          "to": "C6",
+          "label": "Content delivery"
+        },
+        {
+          "from": "C5",
+          "to": "C7",
+          "label": "Data backup"
+        },
+        {
+          "from": "C8",
+          "to": "C2",
+          "label": "External API"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R13",
+          "reason": "The timeline requirement is not directly addressed by any component but is a project management constraint."
+        },
+        {
+          "requirement_id": "R14",
+          "reason": "The budget requirement is not directly addressed by any component but is a financial constraint."
+        },
+        {
+          "requirement_id": "R18",
+          "reason": "The budget requirement is not directly addressed by any component but is a financial constraint."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Adjust C7 configuration"
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Different peak load",
+          "change": "Adjust C6 and C5 scaling"
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "Photo storage must stay on-site",
+          "change": "Remove C4 and add on-premises photo storage"
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"User Authentication<br/>Amazon Cognito\"]\n    C2[\"API Gateway<br/>Amazon API Gateway\"]\n    C3[\"Customer Database<br/>Amazon RDS\"]\n    C4[\"Photo Storage<br/>Amazon S3\"]\n    C5[\"Business Logic<br/>AWS Lambda\"]\n    C6[\"Content Delivery<br/>Amazon CloudFront\"]\n    C7[\"Data Backup<br/>AWS Backup\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C8[\"External Integrations\"]\n  end\n  C1 -->|\"Authenticate users\"| C5\n  C2 -->|\"API integration\"| C5\n  C3 -->|\"Data storage\"| C5\n  C4 -->|\"Photo storage\"| C5\n  C5 -->|\"Content delivery\"| C6\n  C5 -->|\"Data backup\"| C7\n  C8 -->|\"External API\"| C2"
+    }
+  },
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step3_run": "eval/runs/20261224T003739Z_05_kaplo_step3.json"
+}

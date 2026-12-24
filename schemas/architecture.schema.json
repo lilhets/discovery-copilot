@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "architecture.schema.json",
+  "title": "Step 4 output: cited architecture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "architecture"
+  ],
+  "properties": {
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "components",
+        "connections",
+        "not_covered",
+        "options",
+        "diagram"
+      ],
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "service",
+              "location",
+              "purpose",
+              "requirement_ids",
+              "citations",
+              "confidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^C[1-9][0-9]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "service": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A name from corpus/sources.json, or null when it is not an AWS service."
+              },
+              "location": {
+                "enum": [
+                  "aws",
+                  "on_premises",
+                  "external"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirement_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/requirement_id"
+                }
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "passage_id",
+                    "quote",
+                    "url"
+                  ],
+                  "properties": {
+                    "passage_id": {
+                      "type": "string",
+                      "pattern": "^D[1-9][0-9]*$"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "confidence": {
+                "$ref": "common.schema.json#/$defs/confidence"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "label"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^C[1-9][0-9]*$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^C[1-9][0-9]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "not_covered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "reason"
+            ],
+            "properties": {
+              "requirement_id": {
+                "$ref": "common.schema.json#/$defs/requirement_id"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question_ids",
+              "if_answer",
+              "change"
+            ],
+            "properties": {
+              "question_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/question_id"
+                }
+              },
+              "if_answer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "diagram": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mermaid flowchart, built in code from components and connections."
+        }
+      }
+    }
+  }
+}

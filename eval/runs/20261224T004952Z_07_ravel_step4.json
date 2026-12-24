@@ -1,0 +1,710 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v3",
+  "config": {
+    "plan_version": "step4_plan.v3",
+    "prompt_version": "step4_architecture.v3",
+    "verify_version": "step4_verify.v1",
+    "passages": 8,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 21371,
+    "output_tokens": 6254
+  },
+  "latency_s": 41.89,
+  "calls": 4,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "C10: Amazon CloudWatch answers no requirement, remove it or link it"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "SAP ECC 6.0",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R4",
+          "R5",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19"
+        ],
+        "query": "run SAP ECC 6.0 with minimal changes, ensuring high availability and disaster recovery targets"
+      },
+      {
+        "name": "Oracle Database",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "migrate Oracle database to Amazon RDS"
+      },
+      {
+        "name": "SAP Database",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R15"
+        ],
+        "query": "host SAP database with approximately 4 terabytes in size"
+      },
+      {
+        "name": "File Servers",
+        "service": "Amazon EFS",
+        "location": "aws",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "store approximately 30 terabytes of data"
+      },
+      {
+        "name": "SQL Server Databases",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R10"
+        ],
+        "query": "migrate about fifteen SQL Server databases, most under 100 gigabytes"
+      },
+      {
+        "name": "Active Directory",
+        "service": "AWS Directory Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "host two Active Directory domains"
+      },
+      {
+        "name": "Data Encryption",
+        "service": "AWS Key Management Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "encrypt data at rest"
+      },
+      {
+        "name": "Multi-Factor Authentication",
+        "service": "AWS IAM Identity Center",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "enable multi-factor authentication for administrator access"
+      },
+      {
+        "name": "Audit Logs",
+        "service": "AWS CloudTrail",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "provide audit logs"
+      },
+      {
+        "name": "Monitoring",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [],
+        "query": "monitor the solution"
+      },
+      {
+        "name": "Warehouse Management System",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "exchange data with SAP"
+      },
+      {
+        "name": "EDI with Big Customers",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "exchange data with SAP"
+      },
+      {
+        "name": "Banks",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "exchange data with SAP"
+      },
+      {
+        "name": "Payroll Provider",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "exchange data with SAP"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D1196",
+    "D1228",
+    "D1179",
+    "D1197",
+    "D1200",
+    "D1229",
+    "D1221",
+    "D1195",
+    "D2522",
+    "D2519",
+    "D2517",
+    "D2520",
+    "D2620",
+    "D2525",
+    "D2543",
+    "D2518",
+    "D2542",
+    "D2566",
+    "D2569",
+    "D1370",
+    "D1368",
+    "D1371",
+    "D1369",
+    "D1383",
+    "D1378",
+    "D1372",
+    "D1374",
+    "D2689",
+    "D2531",
+    "D2685",
+    "D2671",
+    "D2682",
+    "D2533",
+    "D2691",
+    "D930",
+    "D954",
+    "D928",
+    "D943",
+    "D936",
+    "D940",
+    "D900",
+    "D939",
+    "D1956",
+    "D1953",
+    "D1957",
+    "D1958",
+    "D1954",
+    "D1955",
+    "D1959",
+    "D1960",
+    "D1847",
+    "D1832",
+    "D1851",
+    "D1833",
+    "D1848",
+    "D1831",
+    "D1843",
+    "D1841",
+    "D566",
+    "D603",
+    "D575",
+    "D604",
+    "D581",
+    "D591",
+    "D589",
+    "D587",
+    "D660",
+    "D669",
+    "D668",
+    "D617",
+    "D663",
+    "D620",
+    "D670",
+    "D616"
+  ],
+  "citations": {
+    "cited": 20,
+    "proven": 10,
+    "rejected": [
+      {
+        "n": 1,
+        "service": "Amazon EC2",
+        "purpose": "Run SAP ECC 6.0 with minimal changes, ensuring high availability and disaster recovery targets.",
+        "sentence": "Reserve compute capacity for your EC2 instances in a specific Availability Zone for any duration of time."
+      },
+      {
+        "n": 2,
+        "service": "Amazon EC2",
+        "purpose": "Run SAP ECC 6.0 with minimal changes, ensuring high availability and disaster recovery targets.",
+        "sentence": "We independently map Availability Zones to codes for each AWS account."
+      },
+      {
+        "n": 3,
+        "service": "Amazon RDS",
+        "purpose": "Migrate Oracle database to Amazon RDS.",
+        "sentence": "You can use database engines that you are already familiar with: IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, and PostgreSQL."
+      },
+      {
+        "n": 6,
+        "service": "Amazon RDS",
+        "purpose": "Host SAP database with approximately 4 terabytes in size.",
+        "sentence": "A DB instance class consists of both the DB instance class type and the size."
+      },
+      {
+        "n": 7,
+        "service": "Amazon EFS",
+        "purpose": "Store approximately 30 terabytes of data.",
+        "sentence": "Regional (Recommended) – Regional file systems (recommended) store data redundantly across multiple geographically separated Availability Zones within the same AWS Region."
+      },
+      {
+        "n": 9,
+        "service": "Amazon RDS",
+        "purpose": "Migrate about fifteen SQL Server databases, most under 100 gigabytes.",
+        "sentence": "You can use database engines that you are already familiar with: IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, and PostgreSQL."
+      },
+      {
+        "n": 12,
+        "service": "AWS Directory Service",
+        "purpose": "Host two Active Directory domains.",
+        "sentence": "Simple AD is a Microsoft Active Directory–compatible directory from AWS Directory Service that is powered by Samba 4."
+      },
+      {
+        "n": 14,
+        "service": "AWS Key Management Service",
+        "purpose": "Encrypt data at rest.",
+        "sentence": "The AWS KMS keys that you create in AWS KMS are protected by FIPS 140-3 Security Level 3 validated hardware security modules (HSM)."
+      },
+      {
+        "n": 15,
+        "service": "AWS IAM Identity Center",
+        "purpose": "Enable multi-factor authentication for administrator access.",
+        "sentence": "If you’re using federation with IAM for AWS account access, your users can continue to access AWS accounts in the same way they always have, and you can continue to use your existing workflows to manage that access."
+      },
+      {
+        "n": 16,
+        "service": "AWS IAM Identity Center",
+        "purpose": "Enable multi-factor authentication for administrator access.",
+        "sentence": "It's the only instance that enables you to manage access to AWS accounts and it is recommended for all production use of applications."
+      }
+    ]
+  },
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "SAP ECC 6.0",
+          "service": "Amazon EC2",
+          "location": "aws",
+          "purpose": "Run SAP ECC 6.0 with minimal changes, ensuring high availability and disaster recovery targets.",
+          "requirement_ids": [
+            "R2",
+            "R4",
+            "R5",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R19"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "Oracle Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Migrate Oracle database to Amazon RDS.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2517",
+              "quote": "Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon RDS supports Oracle Database, but the migration process and performance post-migration need to be validated."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "SAP Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Host SAP database with approximately 4 terabytes in size.",
+          "requirement_ids": [
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2517",
+              "quote": "Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon RDS can host large databases, but the specific configuration and performance need to be validated for a 4 TB SAP database."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "File Servers",
+          "service": "Amazon EFS",
+          "location": "aws",
+          "purpose": "Store approximately 30 terabytes of data.",
+          "requirement_ids": [
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1374",
+              "quote": "EFS file systems can grow to petabyte scale, drive high levels of throughput, and allow massively parallel access from compute instances to your data.",
+              "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon EFS can store large amounts of data, but the performance and cost need to be validated for 30 TB of data."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "SQL Server Databases",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Migrate about fifteen SQL Server databases, most under 100 gigabytes.",
+          "requirement_ids": [
+            "R10"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2517",
+              "quote": "Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon RDS supports SQL Server, but the migration process and performance post-migration need to be validated."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Active Directory",
+          "service": "AWS Directory Service",
+          "location": "aws",
+          "purpose": "Host two Active Directory domains.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D900",
+              "quote": "Also known as AWS Managed Microsoft AD, AWS Directory Service for Microsoft Active Directory is powered by an actual Microsoft Windows Server Active Directory (AD), managed by AWS in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "AWS Directory Service can host Active Directory domains, but the specific configuration and performance need to be validated."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Data Encryption",
+          "service": "AWS Key Management Service",
+          "location": "aws",
+          "purpose": "Encrypt data at rest.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1953",
+              "quote": "AWS Key Management Service (AWS KMS) is an AWS managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.",
+              "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS KMS is a direct requirement for encrypting data at rest."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Multi-Factor Authentication",
+          "service": "AWS IAM Identity Center",
+          "location": "aws",
+          "purpose": "Enable multi-factor authentication for administrator access.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Audit Logs",
+          "service": "AWS CloudTrail",
+          "location": "aws",
+          "purpose": "Provide audit logs.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D575",
+              "quote": "CloudTrail Lake – AWS CloudTrail Lake is a managed data lake for capturing, storing, accessing, and analyzing user and API activity on AWS for audit and security purposes.",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+            },
+            {
+              "passage_id": "D587",
+              "quote": "Trails – Trails capture a record of AWS activities, delivering and storing these events in an Amazon S3 bucket, with optional delivery to CloudWatch Logs and Amazon EventBridge.",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS CloudTrail is a direct requirement for providing audit logs."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "Monitoring",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Monitor the solution.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D660",
+              "quote": "These solutions provide focused guidance, including instructions for installing and configuring the CloudWatch agent, deploying pre-defined custom dashboards, and setting up related alarms.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            },
+            {
+              "passage_id": "D669",
+              "quote": "When you connect by using Direct Connect, you can use synthetic monitors in Network Synthetic Monitor to proactively monitor network connectivity by running synthetic tests between a VPC and on-premises endpoints.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon CloudWatch is a common choice for monitoring, but the specific configuration and performance need to be validated."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Warehouse Management System",
+          "service": null,
+          "location": "external",
+          "purpose": "Exchange data with SAP.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "The Warehouse Management System is an external system that needs to integrate with SAP."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "EDI with Big Customers",
+          "service": null,
+          "location": "external",
+          "purpose": "Exchange data with SAP.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "EDI with Big Customers is an external system that needs to integrate with SAP."
+          }
+        },
+        {
+          "id": "C13",
+          "name": "Banks",
+          "service": null,
+          "location": "external",
+          "purpose": "Exchange data with SAP.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Banks are external systems that need to integrate with SAP."
+          }
+        },
+        {
+          "id": "C14",
+          "name": "Payroll Provider",
+          "service": null,
+          "location": "external",
+          "purpose": "Exchange data with SAP.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "The Payroll Provider is an external system that needs to integrate with SAP."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C3",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C4",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C5",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C6",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C7",
+          "label": "data-encryption"
+        },
+        {
+          "from": "C1",
+          "to": "C8",
+          "label": "admin-access"
+        },
+        {
+          "from": "C1",
+          "to": "C9",
+          "label": "audit-logs"
+        },
+        {
+          "from": "C1",
+          "to": "C10",
+          "label": "monitoring"
+        },
+        {
+          "from": "C1",
+          "to": "C11",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C12",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C13",
+          "label": "data-exchange"
+        },
+        {
+          "from": "C1",
+          "to": "C14",
+          "label": "data-exchange"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R1",
+          "reason": "The migration timeline is a constraint but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R6",
+          "reason": "The response time requirement is a constraint but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R11",
+          "reason": "The budget constraint is a requirement but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R12",
+          "reason": "Data storage location is a constraint but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R14",
+          "reason": "The platform familiarity requirement is a constraint but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R20",
+          "reason": "The reuse of Microsoft Enterprise Agreements is a requirement but not directly addressed by a specific component."
+        },
+        {
+          "requirement_id": "R21",
+          "reason": "Email and industrial systems are out of scope and not addressed by any component."
+        },
+        {
+          "requirement_id": "R22",
+          "reason": "The training and platform familiarity for Olivier's team is a requirement but not directly addressed by a specific component."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Detailed list of SAP interfaces provided",
+          "change": "Update connections to include new interfaces"
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Current and acceptable response times provided",
+          "change": "Adjust network configuration and monitoring to ensure response times"
+        },
+        {
+          "question_ids": [
+            "Q3"
+          ],
+          "if_answer": "Allocated budget provided",
+          "change": "Review and adjust components to fit within the budget"
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"SAP ECC 6.0<br/>Amazon EC2\"]\n    C2[\"Oracle Database<br/>Amazon RDS\"]\n    C3[\"SAP Database<br/>Amazon RDS\"]\n    C4[\"File Servers<br/>Amazon EFS\"]\n    C5[\"SQL Server Databases<br/>Amazon RDS\"]\n    C6[\"Active Directory<br/>AWS Directory Service\"]\n    C7[\"Data Encryption<br/>AWS Key Management Service\"]\n    C8[\"Multi-Factor Authentication<br/>AWS IAM Identity Center\"]\n    C9[\"Audit Logs<br/>AWS CloudTrail\"]\n    C10[\"Monitoring<br/>Amazon CloudWatch\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C11[\"Warehouse Management System\"]\n    C12[\"EDI with Big Customers\"]\n    C13[\"Banks\"]\n    C14[\"Payroll Provider\"]\n  end\n  C1 -->|\"data-exchange\"| C2\n  C1 -->|\"data-exchange\"| C3\n  C1 -->|\"data-exchange\"| C4\n  C1 -->|\"data-exchange\"| C5\n  C1 -->|\"data-exchange\"| C6\n  C1 -->|\"data-encryption\"| C7\n  C1 -->|\"admin-access\"| C8\n  C1 -->|\"audit-logs\"| C9\n  C1 -->|\"monitoring\"| C10\n  C1 -->|\"data-exchange\"| C11\n  C1 -->|\"data-exchange\"| C12\n  C1 -->|\"data-exchange\"| C13\n  C1 -->|\"data-exchange\"| C14"
+    }
+  },
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step3_run": "eval/runs/20261224T003742Z_07_ravel_step3.json"
+}

@@ -1,0 +1,538 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v2",
+  "config": {
+    "plan_version": "step4_plan.v2",
+    "prompt_version": "step4_architecture.v2",
+    "passages": 5,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6572,
+    "output_tokens": 2711
+  },
+  "latency_s": 12.33,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "User Authentication and Management",
+        "service": "Amazon Cognito",
+        "location": "aws",
+        "requirement_ids": [
+          "R7",
+          "R10"
+        ],
+        "query": "Amazon Cognito two-factor authentication"
+      },
+      {
+        "name": "API Gateway",
+        "service": "Amazon API Gateway",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "query": "Amazon API Gateway integration with external services"
+      },
+      {
+        "name": "Database",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R9"
+        ],
+        "query": "Amazon RDS for storing patient and doctor data"
+      },
+      {
+        "name": "Object Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R3",
+          "R12"
+        ],
+        "query": "Amazon S3 for storing exam images and documents"
+      },
+      {
+        "name": "Logging and Monitoring",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon CloudWatch for logging and monitoring access to patient data"
+      },
+      {
+        "name": "Web Application Hosting",
+        "service": "AWS Amplify",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "query": "AWS Amplify for hosting the patient portal"
+      },
+      {
+        "name": "Content Delivery Network",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R3"
+        ],
+        "query": "Amazon CloudFront for delivering exam images and documents"
+      },
+      {
+        "name": "External Online Booking Provider",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "Integration with external online booking provider"
+      },
+      {
+        "name": "External Patient Record Software",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R5"
+        ],
+        "query": "Integration with external patient record software API"
+      },
+      {
+        "name": "On-Premises PACS",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R11",
+          "R12"
+        ],
+        "query": "On-premises PACS for storing and accessing exam images offline"
+      },
+      {
+        "name": "Data Sync between On-Premises and AWS",
+        "service": "AWS DataSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R11",
+          "R12"
+        ],
+        "query": "AWS DataSync for syncing data between on-premises PACS and AWS"
+      },
+      {
+        "name": "DDoS Protection",
+        "service": "AWS Shield",
+        "location": "aws",
+        "requirement_ids": [
+          "R15"
+        ],
+        "query": "AWS Shield for protecting the portal from DDoS attacks"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D744",
+    "D691",
+    "D740",
+    "D689",
+    "D772",
+    "D17",
+    "D18",
+    "D1",
+    "D3",
+    "D24",
+    "D2545",
+    "D2532",
+    "D2431",
+    "D2524",
+    "D2531",
+    "D2763",
+    "D2670",
+    "D3033",
+    "D2706",
+    "D2898",
+    "D663",
+    "D637",
+    "D639",
+    "D653",
+    "D683",
+    "D34",
+    "D36",
+    "D38",
+    "D62",
+    "D49",
+    "D504",
+    "D506",
+    "D499",
+    "D505",
+    "D507",
+    "D799",
+    "D809",
+    "D810",
+    "D801",
+    "D811",
+    "D3194",
+    "D3196",
+    "D3181",
+    "D3173",
+    "D3178"
+  ],
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "User Authentication and Management",
+          "service": "Amazon Cognito",
+          "location": "aws",
+          "purpose": "Manages user authentication and implements two-factor authentication for the portal.",
+          "requirement_ids": [
+            "R7",
+            "R10"
+          ],
+          "citations": [
+            {
+              "passage_id": "D744",
+              "quote": "Set up multi-factor authentication (MFA) for your users.",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R7 and supports R10."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "API Gateway",
+          "service": "Amazon API Gateway",
+          "location": "aws",
+          "purpose": "Provides integration with external services for booking, downloading prescriptions and exam results, and accessing exam images.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1",
+              "quote": "Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs at any scale.",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports multiple requirements for integration and feature functionality."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Stores patient and doctor data, ensuring referring doctors only see the patients they referred.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2531",
+              "quote": "Amazon RDS is integrated with Amazon EventBridge, Amazon CloudWatch Logs, and Amazon DevOps Guru.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports data storage and access control requirements."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Object Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Stores exam images and documents, ensuring long-term retention.",
+          "requirement_ids": [
+            "R2",
+            "R3",
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2670",
+              "quote": "For example, you can store mission-critical production data in S3 Standard or S3 Express One Zone for frequent access, save costs by storing infrequently accessed data in S3 Standard-IA or S3 One Zone-IA, and archive data at the lowest costs in S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the storage and retention of exam images."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Logging and Monitoring",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Logs every access to patient data and monitors the portal's performance.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D663",
+              "quote": "CloudWatch provides comprehensive network and internet monitoring capabilities through CloudWatch Network Monitoring.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the logging requirement for patient data access."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Web Application Hosting",
+          "service": "AWS Amplify",
+          "location": "aws",
+          "purpose": "Hosts the patient portal, providing a scalable and secure environment.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D36",
+              "quote": "AWS Amplify (Amplify Gen 3) builds, hosts, and scales your web app on AWS.",
+              "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the hosting of the patient portal."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Content Delivery Network",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Delivers exam images and documents efficiently to users.",
+          "requirement_ids": [
+            "R2",
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D499",
+              "quote": "Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the efficient delivery of static content."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "External Online Booking Provider",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrates with the portal for appointment booking.",
+          "requirement_ids": [
+            "R4"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R4 for integration."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "External Patient Record Software",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrates with the portal to read prescriptions and results.",
+          "requirement_ids": [
+            "R5"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R5 for integration."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "On-Premises PACS",
+          "service": null,
+          "location": "on_premises",
+          "purpose": "Stores and accesses exam images offline, ensuring clinic operations continue without internet.",
+          "requirement_ids": [
+            "R11",
+            "R12"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R11 and R12 for offline operation and data retention."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Data Sync between On-Premises and AWS",
+          "service": "AWS DataSync",
+          "location": "aws",
+          "purpose": "Syncs data between the on-premises PACS and AWS for online access.",
+          "requirement_ids": [
+            "R11",
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D799",
+              "quote": "AWS DataSync is a secure, reliable, high‐speed file transfer service that helps you quickly and easily transfer your file or object data to, from, and between AWS storage services.",
+              "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the synchronization of data between on-premises and AWS."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "DDoS Protection",
+          "service": "AWS Shield",
+          "location": "aws",
+          "purpose": "Protects the portal from DDoS attacks, ensuring availability during peak times.",
+          "requirement_ids": [
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3173",
+              "quote": "Protection against Distributed Denial of Service (DDoS) attacks is of primary importance for your internet-facing applications.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly supports the protection against DDoS attacks as required by R15."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C6",
+          "label": "authentication"
+        },
+        {
+          "from": "C2",
+          "to": "C3",
+          "label": "data access"
+        },
+        {
+          "from": "C2",
+          "to": "C4",
+          "label": "image access"
+        },
+        {
+          "from": "C2",
+          "to": "C8",
+          "label": "booking integration"
+        },
+        {
+          "from": "C2",
+          "to": "C9",
+          "label": "record integration"
+        },
+        {
+          "from": "C3",
+          "to": "C5",
+          "label": "data logging"
+        },
+        {
+          "from": "C4",
+          "to": "C7",
+          "label": "content delivery"
+        },
+        {
+          "from": "C10",
+          "to": "C11",
+          "label": "data sync"
+        },
+        {
+          "from": "C12",
+          "to": "C6",
+          "label": "ddos protection"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R6",
+          "reason": "The deployment model does not specify an HDS-certified provider in France."
+        },
+        {
+          "requirement_id": "R13",
+          "reason": "The architecture does not address the IT team's reliance on a provider or managed services."
+        },
+        {
+          "requirement_id": "R14",
+          "reason": "The architecture does not specify a timeline for the pilot and full deployment."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Different retention period",
+          "change": "Adjust C4 and C11 configurations."
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Adjust backup and recovery strategies in C3 and C4."
+        },
+        {
+          "question_ids": [
+            "Q6"
+          ],
+          "if_answer": "PACS cannot run in the cloud",
+          "change": "Re-evaluate C10 and C11 for alternative solutions."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"User Authentication and Management<br/>Amazon Cognito\"]\n    C2[\"API Gateway<br/>Amazon API Gateway\"]\n    C3[\"Database<br/>Amazon RDS\"]\n    C4[\"Object Storage<br/>Amazon S3\"]\n    C5[\"Logging and Monitoring<br/>Amazon CloudWatch\"]\n    C6[\"Web Application Hosting<br/>AWS Amplify\"]\n    C7[\"Content Delivery Network<br/>Amazon CloudFront\"]\n    C11[\"Data Sync between On-Premises and AWS<br/>AWS DataSync\"]\n    C12[\"DDoS Protection<br/>AWS Shield\"]\n  end\n  subgraph on_premises[\"Customer site\"]\n    C10[\"On-Premises PACS\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C8[\"External Online Booking Provider\"]\n    C9[\"External Patient Record Software\"]\n  end\n  C1 -->|\"authentication\"| C6\n  C2 -->|\"data access\"| C3\n  C2 -->|\"image access\"| C4\n  C2 -->|\"booking integration\"| C8\n  C2 -->|\"record integration\"| C9\n  C3 -->|\"data logging\"| C5\n  C4 -->|\"content delivery\"| C7\n  C10 -->|\"data sync\"| C11\n  C12 -->|\"ddos protection\"| C6"
+    }
+  },
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step3_run": "eval/runs/20261224T003743Z_06_avea_step3.json"
+}

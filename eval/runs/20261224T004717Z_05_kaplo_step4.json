@@ -1,0 +1,471 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v2",
+  "config": {
+    "plan_version": "step4_plan.v2",
+    "prompt_version": "step4_architecture.v2",
+    "passages": 5,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6662,
+    "output_tokens": 2629
+  },
+  "latency_s": 13.43,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Scheduling and Dispatching",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "query": "AWS AppSync scheduling and dispatching"
+      },
+      {
+        "name": "User Authentication and Authorization",
+        "service": "Amazon Cognito",
+        "location": "aws",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "Amazon Cognito single sign-on Microsoft Entra ID"
+      },
+      {
+        "name": "Database",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R6",
+          "R15"
+        ],
+        "query": "Amazon RDS per-customer database isolation"
+      },
+      {
+        "name": "Data Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R16"
+        ],
+        "query": "Amazon S3 growing volume of photo data"
+      },
+      {
+        "name": "Data Backup",
+        "service": "AWS Backup",
+        "location": "aws",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "AWS Backup minimize data loss"
+      },
+      {
+        "name": "API Gateway",
+        "service": "Amazon API Gateway",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "Amazon API Gateway integration with Stripe, Google Calendar, Outlook, SMS provider"
+      },
+      {
+        "name": "Monitoring and Logging",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon CloudWatch 99.9% availability SLA"
+      },
+      {
+        "name": "Content Delivery",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "query": "Amazon CloudFront handle 6,000 daily users with peaks"
+      },
+      {
+        "name": "Serverless Computing",
+        "service": "AWS Lambda",
+        "location": "aws",
+        "requirement_ids": [
+          "R12",
+          "R17"
+        ],
+        "query": "AWS Lambda managed services automated deployments"
+      },
+      {
+        "name": "External Systems Integration",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "Integration with Stripe, Google Calendar, Outlook, SMS provider"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D91",
+    "D88",
+    "D84",
+    "D86",
+    "D79",
+    "D706",
+    "D696",
+    "D733",
+    "D727",
+    "D695",
+    "D2424",
+    "D2422",
+    "D2425",
+    "D2525",
+    "D2430",
+    "D2791",
+    "D2784",
+    "D2809",
+    "D2725",
+    "D2728",
+    "D319",
+    "D310",
+    "D243",
+    "D285",
+    "D278",
+    "D17",
+    "D18",
+    "D3",
+    "D24",
+    "D32",
+    "D683",
+    "D680",
+    "D675",
+    "D679",
+    "D618",
+    "D506",
+    "D499",
+    "D508",
+    "D523",
+    "D501",
+    "D2050",
+    "D2037",
+    "D2047",
+    "D2034",
+    "D2039"
+  ],
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "Scheduling and Dispatching",
+          "service": "AWS AppSync",
+          "location": "aws",
+          "purpose": "Provides scheduling for companies that send technicians on site and allows dispatchers to plan the day and technicians to receive their jobs on their phones.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "citations": [
+            {
+              "passage_id": "D79",
+              "quote": "AWS AppSync enables developers to connect their applications and services to data and events with secure, serverless and high-performing GraphQL and Pub/Sub APIs.",
+              "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "AWS AppSync is chosen for its ability to connect applications and services to data and events with secure, serverless, and high-performing GraphQL and Pub/Sub APIs."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "User Authentication and Authorization",
+          "service": "Amazon Cognito",
+          "location": "aws",
+          "purpose": "Enables single sign-on with customers' identity providers, specifically Microsoft Entra ID for enterprise customers.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [
+            {
+              "passage_id": "D733",
+              "quote": "With a user pool, your users can sign in to your web or mobile app through Amazon Cognito, or federate through a third-party IdP.",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon Cognito is selected for its capability to manage user authentication and authorization, supporting federation through third-party identity providers."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Stores and manages the system's data, allowing for per-customer database isolation upon request.",
+          "requirement_ids": [
+            "R6",
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2422",
+              "quote": "Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon RDS is chosen for its ease of setup, operation, and scaling of relational databases, along with its capability for automatic backups."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Data Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Stores a growing volume of photo data, currently around 800 gigabytes and increasing by about 50 gigabytes per month.",
+          "requirement_ids": [
+            "R16"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2725",
+              "quote": "Amazon S3 is an object storage service that stores data as objects, hierarchical data, or tabular data within buckets.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon S3 is selected for its scalability and durability in storing large volumes of data as objects within buckets."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Data Backup",
+          "service": "AWS Backup",
+          "location": "aws",
+          "purpose": "Minimizes data loss to a few minutes to prevent the loss of technician reports.",
+          "requirement_ids": [
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D243",
+              "quote": "In the AWS Backup console, you can automate your data protection policies and schedules.",
+              "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "AWS Backup is chosen for its capability to automate data protection policies and schedules, ensuring minimal data loss."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "API Gateway",
+          "service": "Amazon API Gateway",
+          "location": "aws",
+          "purpose": "Integrates with Stripe for billing, Google Calendar and Outlook for job synchronization, and an SMS provider for notifications to end customers.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3",
+              "quote": "As an API Gateway API developer, you can create APIs for use in your own client applications.",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon API Gateway is selected for its ability to create APIs for integration with various external systems."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Monitoring and Logging",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Ensures the system meets the 99.9% availability SLA by monitoring and logging system performance and availability.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D683",
+              "quote": "The primary web page for information about Amazon CloudWatch.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon CloudWatch is chosen for its comprehensive monitoring and logging capabilities to ensure system availability."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Content Delivery",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Handles approximately 6,000 daily users, with peaks between 7 and 9 in the morning, and scales to handle a doubling of the current user load.",
+          "requirement_ids": [
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D501",
+              "quote": "When a user requests content that you're serving with CloudFront, the request is routed to the edge location that provides the lowest latency (time delay), so that content is delivered with the best possible performance.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Amazon CloudFront is selected for its ability to speed up the distribution of web content to users, ensuring performance and scalability."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Serverless Computing",
+          "service": "AWS Lambda",
+          "location": "aws",
+          "purpose": "Enables automated deployments and frees up developers for product development by using managed services.",
+          "requirement_ids": [
+            "R12",
+            "R17"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2034",
+              "quote": "With Lambda, you can run code without provisioning or managing servers.",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "AWS Lambda is chosen for its serverless computing capabilities, allowing for code execution without server management."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "External Systems Integration",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrates with external systems such as Stripe, Google Calendar, Outlook, and an SMS provider.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R11 and assumed to be API-based integrations."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C3",
+          "label": "data access"
+        },
+        {
+          "from": "C2",
+          "to": "C1",
+          "label": "user authentication"
+        },
+        {
+          "from": "C3",
+          "to": "C5",
+          "label": "data backup"
+        },
+        {
+          "from": "C4",
+          "to": "C5",
+          "label": "data backup"
+        },
+        {
+          "from": "C6",
+          "to": "C10",
+          "label": "external integration"
+        },
+        {
+          "from": "C7",
+          "to": "C1",
+          "label": "monitoring"
+        },
+        {
+          "from": "C8",
+          "to": "C1",
+          "label": "content delivery"
+        },
+        {
+          "from": "C9",
+          "to": "C1",
+          "label": "serverless execution"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R3",
+          "reason": "No component is specifically designed to generate a report at the end of a technician's job that can be sent to the customer."
+        },
+        {
+          "requirement_id": "R10",
+          "reason": "While data is planned to be stored within the European Union, the specific mechanisms to ensure compliance with EU data storage regulations are not detailed."
+        },
+        {
+          "requirement_id": "R13",
+          "reason": "The timeline for migration and meeting new security requirements by mid-February is not addressed in the component design."
+        },
+        {
+          "requirement_id": "R14",
+          "reason": "The infrastructure budget constraint of not exceeding 4,000 euros per month is not directly addressed in the component selection."
+        },
+        {
+          "requirement_id": "R18",
+          "reason": "Similar to R14, the monthly budget cap of 4,000 euros for infrastructure is not directly addressed in the component design."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Adjust AWS Backup settings or add additional backup solutions to meet the specified RPO and RTO."
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Different peak load",
+          "change": "Scale Amazon CloudFront and AWS Lambda to handle the new peak load."
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "Photo storage must stay on-site",
+          "change": "Remove Amazon S3 for photo storage and consider on-premises storage solutions."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"Scheduling and Dispatching<br/>AWS AppSync\"]\n    C2[\"User Authentication and Authorization<br/>Amazon Cognito\"]\n    C3[\"Database<br/>Amazon RDS\"]\n    C4[\"Data Storage<br/>Amazon S3\"]\n    C5[\"Data Backup<br/>AWS Backup\"]\n    C6[\"API Gateway<br/>Amazon API Gateway\"]\n    C7[\"Monitoring and Logging<br/>Amazon CloudWatch\"]\n    C8[\"Content Delivery<br/>Amazon CloudFront\"]\n    C9[\"Serverless Computing<br/>AWS Lambda\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C10[\"External Systems Integration\"]\n  end\n  C1 -->|\"data access\"| C3\n  C2 -->|\"user authentication\"| C1\n  C3 -->|\"data backup\"| C5\n  C4 -->|\"data backup\"| C5\n  C6 -->|\"external integration\"| C10\n  C7 -->|\"monitoring\"| C1\n  C8 -->|\"content delivery\"| C1\n  C9 -->|\"serverless execution\"| C1"
+    }
+  },
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step3_run": "eval/runs/20261224T003739Z_05_kaplo_step3.json"
+}

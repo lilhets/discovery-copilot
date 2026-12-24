@@ -1,0 +1,13 @@
+{
+  "_note": "Valid step 3 runs (v7, type label hidden) used as the fixed input of step 4.",
+  "dev": {
+    "01_ludora": "eval/runs/20261224T003730Z_01_ludora_step3.json",
+    "02_verdan": "eval/runs/20261224T003819Z_02_verdan_step3.json",
+    "03_belval": "eval/runs/20261224T003734Z_03_belval_step3.json",
+    "04_lumen": "eval/runs/20261224T003738Z_04_lumen_step3.json",
+    "05_kaplo": "eval/runs/20261224T003739Z_05_kaplo_step3.json",
+    "06_avea": "eval/runs/20261224T003743Z_06_avea_step3.json",
+    "07_ravel": "eval/runs/20261224T003742Z_07_ravel_step3.json",
+    "08_marin": "eval/runs/20261224T003746Z_08_marin_step3.json"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v2",
+  "config": {
+    "plan_version": "step4_plan.v2",
+    "prompt_version": "step4_architecture.v2",
+    "passages": 5,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3784,
+    "output_tokens": 1398
+  },
+  "latency_s": 6.39,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "plan: component 11: an aws component needs a service from the catalogue"
+  ],
+  "plan_retry_errors": [
+    "component 11: an aws component needs a service from the catalogue"
+  ],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Amazon EC2",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R8",
+          "R14"
+        ],
+        "query": "Amazon EC2 for handling peak traffic and ensuring system availability during peak times"
+      },
+      {
+        "name": "Amazon CloudFront",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "query": "Amazon CloudFront for improving mobile page load times"
+      },
+      {
+        "name": "Amazon RDS",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R5",
+          "R6"
+        ],
+        "query": "Amazon RDS for storing customer data in a compliant region"
+      },
+      {
+        "name": "Amazon Route 53",
+        "service": "Amazon Route 53",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon Route 53 for ensuring system availability during peak times"
+      },
+      {
+        "name": "AWS WAF",
+        "service": "AWS WAF",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R8",
+          "R14"
+        ],
+        "query": "AWS WAF for protecting the system from malicious traffic during peak times"
+      },
+      {
+        "name": "Amazon S3",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R2"
+        ],
+        "query": "Amazon S3 for storing customer-uploaded images and files"
+      },
+      {
+        "name": "Amazon SES",
+        "service": "Amazon SES",
+        "location": "aws",
+        "requirement_ids": [
+          "R2"
+        ],
+        "query": "Amazon SES for sending order confirmation and delivery status emails"
+      },
+      {
+        "name": "Amazon SQS",
+        "service": "Amazon SQS",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "Amazon SQS for managing delivery slot reservations"
+      },
+      {
+        "name": "External Courier API",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "Integration with local courier company's API for delivery status updates"
+      },
+      {
+        "name": "External Payment Provider",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "Integration with payment provider's hosted page for processing payments"
+      },
+      {
+        "name": "WordPress and WooCommerce",
+        "service": null,
+        "location": "aws",
+        "requirement_ids": [
+          "R10"
+        ],
+        "query": "Retention of WordPress and WooCommerce for e-commerce functionality"
+      }
+    ]
+  },
+  "passage_ids": [],
+  "output": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step3_run": "eval/runs/20261224T003746Z_08_marin_step3.json"
+}

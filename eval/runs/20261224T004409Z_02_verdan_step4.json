@@ -1,0 +1,136 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v1",
+  "config": {
+    "plan_version": "step4_plan.v1",
+    "prompt_version": "step4_architecture.v1",
+    "passages": 3,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3631,
+    "output_tokens": 1254
+  },
+  "latency_s": 6.17,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "plan: component 11: null is not in the catalogue"
+  ],
+  "plan_retry_errors": [
+    "component 11: AWS Managed Services is not in the catalogue"
+  ],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Data Collection",
+        "service": "AWS IoT SiteWise",
+        "location": "aws",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "AWS IoT SiteWise data collection"
+      },
+      {
+        "name": "Data Analysis",
+        "service": "Amazon SageMaker AI",
+        "location": "aws",
+        "requirement_ids": [
+          "R2"
+        ],
+        "query": "Amazon SageMaker AI data analysis"
+      },
+      {
+        "name": "Alerting",
+        "service": "Amazon SNS",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "Amazon SNS alerting"
+      },
+      {
+        "name": "Dashboards",
+        "service": "Amazon QuickSight",
+        "location": "aws",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "Amazon QuickSight dashboards"
+      },
+      {
+        "name": "Automatic Spindle Stop",
+        "service": "AWS IoT Greengrass",
+        "location": "on_premises",
+        "requirement_ids": [
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "query": "AWS IoT Greengrass local processing"
+      },
+      {
+        "name": "Data Retention",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon S3 data retention"
+      },
+      {
+        "name": "Data Localization",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R9",
+          "R10"
+        ],
+        "query": "Amazon S3 data localization"
+      },
+      {
+        "name": "SAP ERP Integration",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "AWS AppSync integration with SAP ERP"
+      },
+      {
+        "name": "MES Integration",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R12"
+        ],
+        "query": "AWS AppSync integration with MES"
+      },
+      {
+        "name": "User Authentication",
+        "service": "AWS Directory Service",
+        "location": "on_premises",
+        "requirement_ids": [
+          "R17"
+        ],
+        "query": "AWS Directory Service Active Directory integration"
+      },
+      {
+        "name": "Managed Service",
+        "service": "null",
+        "location": "aws",
+        "requirement_ids": [
+          "R19"
+        ],
+        "query": "AWS managed services overview"
+      }
+    ]
+  },
+  "passage_ids": [],
+  "output": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step3_run": "eval/runs/20261224T003819Z_02_verdan_step3.json"
+}

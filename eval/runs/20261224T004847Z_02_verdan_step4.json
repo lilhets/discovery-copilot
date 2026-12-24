@@ -1,0 +1,553 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v3",
+  "config": {
+    "plan_version": "step4_plan.v3",
+    "prompt_version": "step4_architecture.v3",
+    "verify_version": "step4_verify.v1",
+    "passages": 8,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 17087,
+    "output_tokens": 4458
+  },
+  "latency_s": 25.56,
+  "calls": 4,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "C8 appears in no connection"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "CNC machine sensors",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "sensor data collection"
+      },
+      {
+        "name": "AWS IoT Greengrass",
+        "service": "AWS IoT Greengrass",
+        "location": "on_premises",
+        "requirement_ids": [
+          "R1",
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "query": "local data processing and automatic spindle stop"
+      },
+      {
+        "name": "AWS IoT SiteWise",
+        "service": "AWS IoT SiteWise",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R4",
+          "R8",
+          "R10",
+          "R14"
+        ],
+        "query": "sensor data ingestion, processing, and storage"
+      },
+      {
+        "name": "Amazon SNS",
+        "service": "Amazon SNS",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "alerting maintenance teams"
+      },
+      {
+        "name": "Amazon QuickSight",
+        "service": "Amazon QuickSight",
+        "location": "aws",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "dashboard creation"
+      },
+      {
+        "name": "AWS Directory Service",
+        "service": "AWS Directory Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R17"
+        ],
+        "query": "integration with on-premises Active Directory"
+      },
+      {
+        "name": "Amazon S3",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R8",
+          "R10"
+        ],
+        "query": "long-term storage of sensor data"
+      },
+      {
+        "name": "On-premises file storage",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "storage of technical drawings and machining programs"
+      },
+      {
+        "name": "SAP ERP",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "integration for automatic work order creation"
+      },
+      {
+        "name": "MES",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R12"
+        ],
+        "query": "integration for batch and machine information"
+      },
+      {
+        "name": "AWS AppSync",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "user data synchronization and offline support"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D1875",
+    "D1874",
+    "D1876",
+    "D1873",
+    "D1877",
+    "D1878",
+    "D1879",
+    "D1880",
+    "D1890",
+    "D1949",
+    "D1898",
+    "D1902",
+    "D1932",
+    "D1928",
+    "D1933",
+    "D1930",
+    "D3161",
+    "D3162",
+    "D3163",
+    "D3164",
+    "D3165",
+    "D3166",
+    "D3167",
+    "D3168",
+    "D2492",
+    "D2489",
+    "D2490",
+    "D2491",
+    "D2493",
+    "D2494",
+    "D2495",
+    "D2496",
+    "D936",
+    "D928",
+    "D930",
+    "D943",
+    "D953",
+    "D906",
+    "D900",
+    "D939",
+    "D3131",
+    "D2855",
+    "D2814",
+    "D2873",
+    "D2820",
+    "D2977",
+    "D2770",
+    "D2761",
+    "D87",
+    "D85",
+    "D80",
+    "D88",
+    "D86",
+    "D79",
+    "D81",
+    "D82"
+  ],
+  "citations": {
+    "cited": 14,
+    "proven": 9,
+    "rejected": [
+      {
+        "n": 4,
+        "service": "AWS IoT SiteWise",
+        "purpose": "Ingest, process, and store sensor data.",
+        "sentence": "AWS IoT SiteWise helps you manage storage cost by keeping recent data in the hot storage tier."
+      },
+      {
+        "n": 6,
+        "service": "Amazon SNS",
+        "purpose": "Alert maintenance teams of predicted failures.",
+        "sentence": "In SNS, publishers send messages to a topic, which acts as a communication channel."
+      },
+      {
+        "n": 12,
+        "service": "Amazon S3",
+        "purpose": "Store sensor data for at least two years.",
+        "sentence": "Amazon S3 is an object storage service that stores data as objects, hierarchical data, or tabular data within buckets."
+      },
+      {
+        "n": 13,
+        "service": "AWS AppSync",
+        "purpose": "Synchronize user data and provide offline support.",
+        "sentence": "Access data from one or more data sources from a single GraphQL API endpoint."
+      },
+      {
+        "n": 14,
+        "service": "AWS AppSync",
+        "purpose": "Synchronize user data and provide offline support.",
+        "sentence": "If you're building applications that consume GraphQL APIs, see Building a client application using Amplify client and Using subscriptions for real-time data applications in AWS AppSync."
+      }
+    ]
+  },
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "CNC machine sensors",
+          "service": null,
+          "location": "on_premises",
+          "purpose": "Collect sensor data from CNC machines.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R1."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "AWS IoT Greengrass",
+          "service": "AWS IoT Greengrass",
+          "location": "on_premises",
+          "purpose": "Process sensor data locally and enable automatic spindle stop.",
+          "requirement_ids": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1875",
+              "quote": "AWS IoT Greengrass enables your devices to collect and analyze data closer to where that data is generated, react autonomously to local events, and communicate securely with other devices on the local network.",
+              "url": "https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html"
+            },
+            {
+              "passage_id": "D1874",
+              "quote": "You can use AWS IoT Greengrass to build software that enables your devices to act locally on the data that they generate, run predictions based on machine learning models, and filter and aggregate device data.",
+              "url": "https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R1, R5, R6, and R7."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "AWS IoT SiteWise",
+          "service": "AWS IoT SiteWise",
+          "location": "aws",
+          "purpose": "Ingest, process, and store sensor data.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R4",
+            "R8",
+            "R10",
+            "R14"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1890",
+              "quote": "AWS IoT SiteWise Edge is a component of AWS IoT SiteWise that allows collection, storage and processing of data on local devices.",
+              "url": "https://docs.aws.amazon.com/iot-sitewise/latest/userguide/what-is-sitewise.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R1, R2, R4, R8, R10, and R14."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Amazon SNS",
+          "service": "Amazon SNS",
+          "location": "aws",
+          "purpose": "Alert maintenance teams of predicted failures.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3161",
+              "quote": "Amazon Simple Notification Service (Amazon SNS) is a fully managed service that provides message delivery from publishers (producers) to subscribers (consumers).",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R3."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Amazon QuickSight",
+          "service": "Amazon QuickSight",
+          "location": "aws",
+          "purpose": "Create dashboards for each plant and a group-wide dashboard.",
+          "requirement_ids": [
+            "R4"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2491",
+              "quote": "AWS Quick Sight – Interactive data visualization and business intelligence.",
+              "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+            },
+            {
+              "passage_id": "D2492",
+              "quote": "Connect to data sources, build dashboards, and embed analytics in applications.",
+              "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R4."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "AWS Directory Service",
+          "service": "AWS Directory Service",
+          "location": "aws",
+          "purpose": "Integrate with on-premises Active Directory for user authentication.",
+          "requirement_ids": [
+            "R17"
+          ],
+          "citations": [
+            {
+              "passage_id": "D928",
+              "quote": "When users log in to the AWS applications, AD Connector forwards sign-in requests to your on-premises Active Directory domain controllers for authentication.",
+              "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+            },
+            {
+              "passage_id": "D953",
+              "quote": "Use AD Connector if you only need to allow your on-premises users to log in to AWS applications and services with their Active Directory credentials.",
+              "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R17."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Amazon S3",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Store sensor data for at least two years.",
+          "requirement_ids": [
+            "R8",
+            "R10"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3131",
+              "quote": "For example, you might archive digital media, financial, and healthcare records, raw genomics sequence data, long-term database backups, and data that must be retained for regulatory compliance.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R8 and R10."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "On-premises file storage",
+          "service": null,
+          "location": "on_premises",
+          "purpose": "Store technical drawings and machining programs.",
+          "requirement_ids": [
+            "R9"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R9."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "SAP ERP",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrate for automatic work order creation.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R11."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "MES",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrate for batch and machine information.",
+          "requirement_ids": [
+            "R12"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Directly required by R12."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "AWS AppSync",
+          "service": "AWS AppSync",
+          "location": "aws",
+          "purpose": "Synchronize user data and provide offline support.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "No sentence found in the AWS documentation proves this use: to check by the architect."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "label": "sensor data"
+        },
+        {
+          "from": "C2",
+          "to": "C3",
+          "label": "sensor data"
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "label": "alerts"
+        },
+        {
+          "from": "C3",
+          "to": "C5",
+          "label": "dashboard data"
+        },
+        {
+          "from": "C3",
+          "to": "C7",
+          "label": "long-term storage"
+        },
+        {
+          "from": "C6",
+          "to": "C11",
+          "label": "user authentication"
+        },
+        {
+          "from": "C9",
+          "to": "C3",
+          "label": "work order data"
+        },
+        {
+          "from": "C10",
+          "to": "C3",
+          "label": "batch data"
+        },
+        {
+          "from": "C2",
+          "to": "C8",
+          "label": "technical drawings"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R15",
+          "reason": "Timeline requirement not directly addressed by components."
+        },
+        {
+          "requirement_id": "R16",
+          "reason": "Timeline requirement not directly addressed by components."
+        },
+        {
+          "requirement_id": "R18",
+          "reason": "Operational requirement not directly addressed by components."
+        },
+        {
+          "requirement_id": "R19",
+          "reason": "Operational requirement not directly addressed by components."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "cloud",
+          "change": "Move C2 and C3 to aws"
+        },
+        {
+          "question_ids": [
+            "Q3"
+          ],
+          "if_answer": "less than 1 hour",
+          "change": "Add a component for high availability dashboards"
+        },
+        {
+          "question_ids": [
+            "Q4"
+          ],
+          "if_answer": "more than 50,000 EUR",
+          "change": "Add a component for budget tracking"
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C3[\"AWS IoT SiteWise<br/>AWS IoT SiteWise\"]\n    C4[\"Amazon SNS<br/>Amazon SNS\"]\n    C5[\"Amazon QuickSight<br/>Amazon QuickSight\"]\n    C6[\"AWS Directory Service<br/>AWS Directory Service\"]\n    C7[\"Amazon S3<br/>Amazon S3\"]\n    C11[\"AWS AppSync<br/>AWS AppSync\"]\n  end\n  subgraph on_premises[\"Customer site\"]\n    C1[\"CNC machine sensors\"]\n    C2[\"AWS IoT Greengrass<br/>AWS IoT Greengrass\"]\n    C8[\"On-premises file storage\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C9[\"SAP ERP\"]\n    C10[\"MES\"]\n  end\n  C1 -->|\"sensor data\"| C2\n  C2 -->|\"sensor data\"| C3\n  C3 -->|\"alerts\"| C4\n  C3 -->|\"dashboard data\"| C5\n  C3 -->|\"long-term storage\"| C7\n  C6 -->|\"user authentication\"| C11\n  C9 -->|\"work order data\"| C3\n  C10 -->|\"batch data\"| C3\n  C2 -->|\"technical drawings\"| C8"
+    }
+  },
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step3_run": "eval/runs/20261224T003819Z_02_verdan_step3.json"
+}

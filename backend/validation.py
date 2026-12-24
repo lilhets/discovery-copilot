@@ -92,3 +92,10 @@ def validate_deployment(data, requirement_ids, question_ids):
     if d["status"] == "needs_clarification" and not d["blocking_question_ids"] and not d.get("location_conflicts"):
         errors.append("status is needs_clarification but no blocking question or location conflict is listed")
     return errors
+
+
+def validate_architecture(data):
+    """Step 4 schema check. The other rules are in architecture.check_design."""
+    schema = json.loads((SCHEMAS_DIR / "architecture.schema.json").read_text())
+    validator = Draft202012Validator(schema, registry=_registry())
+    return [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
