@@ -1,0 +1,79 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4668,
+    "output_tokens": 323
+  },
+  "latency_s": 2.98,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The project will move the existing systems to the public cloud, with data stored in the European Union to meet compliance requirements. The migration will be completed by the end of August, with minimal changes to the current setup.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "plants' own industrial systems",
+        "line": "L27",
+        "words": "the plants' own industrial systems stay in the plants",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L31",
+        "rule": "data must be in the European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

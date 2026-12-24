@@ -1,0 +1,109 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4739,
+    "output_tokens": 523
+  },
+  "latency_s": 4.37,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for managed services, automated deployments, and the requirement to store data within the European Union, a public cloud deployment is the most suitable option. The system will be migrated to AWS, with data stored in an EU region to comply with data location requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "Data must be stored within the European Union."
+        },
+        {
+          "requirement_ids": [
+            "R12",
+            "R17"
+          ],
+          "reason": "The system must be operated using managed services to enable automated deployments and free up developers for product development."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The acceptable data loss (RPO) for technician reports is 5 minutes, and the expected recovery time (RTO) after an incident is 1 hour.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "The expected peak load with the addition of the new large customer is 12,000 users.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The security questionnaire requires standard backup and recovery documentation for backups and disaster recovery.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The integrations with Stripe, Google Calendar, Outlook, and the SMS provider are API-based.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "Photo storage can be moved to the cloud.",
+          "question_ids": [
+            "Q5"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer's requirements and preferences clearly point towards a public cloud deployment with data stored in an EU region."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [],
+    "location_rules": [
+      {
+        "line": "L26",
+        "rule": "Data must live in the European Union.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step2_run": "eval/runs/20261213T143218Z_05_kaplo_step2.json"
+}

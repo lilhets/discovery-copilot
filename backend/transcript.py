@@ -9,6 +9,8 @@ def number_turns(transcript):
     """Return (numbered text for the model, {line_id: (speaker, text)})."""
     lines, out, n = {}, [], 0
     for raw in transcript.splitlines():
+        if n == 0 and raw.startswith("Type:"):
+            continue  # dataset label, it can give the answer away
         m = _TURN.match(raw)
         if m:
             n += 1

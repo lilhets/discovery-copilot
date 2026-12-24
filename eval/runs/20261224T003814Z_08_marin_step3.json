@@ -1,0 +1,83 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4195,
+    "output_tokens": 396
+  },
+  "latency_s": 2.84,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The solution will be deployed in the public cloud, with customer data stored in an AWS Region in France or Europe to meet compliance requirements. The existing WordPress and WooCommerce setup will be moved off shared hosting to ensure the site can handle peak traffic and remain operational during critical periods.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R6",
+            "R8",
+            "R10",
+            "R14"
+          ],
+          "reason": "The need to handle peak traffic, store customer data in France or Europe, maintain WordPress and WooCommerce, and ensure the system remains operational during peak times."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Customer data must be stored in France."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements and customer preferences for data location and system capabilities."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "WordPress with WooCommerce",
+        "line": "L28",
+        "words": "The team knows how to use the back office, and all our products and plugins are in it. We don't want to rebuild the shop.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "Customer data must be stored in France or at least in Europe.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step2_run": "eval/runs/20261213T143305Z_08_marin_step2.json"
+}

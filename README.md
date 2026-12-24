@@ -170,8 +170,9 @@ discovery-copilot/
 
 ## Roadmap
 
-- [ ] Steps 1 and 2: requirements and clarifying questions
-- [ ] Steps 3 and 4: deployment model and cited architecture
+- [x] Steps 1 and 2: requirements and clarifying questions
+- [x] Step 3: deployment model
+- [ ] Step 4: cited architecture
 - [ ] Steps 5 to 7: security review, cost, opportunity record
 - [ ] Evaluation harness and observability dashboard
 - [ ] Guardrails, API and front end

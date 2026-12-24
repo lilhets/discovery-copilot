@@ -1,0 +1,106 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11960,
+    "output_tokens": 1005
+  },
+  "latency_s": 5.93,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment is recommended to meet the requirement for data to stay in France, while also enabling remote access for lawyers. All components can be hosted in the cloud, with the data stored in an AWS Region in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7",
+            "R29"
+          ],
+          "reason": "Data must stay in France."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The document management software can move to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the requirement for data to stay in France, but there is a contradiction between keeping data in the office and enabling remote access."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L16",
+            "L17"
+          ],
+          "explanation": "Maître Vasseur wants data to stay in France, ideally in the office, while Inès mentions the need for remote access.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q1"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "Data stays in France, ideally in the office",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L16",
+          "L17"
+        ],
+        "explanation": "Maître Vasseur wants data to stay in France, ideally in the office, while Inès mentions the need for remote access.",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/14_vasseur.txt",
+  "step2_run": "eval/runs/20261213T143930Z_14_vasseur_step2.json"
+}

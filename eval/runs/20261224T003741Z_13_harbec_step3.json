@@ -1,0 +1,117 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13285,
+    "output_tokens": 1170
+  },
+  "latency_s": 7.82,
+  "calls": 3,
+  "checks": [
+    {
+      "system": "Perforce server",
+      "question": "Does the customer say that the vendor of this software supports it only on premises?",
+      "proven": false,
+      "reason": "the customer does not mention any restriction on the support model of Perforce",
+      "latency_s": 0.57
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "on_site_systems 1: L42 is a presales line, cite the customer",
+    "on_site_systems 1: words must be copied from L42 and say that it must stay. If no customer line says so, use connected_only, leaving, offline_app, out_of_project"
+  ],
+  "retry_errors": [
+    "location_rules 2: unknown rule_type low_latency",
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong",
+    "on_site_systems: L40 does not prove no_cloud_support for Perforce server. Read the other customer lines: if one proves it, keep the reason, cite that line and copy its words. Otherwise set reason_type to one of connected_only, leaving, offline_app, out_of_project, with empty words and the strength none"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment model is recommended to address the need for low latency gameplay and GDPR compliance. The Perforce server will remain on-premises due to the high data transfer requirements and the team's preference, while other components will be hosted in the cloud to leverage managed services and scalability.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8",
+            "R12",
+            "R16",
+            "R24"
+          ],
+          "reason": "The need for low latency gameplay (R8), GDPR compliance for European players (R12), the requirement to keep using Perforce (R16), and the need for authoritative servers and DDoS protection (R24) drive the hybrid deployment model."
+        }
+      ],
+      "on_premises_parts": [
+        "Perforce server"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-1",
+          "reason": "To serve players in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "To serve players in North America"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Perforce has an API or similar for data access, but version, license, and cloud details are unknown.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for low latency and GDPR compliance, but some assumptions about Perforce's cloud compatibility and exact uptime requirements need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L42",
+        "words": "If the builds are in the cloud and Perforce in the office, the build machines will download eight terabyte through our internet, that's not possible.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L22",
+        "rule": "Players mostly in Europe and North America",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "GDPR compliance for European players",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}
