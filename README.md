@@ -58,7 +58,7 @@ Costs are estimates: logged tokens at 0.80 USD (input) and 3.20 USD (output) per
 - Small sets: 4 held-out calls for steps 1 and 2, and 8 for step 3. One missed fact moves the step 1 score by about 2 points.
 - Synthetic calls only. No real customer call has been tested.
 - Step 2 is weaker on messy calls, and its current version has not been measured on them. The held-out set has been used for several versions of step 2.
-- A header line describing the type of call was visible to the model. It is now removed. Step 3 was measured again without it on the 16 tuning calls (14 and 15 of 16). Steps 1 and 2, and the step 3 held-out exam, were not.
+- Data leak found and fixed: calls 01 to 16 had a header line describing the type of call, visible to the model. The code now removes it. Step 3 was measured again without it on these calls (14 and 15 of 16), and its 8 held-out calls never had that line. Steps 1 and 2 have not been measured again.
 - Known step 3 error: a system outside the project, but with a real reason to stay on site, can make the project hybrid.
 
 ## How it works
