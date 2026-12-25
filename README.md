@@ -32,7 +32,7 @@ All results use Amazon Nova Pro and synthetic calls. "Held-out" means that the c
 | --- | --- | --- | --- | --- |
 | 1. Requirements | Expected requirements found | 90% | **90%** (47 of 52, three runs) | 87% (53 of 61) |
 | 1. Requirements | Returned requirements that are correct | 97% | **100%** | 93% |
-| 2. Questions, current version | Planted gaps covered by a question | 81% | **88%** (15 of 17, two runs) | not measured |
+| 2. Questions, current version | Planted gaps covered by a question | 81% | **88%** (14 then 16 of 17, two runs) | not measured |
 | 2. Questions, previous version | Planted gaps covered by a question | 85% | 82% (14 of 17, three runs) | 56% (15 of 27) |
 | 3. Deployment model | Right model, right status, valid output | 14 to 15 of 16 | **7 of 8** (one run) | included in tuning |
 
