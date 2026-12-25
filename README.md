@@ -6,6 +6,8 @@ Turns the transcript of a customer discovery call into a first presales draft: r
 
 **Data:** synthetic transcripts and public documentation only. All companies are fictional.
 
+**AI assistance:** most of the code and test data were written with an AI coding assistant.
+
 ## Why
 
 After a discovery call, a presales engineer rereads notes, looks for missing information and drafts a first architecture from a blank page. Requirements get lost and important questions come too late.
