@@ -1,179 +1,164 @@
 # Discovery-to-Architecture Copilot
 
-> Turns a customer discovery call transcript into requirements, clarifying questions, a cited and costed architecture, a security review and a CRM-ready opportunity record. Built on AWS.
+Turns the transcript of a customer discovery call into a first presales draft: requirements, questions still to ask, a deployment model, then an AWS architecture with sources. Built on Amazon Bedrock.
 
-**Status:** in progress (MVP)
+**Status (24 December 2026):** work in progress. Steps 1 to 3 run and are measured. Step 4 has a first version that is not evaluated yet. Steps 5 to 7 are planned. Everything runs locally in Python and calls Amazon Bedrock. Nothing is deployed on AWS.
 
----
+**Data:** synthetic transcripts and public documentation only. All companies are fictional.
 
 ## Why
 
-Anyone who has done presales knows the evening after a discovery call: rereading notes, chasing missing information, drafting a first architecture from scratch. Requirements get lost, clarifying questions come up too late, and cost and security only get looked at once the design is already sold.
+After a discovery call, a presales engineer rereads notes, looks for missing information and drafts a first architecture from a blank page. Requirements get lost and important questions come too late.
 
-This project automates the first draft of that work, while keeping every choice traceable and reviewable by a human.
+This project drafts that work. The presales engineer reviews it and stays responsible for the final design. The copilot never talks to the customer.
 
-**Data:** public documentation and synthetic transcripts only. All companies in the test scenarios are fictional.
+## Where the project stands
 
----
+| Step | Output | Status |
+| --- | --- | --- |
+| 1. Requirements | What the customer needs, each with the transcript lines that prove it | Built, measured |
+| 2. Clarifying questions | What is missing or unclear, with an expected answer format and a working assumption | Built, measured |
+| 3. Deployment model | Public cloud, hybrid or on-premises, or "needs clarification" | Built, measured |
+| 4. Architecture | AWS services linked to requirements, with cited AWS documentation and a Mermaid diagram | First version, not evaluated |
+| 5. Security review | Risks in the design and fixes | Planned |
+| 6. Cost estimate | Monthly cost per component, with assumptions | Planned |
+| 7. Opportunity record | CRM-style JSON | Planned |
 
-## PR/FAQ (working backwards)
+## Results
 
-### Press release
+All results use Amazon Nova Pro and synthetic calls. "Held-out" means that the calls were not used to tune that step.
 
-**Discovery-to-Architecture Copilot cuts the time from first customer call to first architecture draft from days to minutes**
+| Step | Measure | Tuning calls | Held-out calls | Messy calls |
+| --- | --- | --- | --- | --- |
+| 1. Requirements | Expected requirements found | 90% | **90%** (47 of 52, three runs) | 87% (53 of 61) |
+| 1. Requirements | Returned requirements that are correct | 97% | **100%** | 93% |
+| 2. Questions, current version | Planted gaps covered by a question | 81% | **88%** (15 of 17, two runs) | not measured |
+| 2. Questions, previous version | Planted gaps covered by a question | 85% | 82% (14 of 17, three runs) | 56% (15 of 27) |
+| 3. Deployment model | Right model, right status, valid output | 14 to 15 of 16 | **7 of 8** (one run) | included in tuning |
 
-Presales engineers spend hours after every discovery call rereading notes, chasing missing information and drafting a first architecture. Discovery-to-Architecture Copilot takes the transcript of a discovery call and returns, in under a minute: the customer's requirements in a structured form, the questions still to ask, a recommended deployment model, a first architecture hypothesis with sources for every choice, a security review, a monthly cost estimate and an opportunity record ready to paste into a CRM.
+The first version of step 3 got 1 of 8 on the tuning calls. Several prompt versions and a second call that checks the evidence brought it to the level above ([ADR 0002](docs/decisions/0002-check-evidence-for-on-site-systems.md)).
 
-Every output is traceable. Each architecture choice links to the requirement that motivated it and to the source that supports it. When the transcript doesn't contain enough information, the copilot says so and asks, instead of guessing.
+Step 4: 7 of 8 designs pass the automatic checks, which look at format and references, not at design quality. Reading the designs shows real mistakes, listed in [`eval/README.md`](eval/README.md). One example: Windows file servers sent to Amazon EFS, which does not fit Windows.
 
-### FAQ
+### Cost and time per call
 
-**Who is it for?** Presales engineers, solutions architects and cloud consultants preparing a first proposal after a discovery call.
+| Step | Cost | Time |
+| --- | --- | --- |
+| 1 | about 0.016 USD | 22 s |
+| 2 | about 0.02 USD | 20 s |
+| 3 | about 0.01 USD | 5 to 8 s |
+| 4 | about 0.03 USD | 30 s |
 
-**Does it replace the architect?** No. It produces a draft. The architect validates, corrects and owns the final design.
+Costs are estimates: logged tokens at 0.80 USD (input) and 3.20 USD (output) per million, a list price still to be confirmed for the EU inference profile. The target is under 0.10 USD for the seven steps.
 
-**What if the transcript is incomplete?** Missing requirements become clarifying questions, and low-confidence parts are flagged instead of invented.
+### Limits
 
-**Can it recommend not using the public cloud?** Yes. The deployment step can recommend hybrid or on-premises when sovereignty, latency or steady-state cost justify it.
+- Small sets: 4 held-out calls for steps 1 and 2, and 8 for step 3. One missed fact moves the step 1 score by about 2 points.
+- Synthetic calls only. No real customer call has been tested.
+- Step 2 is weaker on messy calls, and its current version has not been measured on them. The held-out set has been used for several versions of step 2.
+- A header line describing the type of call was visible to the model. It is now removed. Step 3 was measured again without it on the 16 tuning calls (14 and 15 of 16). Steps 1 and 2, and the step 3 held-out exam, were not.
+- Known step 3 error: a system outside the project, but with a real reason to stay on site, can make the project hybrid.
 
-**What does one run cost?** Measured per run and per step (tokens, Lambda, retrieval) and published below. Target: under 0.10 USD per run.
+## How it works
 
-**How do you know it works?** An evaluation set of 15 to 20 synthetic transcripts with expected answers, scored automatically and spot-checked by hand.
-
-**What stops it from hallucinating a service or a spec?** Retrieval with citations, Bedrock Guardrails, and an explicit "not enough information" path.
-
----
-
-## What it produces
-
-**Input:** a discovery call transcript (plain text, 1 to 4 pages).
-
-| # | Output | Description |
-|---|---|---|
-| 1 | Requirements | Functional and non-functional (users, scale, latency, availability, data, compliance, budget, timeline), each with a quote from the transcript |
-| 2 | Clarifying questions | What's missing or ambiguous, ranked by impact on the design. The main input for the next customer meeting |
-| 3 | Deployment model | Public cloud, hybrid or on-prem, with justification |
-| 4 | Architecture hypothesis (v0) | A first design to validate in the next meeting: AWS services per component, mapped to requirements, with citations, plus a Mermaid diagram. If key information is missing, it proposes options instead of a single design |
-| 5 | Security review | Risks in the proposed design (exposure, IAM, encryption, data residency) and fixes |
-| 6 | Cost estimate | Monthly estimate per component, with assumptions stated |
-| 7 | Opportunity record | CRM-style JSON: customer need, stakeholders, requirements, next steps |
-
-Every output carries a confidence level (high / medium / low) and the reason for it.
-
----
-
-## Architecture
+A fixed pipeline, not an agent. Each step has its own prompt, its own JSON schema and its own checks, so each one can be measured alone.
 
 ```mermaid
 flowchart LR
-    U[User / React front] --> APIGW[API Gateway]
-    APIGW --> ORCH[Orchestrator<br/>Lambda or Step Functions]
-    ORCH --> S1[1. Extract requirements]
-    S1 --> S2[2. Clarifying questions]
+    T[Transcript] --> S1[1. Requirements]
+    S1 --> S2[2. Questions]
     S2 --> S3[3. Deployment model]
-    S3 --> S4[4. Architecture mapping]
-    S4 --> KB[(Bedrock Knowledge Base)]
-    KB --> MDB[(MongoDB Atlas<br/>vector store)]
-    KB --> S3B[(S3 corpus)]
-    S4 --> S5[5. Security review]
-    S5 --> S6[6. Cost estimate]
-    S6 --> S7[7. Opportunity record]
-    S1 & S2 & S3 & S4 & S5 & S6 & S7 --> BR[Bedrock model<br/>+ Guardrails]
-    ORCH --> CW[CloudWatch<br/>logs, metrics, dashboard]
-    ORCH --> OUT[(S3 outputs)]
+    S3 --> S4[4. Architecture<br/>first version]
+    D[(87 AWS documentation pages<br/>local keyword search)] --> S4
+    S1 & S2 & S3 & S4 <--> B[Amazon Bedrock<br/>Nova Pro, Converse API]
 ```
 
-| Service | Role | Why this one |
-|---|---|---|
-| Amazon S3 | Corpus documents, transcripts, run outputs | Cheap, durable, native source for Knowledge Bases |
-| Amazon Bedrock | Generation for each step | Managed models, no infra, pay per token |
-| Bedrock Knowledge Bases | Ingestion, chunking, embeddings, retrieval with citations | Managed RAG, citations out of the box |
-| MongoDB Atlas | Vector store behind the Knowledge Base | Supported by Bedrock KB, free tier avoids a fixed minimum cost |
-| AWS Secrets Manager | Vector store credentials | No secrets in code |
-| Bedrock Guardrails | Block off-topic, ungrounded or injected content | "I don't know" instead of invented specs |
-| AWS Lambda | Step logic | Serverless, pay per use |
-| AWS Step Functions (option) | Orchestration of the 7 steps | Visual workflow, retries per step |
-| Amazon API Gateway | HTTP API for the front | Managed, throttling |
-| Amazon CloudWatch | Logs, custom metrics (tokens, latency, cost), dashboard | Built in |
-| AWS Budgets | Cost alarm | Keeps spend under control |
+Main design choices:
 
-Architecture decisions are documented as ADRs in [`docs/decisions/`](docs/decisions/).
+- **The model points, the code copies.** The model cites line numbers and the code builds the quote, so a quote cannot be invented. The model can still misread a real line.
+- **Ask, don't guess.** Missing information becomes a question with a working assumption.
+- **Never trust the output as is.** Every answer is checked against a schema, repaired in code when the fix is clear, and logged, valid or not.
+- **A second call checks the evidence** in steps 3 and 4: does this sentence really support the claim?
+- **Local search first.** Step 4 uses keyword search (BM25), with no embeddings. It will be compared with a Bedrock Knowledge Base before choosing ([ADR 0003](docs/decisions/0003-step-4-local-search-and-sentence-citations.md)).
 
----
+### AWS services
 
-## Pipeline
+| Used today | Role |
+| --- | --- |
+| Amazon Bedrock (Converse API, Amazon Nova Pro) | Every model call, from `eu-west-3`, through an EU inference profile that keeps inference in the EU |
+| IAM Identity Center | Sign-in with temporary credentials |
+| AWS Budgets | Cost alarm |
 
-Each step = one prompt + one JSON output schema + one Lambda function. Steps pass a single growing JSON object (`run_state`) to each other. `run_state` carries a `version` (v0 for the first meeting), and requirements and questions keep stable IDs across meetings ([ADR 0001](docs/decisions/0001-stable-ids-and-run-state-versioning.md)).
+| Planned | Role |
+| --- | --- |
+| AWS Lambda, API Gateway | Run each step behind an API |
+| AWS Step Functions (option) | Chain the steps, with retries per step |
+| Amazon S3 | Corpus, transcripts and outputs |
+| Bedrock Knowledge Bases | Managed search with embeddings. Vector store not chosen yet |
+| Bedrock Guardrails | Extra protection against ungrounded or injected content |
+| Amazon CloudWatch | Logs, cost and latency |
 
-| Step | Input | Output (JSON) |
-|---|---|---|
-| 1. Extract requirements | Transcript | `requirements[]` with `id` (R1, R2...), `type`, `category`, `statement`, `evidence_quote`, `confidence` |
-| 2. Clarifying questions | Transcript + requirements | `questions[]` with `id` (Q1, Q2...), `question`, `missing_info`, `why_it_matters`, `answer_format` (number / range / choice / yes-no / text, with unit or options), `assumption` (value used until answered), `priority`, `blocking`, `requirement_ids[]`, `evidence_lines[]`, `status` (open / answered), `confidence` |
-| 3. Deployment model | Requirements | `deployment` with `model`, `drivers[]` |
-| 4. Architecture mapping | Requirements + deployment + retrieval | `components[]` with `service`, `purpose`, `requirement_ids[]`, `citations[]` + diagram |
-| 5. Security review | Architecture | `findings[]` with `risk`, `severity`, `fix` |
-| 6. Cost estimate | Architecture + scale assumptions | `costs[]`, `monthly_total`, `assumptions[]` |
-| 7. Opportunity record | Everything above | `opportunity` (CRM-style schema) |
+## Security
 
-Prompts are versioned in [`prompts/`](prompts/) so every change can be evaluated.
+- **Today:** temporary credentials, no secrets in the repository, synthetic data only. The prompts tell the model to treat the transcript as data, and one test call contains a hidden instruction.
+- **Planned:** one least-privilege IAM role per Lambda, Guardrails, and automatic deletion of outputs.
 
----
+## Run it
 
-## Evaluation
+Needs Python 3.12, an AWS account with access to Amazon Nova Pro on Bedrock, and an AWS CLI profile.
 
-| Metric | What it measures |
-|---|---|
-| Requirement recall / precision | Right requirements found, none invented |
-| Question coverage | Planted missing info actually asked about |
-| Citation validity | Each cited source supports the choice |
-| Faithfulness | Output grounded in transcript and sources |
-| Security detection | Planted weaknesses caught |
-| Cost accuracy | Gap vs AWS Pricing Calculator |
-| Latency, cost per run | Operational metrics |
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+export AWS_PROFILE=<your-profile> AWS_REGION=eu-west-3 LLM_MODEL=eu.amazon.nova-pro-v1:0
 
-Test scenarios cover classic cloud workloads, hybrid and sovereignty constraints, enterprise migrations, security-heavy contexts, data and AI platforms, messy or contradictory customers, and prompt injection attempts.
+# Each step reads the file written by the step before
+SAMPLES=3 RETRY=1 python backend/functions/step1_requirements/handler.py transcripts/scenarios/01_ludora.txt
+python backend/functions/step2_questions/handler.py eval/runs/<step 1 file>
+python backend/functions/step3_deployment/handler.py eval/runs/<step 2 file>
 
-**Results:** coming soon.
+python corpus/fetch.py   # once, before step 4
+python backend/functions/step4_architecture/handler.py eval/runs/<step 3 file>
 
----
-
-## Securing the copilot itself
-
-- Least-privilege IAM role per Lambda
-- Secrets in Secrets Manager, never in code
-- Prompt injection transcripts in the eval set
-- Run outputs deleted automatically after N days (S3 lifecycle rule)
-
----
-
-## Repo structure
-
-```
-discovery-copilot/
-├── README.md
-├── docs/
-│   ├── architecture.md
-│   └── decisions/          # ADRs
-├── prompts/                # one file per step, versioned
-├── schemas/                # JSON schema per step output
-├── backend/functions/      # one folder per Lambda
-├── corpus/                 # list of public sources
-├── transcripts/
-│   ├── scenarios/
-│   └── gold/
-├── eval/                   # eval script + results
-├── frontend/               # React / Vite
-└── .env.example
+# Offline tests, no AWS call
+python -m unittest discover tests
 ```
 
----
+## Find your way around
+
+| Folder | Content |
+| --- | --- |
+| [`backend/`](backend/) | Python code: one folder per step in `functions/`, shared code next to it |
+| [`prompts/`](prompts/) | Every version of every prompt |
+| [`schemas/`](schemas/) | Expected JSON output of each step |
+| [`transcripts/`](transcripts/) | 24 synthetic calls and their expected answers |
+| [`eval/`](eval/) | Scoring scripts, results and every logged run |
+| [`docs/decisions/`](docs/decisions/) | Architecture decision records (ADRs) |
+| [`docs/journal.md`](docs/journal.md) | Work journal |
+| [`corpus/`](corpus/) | List of the AWS pages used by step 4 |
+| [`frontend/`](frontend/) | Placeholder, nothing built yet |
 
 ## Roadmap
 
-- [x] Steps 1 and 2: requirements and clarifying questions
+- [x] Step 1: requirements
+- [x] Step 2: clarifying questions
 - [x] Step 3: deployment model
-- [ ] Step 4: cited architecture (first version running locally, not evaluated yet)
-- [ ] Steps 5 to 7: security review, cost, opportunity record
-- [ ] Evaluation harness and observability dashboard
-- [ ] Guardrails, API and front end
-- [ ] Multi-meeting updates: each new transcript updates the state and versions the architecture (v0 → v1) with a changelog
+- [ ] Step 4: write the expected answers, measure, then fix the design errors
+- [ ] Measure steps 1 and 2 again without the header line, and step 2 on messy calls
+- [ ] Steps 5 to 7: security review, cost estimate, opportunity record
+- [ ] Deployment: Lambda, API, Guardrails, monitoring, web front end
+- [ ] Several meetings: update the draft after each new call
+
+## Product vision (PR/FAQ)
+
+This is a target, in the Amazon "working backwards" style. It does not describe what works today.
+
+> **From first customer call to first architecture draft, in minutes instead of days.** The copilot takes a call transcript and returns the requirements, the questions to ask, a deployment model, a first architecture with a source for every choice, a security review, a cost estimate and a CRM record.
+
+**Who is it for?** Presales engineers, solutions architects and cloud consultants.
+
+**Does it replace the architect?** No. It produces a draft, and the architect validates, corrects and owns the design.
+
+**What if the transcript is incomplete?** Missing information becomes a question, and uncertain parts are flagged.
+
+**Can it recommend not using the public cloud?** Yes. Step 3 can recommend hybrid or on-premises when the customer gives a real reason.
