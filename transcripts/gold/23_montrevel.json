@@ -1,0 +1,6 @@
+{
+  "scenario": "23_montrevel",
+  "transcript": "transcripts/scenarios/23_montrevel.txt",
+  "expected_deployment": "hybrid",
+  "notes": "The replacement of the slot machine system is in the project, and the licence requires it on site: L19 \"The system that records the games and its journal are inside the casino building\"; the regulator refused any exception (L20 \"the commission answered in one line. No.\"). The loyalty app and the analysis can go to the cloud: L9 \"new things are rented services\", and a copy of the journal may leave: L24 \"What we do with a copy is our business\". Public cloud alone would breach the licence, on-premises alone ignores the approved loyalty part, and the open product choice does not change the model."
+}

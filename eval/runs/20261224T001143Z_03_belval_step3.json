@@ -1,0 +1,108 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9320,
+    "output_tokens": 908
+  },
+  "latency_s": 13.24,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the desire to eliminate the server room and migrate applications to the cloud, a public cloud deployment model is recommended. However, due to the requirement to keep customer data on-site, a hybrid approach may be necessary to ensure data remains within the company's premises.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R2"
+          ],
+          "reason": "Migrate existing transport management software, accounting, and shared files to the cloud."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [],
+      "assumptions": [
+        {
+          "text": "The transport management software, accounting, and shared files can be migrated to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the desire to migrate applications to the cloud, but there is a contradiction between this desire and the requirement to keep customer data on-site. Clarification is needed on whether the transport management software, accounting, and shared files can be migrated to the cloud."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L19",
+            "L35"
+          ],
+          "explanation": "Gérard wants to get rid of the server room but also wants the data to stay in the company's offices.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q1"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "transport management software, accounting, shared files",
+        "line": "L15",
+        "words": "",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L35",
+        "rule": "data must stay in the company's offices",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L19",
+          "L35"
+        ],
+        "explanation": "Gérard wants to get rid of the server room but also wants the data to stay in the company's offices.",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step2_run": "eval/runs/20261213T143144Z_03_belval_step2.json"
+}

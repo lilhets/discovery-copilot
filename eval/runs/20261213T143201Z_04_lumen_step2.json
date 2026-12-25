@@ -1,0 +1,366 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7982,
+    "output_tokens": 2571
+  },
+  "latency_s": 16.38,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the acceptable data loss (RPO) and recovery time (RTO) for the platform, especially considering the impact of losing recent orders?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy, and the architecture's resilience.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes, hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a resilient architecture."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected traffic volume for the new markets in Belgium and Switzerland?",
+        "missing_info": "Traffic volume for new markets",
+        "why_it_matters": "Necessary for scaling the platform to handle increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Similar to current traffic",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Required for accurate scaling and resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the size of the database and the volume of product photos?",
+        "missing_info": "Database size and photo volume",
+        "why_it_matters": "Essential for storage planning and performance optimization.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Moderate size, around 100 GB",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for storage and performance considerations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the approved budget for the project, and how does it compare to the current hosting costs?",
+        "missing_info": "Budget amount",
+        "why_it_matters": "Influences technology choices and cost-effectiveness of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Similar to current costs",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary for financial planning and resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How will the team be trained or supported to operate the new platform, given their current lack of cloud experience?",
+        "missing_info": "Operational support plan",
+        "why_it_matters": "Ensures smooth transition and effective management of the new platform.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "External support or training will be required",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for successful adoption and maintenance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How does the existing PHP application expose its data, and what is its current version and license? Can it run in the cloud?",
+        "missing_info": "Application data exposure, version, license, cloud compatibility",
+        "why_it_matters": "Necessary for planning the migration and ensuring compatibility with the new environment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard PHP application, likely compatible with cloud environments",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L11",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for migration planning and architecture design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the current CPU, memory, and storage specifications of the servers hosting the PHP application, and what is the current data volume?",
+        "missing_info": "Server inventory and sizing, current data volume",
+        "why_it_matters": "Essential for accurate resource allocation and performance optimization in the new environment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Moderate specifications, data volume around 100 GB",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L22",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for resource planning and performance considerations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links the solution will depend on, especially between the new platform and any on-premises systems?",
+        "missing_info": "Network links dependencies",
+        "why_it_matters": "Necessary for ensuring reliable communication and data transfer between systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for network planning and reliability."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "How do customers currently log in to the platform, and will this method change with the migration?",
+        "missing_info": "Customer login method",
+        "why_it_matters": "Ensures continuity of user experience and security practices.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Email and password, managed directly in the application",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L38",
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for user experience and security."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the acceptable data loss (RPO) and recovery time (RTO) for the platform, especially considering the impact of losing recent orders?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy, and the architecture's resilience.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes, hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a resilient architecture."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected traffic volume for the new markets in Belgium and Switzerland?",
+        "missing_info": "Traffic volume for new markets",
+        "why_it_matters": "Necessary for scaling the platform to handle increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Similar to current traffic",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Required for accurate scaling and resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the size of the database and the volume of product photos?",
+        "missing_info": "Database size and photo volume",
+        "why_it_matters": "Essential for storage planning and performance optimization.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Moderate size, around 100 GB",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for storage and performance considerations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the approved budget for the project, and how does it compare to the current hosting costs?",
+        "missing_info": "Budget amount",
+        "why_it_matters": "Influences technology choices and cost-effectiveness of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Similar to current costs",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary for financial planning and resource allocation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How will the team be trained or supported to operate the new platform, given their current lack of cloud experience?",
+        "missing_info": "Operational support plan",
+        "why_it_matters": "Ensures smooth transition and effective management of the new platform.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "External support or training will be required",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for successful adoption and maintenance."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

@@ -1,0 +1,172 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8290,
+    "output_tokens": 1844
+  },
+  "latency_s": 10.55,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "The solution will be primarily hosted in AWS to ensure scalability and reliability during peak traffic times, with the ERP remaining on-premises in Lyon for near real-time stock synchronization. Customer data will be stored in an EU region to comply with GDPR.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R5",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "reason": "These requirements drive the need for a scalable, reliable, and compliant solution that can handle peak traffic, store customer data within the EU, and integrate with the on-premises ERP."
+        },
+        {
+          "requirement_ids": [
+            "R6",
+            "R12",
+            "R13"
+          ],
+          "reason": "These requirements necessitate the ERP to remain on-premises in Lyon for near real-time stock synchronization."
+        }
+      ],
+      "on_premises_parts": [
+        "ERP in Lyon for near real-time stock synchronization"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To store customer data within the EU as required by GDPR."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "RPO of 1 hour and RTO of 4 hours",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "API-based integration for ERP",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "10% growth per season for product images",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "99.9% availability",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "Managed by Ludora's tech team",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "Standard server configurations",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard licenses and versions",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "Standard network configurations",
+          "question_ids": [
+            "Q8"
+          ]
+        },
+        {
+          "text": "Standard login methods",
+          "question_ids": [
+            "Q9"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements, but some assumptions need confirmation, especially regarding the ERP integration method and the exact availability target."
+      },
+      "blocking_question_ids": [],
+      "status": "proposed"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "RPO of 15 minutes and RTO of 1 hour",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "ERP uses a proprietary protocol for data exposure",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "20% growth per season for product images",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "99.5% availability",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "Managed by a third-party provider",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "Custom server configurations",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "Custom PHP version with specific cloud incompatibilities",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "Custom network configurations with high latency",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q9",
+      "other_answer": "Custom authentication methods",
+      "model_then": "hybrid"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

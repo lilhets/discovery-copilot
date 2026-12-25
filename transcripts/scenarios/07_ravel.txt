@@ -1,0 +1,93 @@
+Scenario 07: Groupe Ravel, industrial packaging group
+Type: enterprise migration (SAP ECC and Windows estate, data center exit)
+Call: first discovery call, 75 minutes, on site
+Participants:
+  - Presales: presales engineer
+  - Christine (CIO, Groupe Ravel)
+  - Olivier (Infrastructure Manager, Groupe Ravel)
+  - Hakim (SAP Basis Lead, Groupe Ravel)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thanks for having me on site. I'd like to understand the scope, the business constraints and the technical landscape, and I'll finish with a summary and next steps. Christine, maybe you can start with why now?
+
+[Christine] Our data center lease in Lyon ends in September next year, and the board decided not to renew it. We want to move what's in it to the cloud. That's the trigger.
+
+[Presales] What runs in that data center?
+
+[Olivier] Two big blocks. SAP ECC 6.0, our ERP, on an Oracle database. And around 180 Windows servers on VMware: file servers, our Active Directory, a few SQL Server databases for business applications, the print servers, and so on.
+
+[Presales] Let's start with SAP. How big is it?
+
+[Hakim] The database is about 4 terabytes. Around 1,200 named users, about 400 connected at the same time on a normal day. It runs finance, purchasing, production planning and logistics for our six plants.
+
+[Presales] Is the plan to move SAP as it is, or to convert it to S/4HANA at the same time?
+
+[Christine] As it is. S/4HANA is a separate program, we'll start it in two or three years. For this project we move ECC with the least change possible. Same version, same Oracle database if we can.
+
+[Hakim] If Oracle is a problem in the cloud, we could consider moving the database to another engine, but that's a risk I'd rather not take before the deadline.
+
+[Presales] How critical is SAP during the month?
+
+[Hakim] Very. Month-end closing is the worst moment, the first three working days of each month. If SAP is down then, finance can't close. During those days we can't accept more than one hour of downtime.
+
+[Presales] What about disaster recovery?
+
+[Christine] Today we have a secondary site in Grenoble. Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours. We want at least the same in the cloud.
+
+[Presales] How do the plants reach SAP today?
+
+[Olivier] Through an MPLS network from our operator. Each plant has a 200 megabit link. The production lines print their labels from SAP, so if the response time gets worse, the lines slow down.
+
+[Presales] Do you have numbers on that response time?
+
+[Olivier] Not really. People complain when it's slow. I'd need to measure.
+
+[Presales] Which systems does SAP exchange data with?
+
+[Hakim] A lot. The warehouse management system, EDI with our big customers, the banks, the payroll provider. I'd say around forty interfaces, but I don't have a complete list.
+
+[Presales] Let's move to the Windows side. What's important there?
+
+[Olivier] We have two Active Directory domains, one from an old acquisition. We want to keep them as they are for now, merging them is another project. The file servers hold about 30 terabytes. People in the plants use them every day.
+
+[Presales] And the SQL Server databases?
+
+[Olivier] About fifteen, for smaller business applications. Most are small, under 100 gigabytes.
+
+[Presales] How are those servers licensed?
+
+[Olivier] We have Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server. We'd like to reuse those licences rather than pay again.
+
+[Presales] Is there anything you're explicitly keeping out?
+
+[Christine] Email. We're moving from Exchange to Microsoft 365, but that's a different project with a different partner. And the plants' own industrial systems stay in the plants.
+
+[Presales] Who will operate the platform after the move?
+
+[Olivier] My team, twelve people. Very strong on VMware and Windows, some Linux. Nobody has cloud experience yet. We'll need training, and I'd like the platform to look as familiar as possible at first.
+
+[Presales] Where must the data be?
+
+[Christine] In the European Union. We have customers in the defence supply chain who audit us on that.
+
+[Presales] Any security requirements from those audits?
+
+[Christine] Encryption of data at rest, administrator access with multi-factor authentication, and logs we can hand to an auditor. Nothing exotic.
+
+[Presales] What about the budget?
+
+[Christine] The data center costs us about 1.9 million euros a year, everything included: lease, power, hardware, maintenance. The board expects the cloud to cost no more than that once we've moved. The migration itself has its own budget, still being validated.
+
+[Presales] And the timeline beyond the September deadline?
+
+[Christine] Everything must be out by the end of August, so we have a margin. Ideally SAP moves in a quiet period, so not at month end, and not in December.
+
+[Presales] Let me summarise. You're leaving the Lyon data center by the end of August. SAP ECC moves as it is, with its Oracle database if possible, with at most one hour of downtime during month-end closing, a 15-minute data loss target and a 4-hour restart target. The plants must keep today's response time over the MPLS. On the Windows side, two Active Directory domains kept as they are, 30 terabytes of file shares and about fifteen SQL Server databases, reusing your licences. Data in the EU, encryption, MFA for admins, audit logs. Running cost no higher than 1.9 million euros a year. Email and plant systems are out of scope. Is that right?
+
+[Christine] That's it.
+
+[Presales] Open questions: the full list of SAP interfaces, the current response times from the plants, the migration budget, and the network design to the cloud. Hakim, could you share the interface inventory, even partial?
+
+[Hakim] I'll extract what we have by next week.

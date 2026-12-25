@@ -1,0 +1,652 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v3",
+  "config": {
+    "plan_version": "step4_plan.v3",
+    "prompt_version": "step4_architecture.v3",
+    "verify_version": "step4_verify.v2",
+    "passages": 8,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 19307,
+    "output_tokens": 4974
+  },
+  "latency_s": 34.52,
+  "calls": 3,
+  "valid": false,
+  "errors": [
+    "C13: passage D615 is about Amazon CloudWatch, not AWS Managed Services",
+    "C13: passage D642 is about Amazon CloudWatch, not AWS Managed Services",
+    "C13 appears in no connection"
+  ],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "the model is public_cloud: no component can be on_premises (an existing system is external)",
+    "requirements in no component and not in not_covered: R7"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "Web Application",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R10",
+          "R11"
+        ],
+        "query": "run a PHP application with auto-scaling to handle peak traffic"
+      },
+      {
+        "name": "Content Delivery Network",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R2"
+        ],
+        "query": "cache and deliver static content to users globally"
+      },
+      {
+        "name": "Image Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "store and serve high-resolution product images"
+      },
+      {
+        "name": "Customer Data Storage",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "query": "store customer accounts, names, delivery addresses, emails, and order history within the EU"
+      },
+      {
+        "name": "ERP Integration",
+        "service": "AWS DataSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "query": "sync stock levels in near real-time with an on-premises ERP"
+      },
+      {
+        "name": "On-premises ERP",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "query": "existing ERP system in Lyon for stock synchronization"
+      },
+      {
+        "name": "Payment Processing",
+        "service": "Amazon SNS",
+        "location": "aws",
+        "requirement_ids": [
+          "R14"
+        ],
+        "query": "integrate with Stripe for payment processing without storing card numbers"
+      },
+      {
+        "name": "Stripe",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R14"
+        ],
+        "query": "process payments"
+      },
+      {
+        "name": "Load Balancer",
+        "service": "Elastic Load Balancing",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R11"
+        ],
+        "query": "distribute incoming application traffic across multiple targets"
+      },
+      {
+        "name": "DDoS Protection",
+        "service": "AWS Shield",
+        "location": "aws",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "protect against DDoS attacks"
+      },
+      {
+        "name": "Web Application Firewall",
+        "service": "AWS WAF",
+        "location": "aws",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "protect web applications from common web exploits"
+      },
+      {
+        "name": "Monitoring and Logging",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "monitor and log application performance and user activity"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D1221",
+    "D1134",
+    "D1147",
+    "D1149",
+    "D1197",
+    "D1196",
+    "D1157",
+    "D1132",
+    "D531",
+    "D526",
+    "D498",
+    "D513",
+    "D518",
+    "D512",
+    "D501",
+    "D515",
+    "D2874",
+    "D2801",
+    "D3099",
+    "D2987",
+    "D2918",
+    "D2832",
+    "D2927",
+    "D2845",
+    "D2556",
+    "D2705",
+    "D2554",
+    "D2559",
+    "D2610",
+    "D2700",
+    "D2684",
+    "D2642",
+    "D800",
+    "D799",
+    "D796",
+    "D797",
+    "D798",
+    "D801",
+    "D802",
+    "D803",
+    "D3188",
+    "D3174",
+    "D3161",
+    "D3162",
+    "D3163",
+    "D3164",
+    "D3165",
+    "D3166",
+    "D2203",
+    "D2196",
+    "D2260",
+    "D2252",
+    "D2291",
+    "D2211",
+    "D2263",
+    "D2197",
+    "D3267",
+    "D3290",
+    "D3272",
+    "D3271",
+    "D3275",
+    "D3288",
+    "D3287",
+    "D3293",
+    "D3807",
+    "D3780",
+    "D3810",
+    "D3796",
+    "D3777",
+    "D3812",
+    "D3799",
+    "D3790",
+    "D662",
+    "D634",
+    "D664",
+    "D632",
+    "D648",
+    "D635",
+    "D642",
+    "D615"
+  ],
+  "citations": {},
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "Web Application",
+          "service": "Amazon EC2",
+          "location": "aws",
+          "purpose": "Run a PHP application with auto-scaling to handle peak traffic.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R10",
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1134",
+              "quote": "You can add capacity (scale up) to handle compute-heavy tasks, such as monthly or yearly processes, or spikes in website traffic.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            },
+            {
+              "passage_id": "D1147",
+              "quote": "Helps ensure you have the correct number of Amazon EC2 instances available to handle the load for your application.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "EC2 is chosen for its ability to scale and handle traffic spikes, but other services like Lambda could also be considered."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "Content Delivery Network",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Cache and deliver static content to users globally.",
+          "requirement_ids": [
+            "R2"
+          ],
+          "citations": [
+            {
+              "passage_id": "D498",
+              "quote": "Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            },
+            {
+              "passage_id": "D501",
+              "quote": "If the content is already in the edge location with the lowest latency, CloudFront delivers it immediately.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "CloudFront is directly required to ensure product pages load quickly, especially on mobile devices."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Image Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Store and serve high-resolution product images.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2832",
+              "quote": "A general purpose bucket is a container for objects stored in Amazon S3, and you can store any number of objects in a bucket and across all storage classes (except for S3 Express One Zone), so you can redundantly store objects across multiple Availability Zones.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            },
+            {
+              "passage_id": "D2927",
+              "quote": "Amazon S3 achieves high availability by replicating data across multiple servers within AWS data centers.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "S3 is required to handle the storage of 2 terabytes of high-resolution images with expected growth."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Customer Data Storage",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Store customer accounts, names, delivery addresses, emails, and order history within the EU.",
+          "requirement_ids": [
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2556",
+              "quote": "The DB instances reside in private subnets within different Availability Zones (AZs) within the same Virtual Private Cloud (VPC).",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            },
+            {
+              "passage_id": "D2559",
+              "quote": "Both DB instances are in private subnets within the VPC, which means that internet users can't access them directly.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "RDS is required to store customer data within the EU to comply with GDPR."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "ERP Integration",
+          "service": "AWS DataSync",
+          "location": "aws",
+          "purpose": "Sync stock levels in near real-time with an on-premises ERP.",
+          "requirement_ids": [
+            "R6",
+            "R12",
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D796",
+              "quote": "AWS DataSync is a secure, reliable, high‐speed file transfer service that helps you quickly and easily transfer your file or object data to, from, and between AWS storage services.",
+              "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+            },
+            {
+              "passage_id": "D801",
+              "quote": "Replicate data – Copy data into most Amazon S3 storage classes, choosing the most cost-effective one for your needs.",
+              "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "DataSync is chosen for its ability to transfer data securely and efficiently, but other integration methods could be considered."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "On-premises ERP",
+          "service": null,
+          "location": "external",
+          "purpose": "Existing ERP system in Lyon for stock synchronization.",
+          "requirement_ids": [
+            "R6",
+            "R12",
+            "R13"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "The on-premises ERP is a given requirement for stock synchronization."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Payment Processing",
+          "service": "Amazon SNS",
+          "location": "aws",
+          "purpose": "Integrate with Stripe for payment processing without storing card numbers.",
+          "requirement_ids": [
+            "R14"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3161",
+              "quote": "Amazon Simple Notification Service (Amazon SNS) is a fully managed service that provides message delivery from publishers (producers) to subscribers (consumers).",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+            },
+            {
+              "passage_id": "D3163",
+              "quote": "In SNS, publishers send messages to a topic, which acts as a communication channel.",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "SNS is chosen for its ability to handle message delivery, but other services like SQS could also be considered."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Stripe",
+          "service": null,
+          "location": "external",
+          "purpose": "Process payments.",
+          "requirement_ids": [
+            "R14"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "Stripe is a given requirement for payment processing."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Load Balancer",
+          "service": "Elastic Load Balancing",
+          "location": "aws",
+          "purpose": "Distribute incoming application traffic across multiple targets.",
+          "requirement_ids": [
+            "R1",
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2203",
+              "quote": "The load balancer distributes incoming application traffic across multiple targets, such as EC2 instances, in multiple Availability Zones.",
+              "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+            },
+            {
+              "passage_id": "D2197",
+              "quote": "It monitors the health of its registered targets, and routes traffic only to the healthy targets.",
+              "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "ELB is required to ensure the website stays up during peak traffic times."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "DDoS Protection",
+          "service": "AWS Shield",
+          "location": "aws",
+          "purpose": "Protect against DDoS attacks.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3272",
+              "quote": "When you build your application on AWS, you receive automatic protection by AWS against common volumetric DDoS attack vectors, like UDP reflection attacks and TCP SYN floods.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+            },
+            {
+              "passage_id": "D3287",
+              "quote": "AWS Shield Standard and AWS Shield Advanced provide protections against Distributed Denial of Service (DDoS) attacks for AWS resources at the network and transport layers (layer 3 and 4) and the application layer (layer 7).",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Shield is required to protect the website from DDoS attacks during peak traffic times."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Web Application Firewall",
+          "service": "AWS WAF",
+          "location": "aws",
+          "purpose": "Protect web applications from common web exploits.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citations": [
+            {
+              "passage_id": "D3807",
+              "quote": "AWS WAF is a web application firewall that lets you monitor the HTTP(S) requests that are forwarded to your protected web application resources.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+            },
+            {
+              "passage_id": "D3790",
+              "quote": "Additional protection against web attacks using criteria that you specify.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "WAF is required to protect the web application from common web exploits."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "Monitoring and Logging",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Monitor and log application performance and user activity.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citations": [
+            {
+              "passage_id": "D615",
+              "quote": "Amazon CloudWatch monitors your Amazon Web Services (AWS) resources and the applications you run on AWS in real time, and offers many tools to give you system-wide observability of your application performance, operational health, and resource utilization.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            },
+            {
+              "passage_id": "D642",
+              "quote": "Logs ingested from AWS services and custom applications are stored in log groups and streams for easy organization.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "CloudWatch is required to monitor and log application performance and user activity."
+          }
+        },
+        {
+          "id": "C13",
+          "name": "Managed Services",
+          "service": "AWS Managed Services",
+          "location": "aws",
+          "purpose": "Provide managed services to reduce server management tasks for the small tech team.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [
+            {
+              "passage_id": "D615",
+              "quote": "Amazon CloudWatch monitors your Amazon Web Services (AWS) resources and the applications you run on AWS in real time, and offers many tools to give you system-wide observability of your application performance, operational health, and resource utilization.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            },
+            {
+              "passage_id": "D642",
+              "quote": "Logs ingested from AWS services and custom applications are stored in log groups and streams for easy organization.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Managed Services is required to provide managed services as per the requirement."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C9",
+          "label": "traffic distribution"
+        },
+        {
+          "from": "C9",
+          "to": "C1",
+          "label": "load balancing"
+        },
+        {
+          "from": "C1",
+          "to": "C10",
+          "label": "DDoS protection"
+        },
+        {
+          "from": "C1",
+          "to": "C11",
+          "label": "web protection"
+        },
+        {
+          "from": "C1",
+          "to": "C12",
+          "label": "monitoring"
+        },
+        {
+          "from": "C2",
+          "to": "C1",
+          "label": "content delivery"
+        },
+        {
+          "from": "C3",
+          "to": "C1",
+          "label": "image storage"
+        },
+        {
+          "from": "C4",
+          "to": "C1",
+          "label": "data storage"
+        },
+        {
+          "from": "C5",
+          "to": "C6",
+          "label": "stock synchronization"
+        },
+        {
+          "from": "C7",
+          "to": "C8",
+          "label": "payment processing"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R8",
+          "reason": "The timeline requirement is not directly addressed by any component but is a project constraint."
+        },
+        {
+          "requirement_id": "R9",
+          "reason": "The budget requirement is not directly addressed by any component but is a project constraint."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "May require additional components for backup and disaster recovery."
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Different integration method",
+          "change": "May require a different service or additional components for ERP integration."
+        },
+        {
+          "question_ids": [
+            "Q4"
+          ],
+          "if_answer": "Different availability target",
+          "change": "May require additional components or configuration changes to meet the new target."
+        }
+      ]
+    }
+  },
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step3_run": "eval/runs/20261224T003730Z_01_ludora_step3.json"
+}

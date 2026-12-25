@@ -1,0 +1,347 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4395,
+    "output_tokens": 1938
+  },
+  "latency_s": 11.74,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L55"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L49"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L42",
+        "L43"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L44",
+        "L45"
+      ]
+    },
+    {
+      "topic": "OPS3",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L46",
+        "L47"
+      ]
+    },
+    {
+      "topic": "SEC1",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L38",
+        "L39"
+      ]
+    },
+    {
+      "topic": "SEC2",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L34",
+        "L35"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L36",
+        "L37"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "item": "Maison Lumen",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "REL1",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L29",
+        "L30",
+        "L31"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "item": "Maison Lumen",
+      "status": "gap",
+      "lines": [
+        "L31",
+        "L32",
+        "L33"
+      ]
+    },
+    {
+      "topic": "REL3",
+      "item": "Maison Lumen",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "REL4",
+      "item": "Maison Lumen",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L15",
+        "L16",
+        "L17",
+        "L18"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "item": "Maison Lumen",
+      "status": "answered",
+      "lines": [
+        "L27",
+        "L28"
+      ]
+    },
+    {
+      "topic": "PERF3",
+      "item": "Maison Lumen",
+      "status": "gap",
+      "lines": [
+        "L23",
+        "L24"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "payment provider",
+      "status": "answered",
+      "lines": [
+        "L40",
+        "L41"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "emailing tool",
+      "status": "answered",
+      "lines": [
+        "L40",
+        "L41"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "warehouse software",
+      "status": "answered",
+      "lines": [
+        "L40",
+        "L41"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "item": "PHP application",
+      "status": "answered",
+      "lines": [
+        "L11",
+        "L12",
+        "L21",
+        "L22"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "item": "Maison Lumen",
+      "status": "gap",
+      "lines": [
+        "L50",
+        "L51",
+        "L52",
+        "L53"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "item": "Maison Lumen",
+      "status": "not_relevant",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "What is the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "Database and photos size",
+        "why_it_matters": "To determine the storage requirements and potential migration challenges.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Database size of 10 GB and photos size of 5 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned they would need to check the database size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders can you afford to lose in case of a system failure, and what is the maximum acceptable downtime for order processing?",
+        "missing_info": "Acceptable data loss and recovery time (RPO and RTO)",
+        "why_it_matters": "To define the appropriate backup and recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Lose up to 1 hour of orders, 4 hours to recover",
+            "Lose up to 4 hours of orders, 8 hours to recover",
+            "No data loss, immediate recovery"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32",
+          "L33"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer indicated this as an open question."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected traffic volume in Belgium and Switzerland after the launch?",
+        "missing_info": "Traffic in new countries",
+        "why_it_matters": "To scale the platform appropriately for the new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors per day"
+        },
+        "assumption": "10% of current French traffic.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer mentioned launching in new countries but did not provide traffic estimates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the approved budget for the project, and how does it compare to your current hosting costs?",
+        "missing_info": "Budget",
+        "why_it_matters": "To ensure the proposed solution fits within the financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget similar to current hosting costs.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L52",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer indicated they are still working on the budget."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

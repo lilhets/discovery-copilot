@@ -1,0 +1,161 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8031,
+    "output_tokens": 1967
+  },
+  "latency_s": 13.12,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How fresh does the e-commerce data need to be for the dashboards?",
+        "missing_info": "Freshness of e-commerce data",
+        "why_it_matters": "Determines the data ingestion frequency and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within minutes)",
+            "Hourly",
+            "Daily"
+          ]
+        },
+        "assumption": "Daily updates for e-commerce data.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an open question about the freshness of e-commerce data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How long do you plan to keep the sales data on the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Affects storage requirements and potential need for data archiving or deletion processes.",
+        "answer_format": {
+          "type": "range",
+          "unit": "years"
+        },
+        "assumption": "Five years of data retention.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an open question about data retention."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected peak usage time for the dashboards?",
+        "missing_info": "Peak usage time",
+        "why_it_matters": "Helps in designing the system to handle peak loads efficiently.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Peak usage around 8 AM when store managers access the dashboards.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not provide information about peak usage times."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 4 hours and RTO of 24 hours",
+            "RPO of 24 hours and RTO of 48 hours"
+          ]
+        },
+        "assumption": "RPO of 4 hours and RTO of 24 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the need for an assumption about RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you provide more details about the network link to the server room where the SQL Server database is located?",
+        "missing_info": "Network link details",
+        "why_it_matters": "Affects data transfer speed and reliability between the platform and the SQL Server database.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Sufficient bandwidth and reliability for data transfer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an open question about the network link."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

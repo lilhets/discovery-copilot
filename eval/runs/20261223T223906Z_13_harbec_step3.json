@@ -1,0 +1,127 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5698,
+    "output_tokens": 640
+  },
+  "latency_s": 4.91,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for reduced build times, parallel builds, and the requirement for dedicated game servers with low latency, a public cloud deployment is recommended. This will allow for scalable infrastructure to handle the expected player load and provide the necessary performance for a good gaming experience.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R8",
+            "R12",
+            "R13",
+            "R14"
+          ],
+          "reason": "The need for reduced build times, parallel builds, low latency for players, GDPR compliance, high uptime, and managed services due to limited operations experience."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To serve players in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "To serve players in North America"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The uptime requirement during the launch week is 99.9%.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The budget for game servers is similar to the build tools, around 8000 EUR per month.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The acceptable data loss (RPO) is 10 minutes and the recovery time (RTO) is 1 hour.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "The 95th percentile latency requirement is 70 milliseconds.",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "The player base is expected to grow by 10% per month beyond the first weekend of early access.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard GDPR requirements for data protection apply.",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "There are 10 remote artists in Montreal and Lisbon.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the need for scalable infrastructure and low latency, but some assumptions about the exact requirements and budget need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L40",
+        "words": "",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L32",
+        "rule": "GDPR compliance for European players",
+        "rule_type": "certification",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}

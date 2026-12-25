@@ -1,0 +1,80 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4094,
+    "output_tokens": 339
+  },
+  "latency_s": 3.29,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for high availability, scalability, and managed services, a public cloud deployment is recommended. The customer data will be stored in an EU region to comply with GDPR requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R5",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "reason": "The need for high availability, scalability, managed services, and GDPR compliance drives the public cloud deployment."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with GDPR, customer data must be stored within the EU."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer's requirements and constraints clearly point towards a public cloud deployment with data stored in an EU region."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

@@ -1,0 +1,181 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L2"
+    ],
+    "predicted": "The platform must accept card payments online and in store, and receive transfers.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite."
+  },
+  "R2": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The platform must run on Kubernetes.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite.",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The platform processes about 2 million transactions a month today, growing by about 8% a month, with a target of 10 million a month within two years.",
+    "gold": "About 2 million transactions a month, growing about 8% a month, 10 million a month within two years."
+  },
+  "R4": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The payment authorisation API must answer in under 300 milliseconds for 99% of requests.",
+    "gold": "Payment authorisation API under 300 ms for 99% of requests."
+  },
+  "R5": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.56,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The payment API must have 99.95% availability, and the merchant dashboard can be less, with 99.5% being fine.",
+    "gold": "99.95% availability for the payment API (contractual); 99.5% for the merchant dashboard."
+  },
+  "R6": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The platform must be able to recover from the loss of a whole region with zero data loss for payments, and the payment service must be back within one hour.",
+    "gold": "Survive the loss of a whole region; zero data loss for payments and recovery within one hour."
+  },
+  "R7": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The platform must be PCI DSS level 1 compliant, with card numbers stored in a tokenisation vault and everything else seeing only tokens. The vault and its keys are the most sensitive part.",
+    "gold": "PCI DSS level 1: card numbers only in a tokenisation vault, keys in hardware security modules at the same level as today."
+  },
+  "R8": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.47,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The platform must comply with DORA, including notifying the ACPR before outsourcing a critical function to a cloud provider and having an exit plan.",
+    "gold": "DORA: notify the ACPR before outsourcing a critical function, and have a documented, demonstrable exit plan."
+  },
+  "R9": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.68,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "All data must be stored in the European Union, and audit logs must be kept for five years and be impossible to alter.",
+    "gold": "Data in the European Union; audit logs kept five years and immutable."
+  },
+  "R10": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.65,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The platform must connect to the card networks through the acquiring partner, the SEPA transfer system through the bank, and the merchants' e-commerce plugins through the public API. These connections must keep working during the migration.",
+    "gold": "Keep the connections to the card networks (via the acquirer), SEPA (via the bank) and the merchants' plugins (public API) working during the migration."
+  },
+  "R11": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The notification to the ACPR must be filed before any production workload moves. Payments cannot move before September, while the dashboard and internal tools could move from April.",
+    "gold": "Payments move from September at the earliest, after the ACPR notification; dashboard and internal tools from April."
+  },
+  "R12": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The infrastructure budget is around 60,000 euros a month for the first year, with a projection needed for 10 million transactions a month.",
+    "gold": "About 60,000 EUR a month for infrastructure in the first year."
+  },
+  "R13": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.56,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "The migration must not cause planned downtime for the payment API, though the dashboard can have a maintenance window at night.",
+    "gold": "No planned downtime on the payment API during the migration; a night maintenance window is acceptable for the dashboard."
+  },
+  "R14": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The platform will be operated by 25 engineers, including a platform team of five with expertise in Kubernetes, Terraform, and PostgreSQL.",
+    "gold": "25 engineers with a five-person platform team skilled in Kubernetes, Terraform and PostgreSQL.",
+    "reviewed": true
+  },
+  "R15": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must comply with PCI DSS level 1, with keys stored in hardware security modules.",
+    "gold": "PCI DSS level 1: card numbers only in a tokenisation vault, keys in hardware security modules at the same level as today."
+  },
+  "R16": {
+    "gold_ids": [
+      "R9",
+      "R10"
+    ],
+    "similarity": 0.46,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The system must keep existing connections live during the migration, with no planned downtime for the payment API.",
+    "gold": "Keep the connections to the card networks (via the acquirer), SEPA (via the bank) and the merchants' plugins (public API) working during the migration."
+  }
+}

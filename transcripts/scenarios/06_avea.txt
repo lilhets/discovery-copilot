@@ -1,0 +1,87 @@
+Scenario 06: Cliniques Avea, network of ophthalmology clinics
+Type: security-heavy (health data, patient portal)
+Call: first discovery call, 60 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Laurent (Medical Director, Cliniques Avea)
+  - Nadia (Data Protection Officer, Cliniques Avea)
+  - Paul (IT Manager, Cliniques Avea)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you all for your time. Today I'd like to understand the project, the data involved and your constraints. I won't present anything, and I'll end with a summary. Shall we start with the context?
+
+[Laurent] Sure. We're a network of nine ophthalmology clinics in the west of France. About 60,000 patients a year. The project is a patient portal.
+
+[Presales] What should the portal do?
+
+[Laurent] Three things. Patients book and move their appointments. They download their prescriptions and their exam results. And referring doctors, the general practitioners who send us patients, can see the exam images of the patients they referred.
+
+[Presales] What are those exam images?
+
+[Paul] Mainly retinal scans and OCT images. They come from the imaging machines in each clinic and are stored in a PACS, an imaging server, on site in each clinic. Today it's about 15 terabytes across the nine clinics, and it grows by roughly 3 terabytes a year.
+
+[Presales] How are appointments handled today?
+
+[Paul] Through an online booking provider that patients already know. We want to keep it, the portal has to use its interface rather than replace it.
+
+[Presales] And the patient records?
+
+[Paul] Our patient record software is hosted by its vendor. It has an API. The portal must read the prescriptions and results from it.
+
+[Presales] Nadia, what are the rules around this data?
+
+[Nadia] It's health data, so in France any hosting of it must be done by a provider certified HDS, Hebergeur de Donnees de Sante. That's a legal obligation, not a preference. And the data stays in France.
+
+[Presales] Understood. Any other requirements on your side?
+
+[Nadia] Patients must log in with two-factor authentication. And every access to a patient's data must be logged, who saw what and when, and we keep those logs for at least six months.
+
+[Presales] For the referring doctors, how should access work?
+
+[Nadia] A doctor only sees the patients they referred to us, nothing else. And only for the duration of the care episode.
+
+[Laurent] Ideally they'd see the images immediately, from anywhere. Today we burn CDs, it's absurd.
+
+[Nadia] As long as the images leaving the clinic stay within the HDS hosting and the access rules. That's not negotiable for me.
+
+[Presales] How many people would use the portal?
+
+[Paul] Patients mainly. If half of them use it, that's 30,000 people a year, with peaks on Monday mornings when people book. Plus around 400 referring doctors. And our 140 staff.
+
+[Presales] What happens if the portal is down?
+
+[Laurent] It's annoying, patients call instead. A few hours at night is fine. But the clinics themselves must keep working even if the internet is down. The imaging and the consultations can't depend on the portal.
+
+[Presales] So the clinic systems stay local, and the portal is a layer on top?
+
+[Laurent] Exactly.
+
+[Presales] How long must you keep exam images?
+
+[Nadia] For medical records it's twenty years in France. I need to check whether the portal itself has to keep them that long, or only show what the PACS keeps.
+
+[Presales] Who would run this day to day?
+
+[Paul] We're two in IT, for nine clinics. We know Windows and our network, not much more. We'd rely on a provider or managed services, we can't operate something complex.
+
+[Presales] Is there a timeline?
+
+[Laurent] A pilot in two clinics, Nantes and Angers, by June. The other seven by the end of the year.
+
+[Presales] And a budget?
+
+[Laurent] Not decided. The board will want a yearly cost per clinic.
+
+[Presales] Anything you see for later?
+
+[Laurent] Video teleconsultation, eventually. But not in this project.
+
+[Presales] Let me summarise. A patient portal for booking, documents and exam images, plus access for referring doctors limited to their own patients. The portal uses your booking provider and your patient record software through their interfaces, and reads images from the PACS in each clinic. Hosting must be HDS certified and in France, with two-factor login for patients and access logs kept six months. Clinics must keep working without internet. Pilot in two clinics by June, all nine by year end. Is that correct?
+
+[Nadia] Yes. And please plan for the retention question, I'll confirm.
+
+[Presales] Noted. Open questions: retention in the portal, the budget, the portal traffic, and how images are pulled from the PACS. Paul, could you send me the PACS model and the API documentation of the patient record software?
+
+[Paul] I'll send them this week.

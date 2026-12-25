@@ -1,0 +1,137 @@
+{
+  "R1": {
+    "similarity": 0.58,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must handle the current functionality of the website, including choosing a bouquet, picking a delivery date and a two-hour delivery slot, paying, and tracking the delivery.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R2": {
+    "similarity": 0.52,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must integrate with a local courier company's API for delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R3": {
+    "similarity": 0.61,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must integrate with the payment provider's hosted page for processing payments.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop.",
+    "gold_ids": [
+      "R6"
+    ]
+  },
+  "R4": {
+    "similarity": 0.27,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The system must store approximately 25,000 customer accounts, including names, addresses, phone numbers, and personal messages.",
+    "gold": "About 25,000 customer accounts with personal data, including personal card messages.",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R5": {
+    "similarity": 0.6,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Customer data must be stored in France or at least in Europe.",
+    "gold": "Data stored in France, or at least in Europe.",
+    "gold_ids": [
+      "R8"
+    ]
+  },
+  "R6": {
+    "similarity": 0.56,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The system must handle normal traffic of about 1,500 visitors per day and peak traffic of about 30,000 visitors per day during Valentine's Day and Mother's Day.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date.",
+    "gold_ids": [
+      "R3",
+      "R2"
+    ],
+    "reviewed": true
+  },
+  "R7": {
+    "similarity": 0.32,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "Pages must load faster than the current four or five seconds at peak times, especially on mobile devices.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R8": {
+    "similarity": 0.4,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must ensure high availability, especially during the three days before Valentine's Day or Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable.",
+    "gold_ids": [
+      "R10"
+    ]
+  },
+  "R9": {
+    "similarity": 0.46,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The system will be operated by a non-technical manager and a freelancer with knowledge of WordPress, PHP, and some server work.",
+    "gold": "Run by a non-technical manager and a freelancer who knows WordPress, PHP and some server work; nobody knows the cloud.",
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R10": {
+    "similarity": 0.37,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must retain WordPress and WooCommerce as the e-commerce platform.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop.",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R11": {
+    "similarity": 0.58,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The budget for the system is approximately 400 euros per month, with potential increases during peak times.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today).",
+    "gold_ids": [
+      "R12"
+    ]
+  },
+  "R12": {
+    "similarity": 0.69,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The system must be ready by mid-January, with at least two weeks of testing before the next Valentine's Day.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day.",
+    "gold_ids": [
+      "R13"
+    ]
+  }
+}

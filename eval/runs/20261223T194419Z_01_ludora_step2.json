@@ -1,0 +1,358 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8056,
+    "output_tokens": 2509
+  },
+  "latency_s": 15.53,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the customer data, especially considering the critical nature of the sales periods?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a robust backup and recovery plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the exact API or method the ERP uses to expose stock data, and whether it can be accessed from the cloud?",
+        "missing_info": "ERP data exposure method and cloud accessibility",
+        "why_it_matters": "Determines the integration approach and whether the ERP can move to the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exists and can be accessed from the cloud",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed to design the integration with the ERP."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide a more specific target for the website's availability, such as a percentage or a specific downtime allowance outside of sales periods?",
+        "missing_info": "Specific availability target",
+        "why_it_matters": "Influences the choice of cloud services and architecture for high availability.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a highly available system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you clarify the expected growth rate of the 2 terabytes of product images, in terms of additional terabytes per season?",
+        "missing_info": "Growth rate of product images",
+        "why_it_matters": "Needed for accurate storage provisioning and cost estimation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per season"
+        },
+        "assumption": "0.5 terabytes per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for storage planning but not blocking."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the exact percentile and page types for the two-second load time target on mobile devices?",
+        "missing_info": "Percentile and page types for load time target",
+        "why_it_matters": "Needed to set performance benchmarks and test criteria.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "95th percentile for product pages",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for performance testing but not blocking."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on the current server specifications (CPU, memory, storage) for the PHP application and MySQL database?",
+        "missing_info": "Current server specifications",
+        "why_it_matters": "Needed to determine the appropriate cloud instance types and sizing.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard server specifications",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for accurate cloud resource planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify the current data volume for the MySQL database and the PHP application?",
+        "missing_info": "Current data volume",
+        "why_it_matters": "Needed for accurate storage provisioning and cost estimation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes"
+        },
+        "assumption": "100 gigabytes for the database and application combined",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for storage planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you describe the network links between the on-premises ERP in Lyon and the cloud-hosted web shop?",
+        "missing_info": "Network links between on-premises ERP and cloud",
+        "why_it_matters": "Needed to ensure reliable and secure data synchronization.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connection",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for integration planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time (RPO and RTO) for the customer data, especially considering the critical nature of the sales periods?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a robust backup and recovery plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the exact API or method the ERP uses to expose stock data, and whether it can be accessed from the cloud?",
+        "missing_info": "ERP data exposure method and cloud accessibility",
+        "why_it_matters": "Determines the integration approach and whether the ERP can move to the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exists and can be accessed from the cloud",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed to design the integration with the ERP."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide a more specific target for the website's availability, such as a percentage or a specific downtime allowance outside of sales periods?",
+        "missing_info": "Specific availability target",
+        "why_it_matters": "Influences the choice of cloud services and architecture for high availability.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a highly available system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you clarify the expected growth rate of the 2 terabytes of product images, in terms of additional terabytes per season?",
+        "missing_info": "Growth rate of product images",
+        "why_it_matters": "Needed for accurate storage provisioning and cost estimation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per season"
+        },
+        "assumption": "0.5 terabytes per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for storage planning but not blocking."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the exact percentile and page types for the two-second load time target on mobile devices?",
+        "missing_info": "Percentile and page types for load time target",
+        "why_it_matters": "Needed to set performance benchmarks and test criteria.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "95th percentile for product pages",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for performance testing but not blocking."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

@@ -1,0 +1,146 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3655,
+    "output_tokens": 943
+  },
+  "latency_s": 7.02,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "What is the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "database and photos size",
+        "why_it_matters": "To determine the storage requirements and potential need for a content delivery network (CDN) for the product photos.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Database size of 10 GB and product photos size of 50 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Karim mentioned he would have to check the database size, indicating it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many orders can you afford to lose in case of a system failure, considering the effort required to rebuild them manually?",
+        "missing_info": "acceptable data loss",
+        "why_it_matters": "To define the Recovery Point Objective (RPO) for the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "Acceptable data loss of 100 orders.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Karim could not provide a number for the acceptable data loss."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What traffic volume do you expect from Belgium and Switzerland after the launch?",
+        "missing_info": "expected traffic in new countries",
+        "why_it_matters": "To scale the platform appropriately for the new markets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Expected traffic of 1,000 visitors per day from each new country.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in detail, and it is crucial for scaling the platform."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget for the project, or at least a range you are considering?",
+        "missing_info": "budget envelope",
+        "why_it_matters": "To align the proposed solution with the customer's financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Budget range of 50,000 to 100,000 EUR.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire mentioned they are still working on the budget with the CEO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security or compliance requirements for storing and processing customer data, beyond the requirement to store it in Europe?",
+        "missing_info": "security and compliance requirements",
+        "why_it_matters": "To ensure the proposed solution meets all necessary security and compliance standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific security or compliance requirements beyond data location in Europe.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed, but it is a common requirement for e-commerce platforms."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

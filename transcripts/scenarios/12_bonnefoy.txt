@@ -1,0 +1,92 @@
+Scenario 12: Atelier Bonnefoy, custom furniture maker
+Type: messy transcript (vague customer, contradictions)
+Call: first discovery call, 45 minutes, phone
+Participants:
+  - Presales: presales engineer
+  - Bernard (Owner, Atelier Bonnefoy)
+  - Julie (Office Manager, Atelier Bonnefoy)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you for the call. I'd like to understand your business and what you'd like to change. I'll summarise at the end. Bernard, what made you get in touch?
+
+[Bernard] My nephew told me we should be in the cloud. Everybody is. So we want to put everything in the cloud.
+
+[Presales] What does everything include today?
+
+[Julie] We have one computer in the office that we call the server. It has the accounting software, the quotes, and the customer files. And there's the computer in the workshop that sends the cutting programs to the CNC machine.
+
+[Presales] What do you do with the quotes and customer files?
+
+[Julie] Bernard and the two salespeople make quotes for custom kitchens and wardrobes. They often go to customers' homes, and they can't open the files there. They call me and I read them the information. That's the real problem for me.
+
+[Presales] So the salespeople need access to quotes and customer files from outside the office?
+
+[Julie] Yes, from their tablets, at the customer's home.
+
+[Bernard] And an app for the customers. Something modern, where they can see their project.
+
+[Presales] What should customers be able to do in that app?
+
+[Bernard] See their project. I don't know, something nice. You're the experts.
+
+[Presales] Fair enough, we'll come back to it. What about the workshop computer?
+
+[Bernard] That one doesn't move. The CNC must keep working even if the internet is down. If the machine stops, ten people stop working.
+
+[Presales] So not quite everything in the cloud.
+
+[Bernard] Well, everything except the workshop. You see what I mean.
+
+[Presales] How many people use the office systems?
+
+[Julie] Bernard, me, the two salespeople, and the accountant who comes twice a month. Five people.
+
+[Presales] How much data do you have?
+
+[Julie] I have no idea. The server is full, I know that, the IT guy who comes said so last month.
+
+[Presales] Who looks after the computers?
+
+[Julie] An IT guy from the village, when something breaks. Nobody here knows anything about it. I'm the one who ends up calling him.
+
+[Presales] Is there any constraint on where your data is stored?
+
+[Bernard] I don't want our designs on an American server. Our kitchen designs are our know-how.
+
+[Presales] Understood. And for the customer data?
+
+[Bernard] I don't know. Whatever is legal.
+
+[Presales] What happens if you lose a day of work on the server?
+
+[Julie] We'd redo the quotes from that day. It would be painful but not the end of the world. Losing the customer files completely, that would be a catastrophe. We have no backup at the moment, I think.
+
+[Presales] What budget do you have in mind?
+
+[Bernard] Budget is not a problem if it works.
+
+[Presales] Is there an amount you'd like to stay under?
+
+[Bernard] Well, we can't spend more than we do now on computers. Margins are tight in furniture.
+
+[Presales] Do you know what you spend today?
+
+[Julie] The IT guy's invoices, a few hundred euros a year. I'd have to look.
+
+[Presales] And timing?
+
+[Bernard] Yesterday. As soon as possible.
+
+[Julie] Not before the trade show in October, though. We're overloaded until then, and we need the quotes for the show.
+
+[Bernard] Right, after the show then.
+
+[Presales] Let me summarise. The main need is for the salespeople to access quotes and customer files from their tablets at customers' homes. You'd like an app for customers to follow their project, still to be defined. The workshop computer and the CNC stay local and must work without internet. Five people use the office systems, the server is full, and there's no backup today. Kitchen designs should not be hosted on an American server. On budget, you'd like it to work but not cost more than today, which we need to clarify. And the project starts after the trade show in October. Is that right?
+
+[Julie] That's it. The tablets first, please.
+
+[Presales] Open questions: what the customer app should do, how much data you have, what you spend today, and what "not on an American server" means exactly for the provider. Julie, could you ask the IT guy for the disk size and send me last year's invoices?
+
+[Julie] I'll try.

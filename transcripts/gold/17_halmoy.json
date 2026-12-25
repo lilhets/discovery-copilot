@@ -1,0 +1,6 @@
+{
+  "scenario": "17_halmoy",
+  "transcript": "transcripts/scenarios/17_halmoy.txt",
+  "expected_deployment": "hybrid",
+  "notes": "The feeding control is part of the project and must keep deciding on the barge, a company site, when there is no connection: L22 \"that decision to stop has to work on a night with no line at all\"; outages are real: L20 \"In January we lost Ytterholmen for three days\". The consolidated view and the image training can run in the cloud: L28 \"For that I really don't want a server in the office\" and L16 \"If somebody has big computers I can rent for a few weeks\". Public cloud alone fails because of the outages, including at the fibre sites; on-premises alone is wrong because nothing rules out the cloud for the rest, and no hosting rule applies to the data."
+}

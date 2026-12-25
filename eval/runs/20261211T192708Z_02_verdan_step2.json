@@ -1,0 +1,234 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 22915,
+    "output_tokens": 4662
+  },
+  "latency_s": 33.27,
+  "calls": 5,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud, given that it does not reveal specific parts being machined?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether sensor data can be processed in the cloud or must remain on-premises.",
+        "answer_format": {
+          "type": "yes_no"
+        },
+        "assumption": "Assuming sensor data can be processed in the cloud until legal confirmation is received.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates this information is pending legal confirmation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "For the automatic spindle stop feature, what is the acceptable data loss (RPO) and recovery time (RTO) in case of a failure?",
+        "missing_info": "RPO and RTO for the automatic spindle stop",
+        "why_it_matters": "This will influence the design of the data storage and recovery strategies for this critical feature.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds for RPO, minutes for RTO"
+        },
+        "assumption": "Assuming an RPO of 0 milliseconds and an RTO of 5 minutes until specified otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide specific RPO and RTO values for this feature."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you provide an estimate of the data volume produced by each machine per day, including the format and frequency of the sensor readings?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This information is crucial for sizing the data storage and processing components of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB per day"
+        },
+        "assumption": "Assuming an average data volume of 1 GB per machine per day until confirmed.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimated budget envelope for the pilot phase, or indicate a range that would be acceptable?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the customer's financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a budget range of 50,000 to 100,000 EUR for the pilot until specified otherwise.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of a defined budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide an estimated budget range for the pilot phase, or any constraints on the budget you are considering?",
+        "missing_info": "budget for the pilot phase",
+        "why_it_matters": "This will guide the selection of technologies and services within the financial constraints of the project.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a moderate budget range until specified otherwise.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L47",
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript explicitly mentions the lack of a defined budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the maximum acceptable downtime for the dashboards, beyond which operations would be significantly impacted?",
+        "missing_info": "maximum acceptable downtime for dashboards",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Assuming a maximum acceptable downtime of 1 hour for dashboards until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript suggests a vague tolerance for dashboard downtime."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Could you specify the maximum acceptable downtime for the dashboards, beyond the one-hour period mentioned?",
+        "missing_info": "maximum acceptable downtime for dashboards",
+        "why_it_matters": "This will help determine the availability requirements for the dashboard component of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "An assumption of 2 hours of maximum acceptable downtime will be used until the customer provides more specific information.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a one-hour period, but does not specify a maximum acceptable downtime."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the acceptable downtime for the dashboards, and how does this align with your operational needs?",
+        "missing_info": "acceptable dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Assuming an acceptable dashboard downtime of 1 hour until specified otherwise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript suggests a vague answer regarding dashboard downtime."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

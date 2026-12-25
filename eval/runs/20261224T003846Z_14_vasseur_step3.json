@@ -1,0 +1,129 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12159,
+    "output_tokens": 1206
+  },
+  "latency_s": 7.15,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L15 is a presales line, cite the customer",
+    "on_site_systems 1: words must be copied from L15 and say that it must stay. If no customer line says so, use connected_only, leaving, offline_app, out_of_project",
+    "on_site_systems 2: L15 is a presales line, cite the customer",
+    "on_site_systems 2: words must be copied from L15 and say that it must stay. If no customer line says so, use connected_only, leaving, offline_app, out_of_project",
+    "on_site_systems 3: L15 is a presales line, cite the customer",
+    "on_site_systems 3: words must be copied from L15 and say that it must stay. If no customer line says so, use connected_only, leaving, offline_app, out_of_project",
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment is recommended to meet the firm's security and remote access needs. Critical data and systems will be stored in a cloud region within France to ensure compliance with French data storage laws, while enabling remote access for lawyers through a secure, cloud-based solution.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7",
+            "R28",
+            "R29"
+          ],
+          "reason": "The need to maintain professional secrecy and store data within France drives the public cloud model with a French region."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The document management software can move to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the customer's expressed preferences and requirements, but some assumptions were made regarding the cloud compatibility of existing software."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L16",
+            "L17"
+          ],
+          "explanation": "Maître Vasseur wants data to stay in the office, but Inès mentions the need for remote work.",
+          "question_ids": []
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Document management software",
+        "line": "L16",
+        "words": "the data stays in France. Actually, ideally, it stays here, in the office.",
+        "strength": "wish",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Accounting and billing software",
+        "line": "L16",
+        "words": "the data stays in France. Actually, ideally, it stays here, in the office.",
+        "strength": "wish",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "Email server (Exchange)",
+        "line": "L16",
+        "words": "the data stays in France. Actually, ideally, it stays here, in the office.",
+        "strength": "wish",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "Data must stay in France, ideally in the office.",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L16",
+          "L17"
+        ],
+        "explanation": "Maître Vasseur wants data to stay in the office, but Inès mentions the need for remote work.",
+        "question_ids": []
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/14_vasseur.txt",
+  "step2_run": "eval/runs/20261213T143930Z_14_vasseur_step2.json"
+}

@@ -1,0 +1,152 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v2",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2168,
+    "output_tokens": 1137
+  },
+  "latency_s": 9.74,
+  "valid": false,
+  "errors": [
+    "R1: evidence_quote not found verbatim in transcript",
+    "R2: evidence_quote not found verbatim in transcript",
+    "R3: evidence_quote not found verbatim in transcript",
+    "R4: evidence_quote not found verbatim in transcript",
+    "R5: evidence_quote not found verbatim in transcript",
+    "R6: evidence_quote not found verbatim in transcript",
+    "R7: evidence_quote not found verbatim in transcript",
+    "R8: evidence_quote not found verbatim in transcript",
+    "R9: evidence_quote not found verbatim in transcript",
+    "R10: evidence_quote not found verbatim in transcript",
+    "R11: evidence_quote not found verbatim in transcript"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must remain operational during Black Friday and sales periods without downtime.",
+        "evidence_quote": "Claire: 'It's annoying but not dramatic. On Black Friday or during the sales, it's a disaster. Those periods have to hold.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Pages must load in under two seconds, even on Black Friday.",
+        "evidence_quote": "Claire: 'I'd like pages to load in under two seconds, even on Black Friday.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The platform must support the launch in Belgium and Switzerland next year.",
+        "evidence_quote": "Claire: 'Also we're launching in Belgium and Switzerland next year, so the platform has to follow.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Customer data must be stored in Europe.",
+        "evidence_quote": "Claire: 'I'd prefer it stays in Europe, all our customers are European.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The platform must be operable by a two-person team without cloud experience.",
+        "evidence_quote": "Karim: 'Nobody here really knows the cloud, so it can't be something too complex to operate.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The platform must be ready before next Black Friday, with a target test during the summer sales in July.",
+        "evidence_quote": "Claire: 'It has to be ready before next Black Friday, so end of November next year. Ideally we'd test it during the summer sales in July.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget must include a monthly cost and a comparison with the current hosting cost.",
+        "evidence_quote": "Claire: 'Paul signs. He'll want a monthly cost and a comparison with what we pay the hoster today.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must support browsing the catalog, searching, creating an account, and checking out.",
+        "evidence_quote": "Karim: 'Browse the catalog, search, create an account, checkout.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must include a back office for managing products and orders.",
+        "evidence_quote": "Karim: 'There's also a back office where our team manages products and orders.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must integrate with the payment provider, emailing tool, and warehouse software.",
+        "evidence_quote": "Karim: 'The payment provider, our emailing tool, and the warehouse software through a file export every night.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "feature",
+        "statement": "The system must allow customers to log in using email and password.",
+        "evidence_quote": "Karim: 'Email and password, managed directly in the application.'",
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Karim."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt"
+}

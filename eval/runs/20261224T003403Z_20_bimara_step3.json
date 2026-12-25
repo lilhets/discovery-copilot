@@ -1,0 +1,92 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5040,
+    "output_tokens": 378
+  },
+  "latency_s": 2.86,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The new system will be deployed in the public cloud, with the option to choose between South Africa or Ireland for data storage. The current on-site policy system will be replaced.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8",
+            "R18",
+            "R19"
+          ],
+          "reason": "Compliance with data protection law and regulator requirements."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "af-south-1",
+          "reason": "Data can be in South Africa"
+        },
+        {
+          "region": "eu-west-1",
+          "reason": "Data can be in Ireland"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The insurer's legacy systems must stay on-premises.",
+          "question_ids": [
+            "Q7"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and preferences for data location and compliance."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Current policy system",
+        "line": "L11",
+        "words": "I want that office machine to become a flower pot.",
+        "strength": "must",
+        "reason_type": "leaving"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "Data can be in South Africa or Ireland",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/20_bimara.txt",
+  "step2_run": "eval/runs/20261224T003400Z_20_bimara_step2.json"
+}

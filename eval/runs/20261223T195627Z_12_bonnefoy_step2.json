@@ -1,0 +1,482 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 17101,
+    "output_tokens": 6388
+  },
+  "latency_s": 30.94,
+  "calls": 4,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the office server expose its data (API, files, database access, etc.)?",
+        "missing_info": "data exposure method",
+        "why_it_matters": "To determine how the new solution will integrate with the existing server.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The server exposes data through a file system.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the data exposure method, which is important for integration."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L5",
+          "L6"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the version and license of the accounting software, and can it run in the cloud?",
+        "missing_info": "software version, license, cloud compatibility",
+        "why_it_matters": "To plan the migration or replacement of the accounting software.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The accounting software is a common desktop application that may not be cloud-compatible.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the version or license, which is important for migration planning."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How much data do you have on your server, in gigabytes (GB)? For example, is it around 100 GB, 500 GB, or more?",
+        "missing_info": "data volume",
+        "why_it_matters": "To size the storage and plan the migration.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "500 GB of data.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer does not know the data volume, which is critical for storage sizing."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L18",
+          "L19"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the CPU, memory, and storage sizing of the office server?",
+        "missing_info": "server sizing",
+        "why_it_matters": "To plan the migration and ensure the new solution meets the current performance requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard desktop hardware.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the server sizing, which is important for migration planning."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L18",
+          "L19"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How do the salespeople currently log in to the office systems?",
+        "missing_info": "salespeople login method",
+        "why_it_matters": "To plan the access method for the new solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Local login on the office server.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the login method, which is important for access planning."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L7",
+          "L8"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What specific legal or contractual reason prevents kitchen designs from being hosted on an American server?",
+        "missing_info": "reason for data location constraint",
+        "why_it_matters": "To choose an appropriate cloud region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific reason provided.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer needs to specify the reason to ensure compliance with data location requirements."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L22",
+          "L23"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How many minutes of data could you lose at most for quotes and customer files: for example 5, 60, or close to zero?",
+        "missing_info": "acceptable data loss (RPO)",
+        "why_it_matters": "To design the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 60 minutes.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires a specific RPO to design the backup strategy."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "How many hours would it take to recover the system after a failure: for example 1 hour, 4 hours, or more?",
+        "missing_info": "recovery time (RTO)",
+        "why_it_matters": "To design the disaster recovery plan.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 4 hours.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires a specific RTO to design the recovery plan."
+        },
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "What is your current annual expenditure on computers, in euros (EUR)? For example, is it around 500 EUR, 1000 EUR, or more?",
+        "missing_info": "current computer budget",
+        "why_it_matters": "To set a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "1000 EUR annual expenditure.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer needs to provide a specific budget to compare with the new solution's cost."
+        },
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L32",
+          "L33"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q10",
+        "question": "Can you describe in more detail what functionalities you expect in the customer app, beyond viewing the project?",
+        "missing_info": "customer app features",
+        "why_it_matters": "To design the customer app.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing functionality only.",
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires specific features to design the app."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "Q11",
+        "question": "Who will operate and maintain the new solution once it is deployed?",
+        "missing_info": "solution operator",
+        "why_it_matters": "To plan the operational model and support.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "External IT support will continue.",
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate the solution, which is important for ongoing maintenance."
+        },
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21"
+        ],
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How much data do you have on your server, in gigabytes (GB)? For example, is it around 100 GB, 500 GB, or more?",
+        "missing_info": "data volume",
+        "why_it_matters": "To size the storage and plan the migration.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "500 GB of data.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L18",
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer does not know the data volume, which is critical for storage sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is your current annual expenditure on computers, in euros (EUR)? For example, is it around 500 EUR, 1000 EUR, or more?",
+        "missing_info": "current computer budget",
+        "why_it_matters": "To set a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "1000 EUR annual expenditure.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L32",
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer needs to provide a specific budget to compare with the new solution's cost."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many minutes of data could you lose at most for quotes and customer files: for example 5, 60, or close to zero?",
+        "missing_info": "acceptable data loss (RPO)",
+        "why_it_matters": "To design the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 60 minutes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires a specific RPO to design the backup strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How many hours would it take to recover the system after a failure: for example 1 hour, 4 hours, or more?",
+        "missing_info": "recovery time (RTO)",
+        "why_it_matters": "To design the disaster recovery plan.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires a specific RTO to design the recovery plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What specific legal or contractual reason prevents kitchen designs from being hosted on an American server?",
+        "missing_info": "reason for data location constraint",
+        "why_it_matters": "To choose an appropriate cloud region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific reason provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L22",
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer needs to specify the reason to ensure compliance with data location requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Who will operate and maintain the new solution once it is deployed?",
+        "missing_info": "solution operator",
+        "why_it_matters": "To plan the operational model and support.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "External IT support will continue.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify who will operate the solution, which is important for ongoing maintenance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you describe in more detail what functionalities you expect in the customer app, beyond viewing the project?",
+        "missing_info": "customer app features",
+        "why_it_matters": "To design the customer app.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic viewing functionality only.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's vague answer requires specific features to design the app."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

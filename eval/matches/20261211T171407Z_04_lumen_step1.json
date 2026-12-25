@@ -1,0 +1,115 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.24,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The platform must be able to handle Black Friday and sales without downtime.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.44,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Pages must load in under two seconds, even on Black Friday.",
+    "gold": "Pages load in under 2 seconds, including at peak."
+  },
+  "R3": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The platform must support the launch in Belgium and Switzerland next year.",
+    "gold": "Support the launch in Belgium and Switzerland next year."
+  },
+  "R4": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "The data must be stored in Europe.",
+    "gold": "Customer personal data (names, addresses, emails) stored in Europe."
+  },
+  "R5": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The platform must be operated by a two-person team without cloud experience.",
+    "gold": "Simple enough to be operated by a 2-person team without cloud experience."
+  },
+  "R6": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The platform must be ready before next Black Friday, with a test in July.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales."
+  },
+  "R7": {
+    "gold_ids": [
+      "R12",
+      "R14"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The platform must integrate with the current payment provider and emailing tool, and export data to the warehouse software.",
+    "gold": "Keep the nightly file export to the warehouse software working."
+  },
+  "R8": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The platform must allow for the migration of the existing application as it is.",
+    "gold": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live."
+  },
+  "R9": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.47,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The platform must store orders and customer account information, including names, addresses, and emails.",
+    "gold": "Stores orders and customer accounts, including personal data (names, addresses, emails)."
+  },
+  "R10": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The platform must handle up to ten times the usual traffic during peak hours.",
+    "gold": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening.",
+    "reviewed": true
+  }
+}

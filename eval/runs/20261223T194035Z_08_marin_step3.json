@@ -1,0 +1,162 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3243,
+    "output_tokens": 942
+  },
+  "latency_s": 7.32,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The solution will run entirely in AWS, with WordPress and WooCommerce migrated from shared hosting. Customer data will be stored in an EU region to comply with data storage requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15"
+          ],
+          "reason": "The system must handle high peak traffic, integrate with third-party services, store customer data in Europe, and be operational during critical periods. The budget and timeline allow for a cloud-based solution."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Customer data must be stored in France or at least in Europe."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "A target of 2 seconds for page load on mobile devices.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "10,000 products and a 500 GB media library.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "50 orders per delivery slot at peak.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "RPO of 1 hour and RTO of 4 hours.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "API version 2.0, license type, and cloud compatibility unknown.",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "Current setup details unknown.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Network links details unknown.",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "Login methods unknown.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the requirements and assumptions. Open questions may affect services, sizing, or cost, but not the deployment model."
+      },
+      "blocking_question_ids": [
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "status": "needs_clarification"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "A target of 5 seconds for page load on mobile devices.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "5,000 products and a 250 GB media library.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "25 orders per delivery slot at peak.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "RPO of 24 hours and RTO of 24 hours.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "API version 1.0, proprietary license, not cloud compatible.",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "Current setup is heavily customized and cannot be migrated.",
+      "model_then": "on_premises"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "Network links are unreliable and cannot support cloud-based solutions.",
+      "model_then": "on_premises"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "Customers use a proprietary login system that cannot be integrated with cloud services.",
+      "model_then": "on_premises"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step2_run": "eval/runs/20261213T143305Z_08_marin_step2.json"
+}

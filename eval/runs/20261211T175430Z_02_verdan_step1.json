@@ -1,0 +1,324 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7665,
+    "output_tokens": 4223
+  },
+  "latency_s": 28.73,
+  "calls": 3,
+  "repairs": [
+    "R2: presales-only evidence, added the customer's answer L10",
+    "R2: presales-only evidence, added the customer's answer L10",
+    "R3: presales-only evidence, added the customer's answer L10",
+    "R2: presales-only evidence, added the customer's answer L10",
+    "R3: presales-only evidence, added the customer's answer L10"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must collect sensor data from CNC machines.",
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien and confirmed by Nathalie."
+        },
+        "evidence_quote": "Julien: We mostly don't. The machines already have sensors, temperature, vibration, spindle load, but the data stays on each machine controller. Nobody looks at it across the three plants. / Presales: So the main functions would be collecting that data, analyzing it, and alerting the maintenance teams?"
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must analyze sensor data to predict machine failures.",
+        "evidence_lines": [
+          "L9",
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie and Julien."
+        },
+        "evidence_quote": "Presales: So the main functions would be collecting that data, analyzing it, and alerting the maintenance teams? / Nathalie: Yes. And a dashboard per plant and one for the whole group, so I can compare the plants."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must alert maintenance teams of predicted failures.",
+        "evidence_lines": [
+          "L9",
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie and Julien."
+        },
+        "evidence_quote": "Presales: So the main functions would be collecting that data, analyzing it, and alerting the maintenance teams? / Nathalie: Yes. And a dashboard per plant and one for the whole group, so I can compare the plants."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide dashboards for each plant and a group-wide dashboard.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: Yes. And a dashboard per plant and one for the whole group, so I can compare the plants."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically stop the spindle on certain machines if vibration exceeds a threshold.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Yes, one thing. On some machines we want to stop the spindle automatically if the vibration goes above a threshold. That has to react in under 10 milliseconds, and it has to work even if the internet connection is down. A plant cannot depend on the internet to protect a machine."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The automatic spindle stop must react in under 10 milliseconds.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Yes, one thing. On some machines we want to stop the spindle automatically if the vibration goes above a threshold. That has to react in under 10 milliseconds, and it has to work even if the internet connection is down. A plant cannot depend on the internet to protect a machine."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The automatic spindle stop must work without internet connectivity.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Yes, one thing. On some machines we want to stop the spindle automatically if the vibration goes above a threshold. That has to react in under 10 milliseconds, and it has to work even if the internet connection is down. A plant cannot depend on the internet to protect a machine."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must retain sensor data for at least two years.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: The data scientists we're working with say they need at least two years of history to train the models properly."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the sites.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        },
+        "evidence_quote": "Sophie: The main one comes from our contracts. Technical drawings and machining programs for our defense customers must never leave our sites. That's non-negotiable."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All other data must stay in France.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        },
+        "evidence_quote": "Sophie: Sensor readings on their own, I'd say no, as long as they don't reveal which part is being machined. But that needs to be checked with our legal team. For everything else, the data must stay in France."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the SAP ERP to create maintenance work orders automatically.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: The SAP ERP, to create maintenance work orders automatically, and the MES, to know which batch is running on which machine. Both are on-premises, in our data center at the main plant."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the MES to know which batch is running on which machine.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: The SAP ERP, to create maintenance work orders automatically, and the MES, to know which batch is running on which machine. Both are on-premises, in our data center at the main plant."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must support about 50 internal users.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: The maintenance teams in each plant, about 40 people in total, plus the plant managers and me. So maybe 50 users, all internal."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support around 400 machines across three plants.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Around 400 across the three plants. Each one could send sensor readings every second."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot on 20 machines in the Bourges plant must be deployed within six months.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: A pilot on 20 machines in the Bourges plant within six months. If it works, the other plants next year."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "If the pilot works, full deployment in the other plants next year.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: A pilot on 20 machines in the Bourges plant within six months. If it works, the other plants next year."
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "Employees must log in to the system using Active Directory, on-premises.",
+        "evidence_lines": [
+          "L35",
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        },
+        "evidence_quote": "Presales: How do employees log in to applications today? / Sophie: Active Directory, on-premises. I don't want a separate set of accounts for this project."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must be operated by Julien's team of five people.",
+        "evidence_lines": [
+          "L41",
+          "L42"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Presales: Who would operate the solution? / Julien: My team, five people. We know Windows Server and VMware very well. Linux a bit. The cloud, almost nothing."
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The solution should be managed, not built and operated by the customer.",
+        "evidence_lines": [
+          "L43",
+          "L44"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Presales: Would you rather buy managed services or build and operate things yourselves? / Julien: Managed, clearly. We don't have the people to run complex infrastructure."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

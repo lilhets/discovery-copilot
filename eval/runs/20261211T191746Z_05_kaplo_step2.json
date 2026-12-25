@@ -1,0 +1,107 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3578,
+    "output_tokens": 592
+  },
+  "latency_s": 8.56,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To clarify the acceptable data loss, could you specify the maximum amount of data you can afford to lose in minutes or seconds?",
+        "missing_info": "exact data loss tolerance",
+        "why_it_matters": "This will determine the required data backup and recovery strategies.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is vague and does not provide a clear threshold for data loss."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the peak load you expect with the addition of the new large customer, in terms of concurrent users or transactions per second?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "This will influence the scaling and performance requirements of the new architecture.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current information does not specify the expected peak load with the new customer."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What specific documentation or proof does the security questionnaire require for backups and disaster recovery?",
+        "missing_info": "proof requirements for backups",
+        "why_it_matters": "This will guide the implementation of the backup and disaster recovery plan.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer indicates a gap in the required proof for backups."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the expected response time for user requests during peak load, and is there a maximum acceptable latency?",
+        "missing_info": "latency requirements",
+        "why_it_matters": "This will affect the choice of technology and infrastructure to ensure user satisfaction.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Latency was not discussed, but it is a common requirement for user-facing applications."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

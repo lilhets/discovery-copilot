@@ -1,0 +1,85 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4752,
+    "output_tokens": 351
+  },
+  "latency_s": 13.49,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirements for scalability, managed services, and data residency within the European Union, a public cloud deployment is the most suitable option. The system will be migrated to a cloud provider with regions within the EU to ensure compliance with data location rules.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "Data must be stored within the European Union."
+        },
+        {
+          "requirement_ids": [
+            "R12",
+            "R17"
+          ],
+          "reason": "The system must be operated using managed services to enable automated deployments and free up developers for product development."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must be stored within the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Cloud storage for photos is acceptable.",
+          "question_ids": [
+            "Q5"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for scalability, managed services, and data residency within the EU point to a public cloud deployment."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [],
+    "location_rules": [
+      {
+        "line": "L26",
+        "rule": "Data must live in the European Union.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step2_run": "eval/runs/20261213T143218Z_05_kaplo_step2.json"
+}

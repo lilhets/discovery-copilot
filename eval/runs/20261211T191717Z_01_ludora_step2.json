@@ -1,0 +1,110 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3355,
+    "output_tokens": 657
+  },
+  "latency_s": 7.88,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To ensure the website remains operational during peak traffic times, could you specify an acceptable level of availability, such as a percentage uptime target?",
+        "missing_info": "availability target",
+        "why_it_matters": "This will guide the choice of architecture and services to meet the required uptime.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific availability target, which is critical for designing a reliable system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "For data protection and recovery, what is your acceptable Recovery Point Objective (RPO) and Recovery Time Objective (RTO) in case of a failure?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "These metrics are essential for designing the backup and disaster recovery strategy.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned having backups but did not specify RPO and RTO, which are crucial for data recovery planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the number of concurrent users expected during peak times to better plan for scalability?",
+        "missing_info": "number of concurrent users",
+        "why_it_matters": "This information is vital for determining the necessary infrastructure to handle peak loads.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions peak visits but not concurrent users, which is necessary for accurate scaling."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Regarding the integration with your ERP for stock synchronization, can you provide more details on the ERP's API capabilities and any limitations we should be aware of?",
+        "missing_info": "ERP API details",
+        "why_it_matters": "Understanding the ERP's API will influence how we design the integration for near real-time stock updates.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but did not provide specifics, which are needed for a robust integration plan."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

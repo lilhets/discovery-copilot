@@ -1,0 +1,128 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3166,
+    "output_tokens": 762
+  },
+  "latency_s": 6.49,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the exact retention period for exam images within the portal, as per French medical records retention laws?",
+        "missing_info": "Exact retention period for exam images in the portal",
+        "why_it_matters": "This will determine the storage requirements and data management strategy for the portal.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of 20 years, as per French medical records laws.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Nadia mentioned checking the exact requirement, but it was not confirmed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget or a range for the yearly cost per clinic for the portal?",
+        "missing_info": "Budget for the portal",
+        "why_it_matters": "This will influence the choice of technology and services, and the overall project feasibility.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year"
+        },
+        "assumption": "No budget provided, assuming a moderate budget typical for such projects.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Laurent explicitly stated the budget was not decided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you estimate the expected traffic on the portal, including peak times and typical usage patterns?",
+        "missing_info": "Portal traffic details",
+        "why_it_matters": "This will affect the infrastructure sizing and performance requirements.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming typical usage patterns for a patient portal with peaks on Monday mornings.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The call provided some user numbers but not detailed traffic patterns."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the process and any constraints for pulling exam images from the PACS in each clinic?",
+        "missing_info": "Details on pulling images from PACS",
+        "why_it_matters": "This will impact the integration approach and data flow within the portal.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming a standard API-based integration with the PACS.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Paul agreed to send PACS model and API documentation, but details were not discussed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

@@ -1,0 +1,403 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11924,
+    "output_tokens": 2924
+  },
+  "latency_s": 19.13,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does Perforce expose its data, and what are its version, license, and cloud compatibility?",
+        "missing_info": "Perforce data exposure, version, license, cloud compatibility",
+        "why_it_matters": "Necessary for integrating Perforce with the new build system and determining if it can be moved to the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Perforce has an API or similar for data access, but version, license, and cloud details are unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R16",
+          "R34"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L40",
+          "L43"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript mentions Perforce but does not detail how it exposes data, its version, license, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the exact uptime percentage required during the launch week?",
+        "missing_info": "exact uptime percentage",
+        "why_it_matters": "It will determine the redundancy and failover mechanisms needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percent"
+        },
+        "assumption": "99.9% uptime",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L32",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'ninety nine something' but did not provide a specific number."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the exact budget allocated for the game servers, and what is the current cost of operating the servers?",
+        "missing_info": "exact budget and current cost",
+        "why_it_matters": "It will influence the choice of cloud services and infrastructure.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget is similar to the build tools, around 8000 EUR per month",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R25"
+        ],
+        "evidence_lines": [
+          "L47"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a budget but did not provide specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the acceptable data loss (RPO) and recovery time (RTO) for the game sessions?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "It will determine the backup and disaster recovery strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 10 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10",
+          "R28"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned that losing data since the last save (every 10 minutes) is acceptable, but did not specify RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the latency requirements in more detail, such as the 95th percentile latency?",
+        "missing_info": "detailed latency requirements",
+        "why_it_matters": "It will influence the choice of server locations and network configurations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "95th percentile latency of 70 milliseconds",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a general latency requirement but did not provide specific percentiles."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you specify the expected growth rate of the player base beyond the first weekend of early access?",
+        "missing_info": "growth rate of player base",
+        "why_it_matters": "It will influence the scaling strategy and infrastructure planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percent per month"
+        },
+        "assumption": "10% growth per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R21"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer provided an initial range but did not specify a growth rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify the exact legal or contractual reasons for complying with GDPR for European players?",
+        "missing_info": "legal or contractual reasons for GDPR compliance",
+        "why_it_matters": "It will influence the data storage and processing locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard GDPR requirements for data protection",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned GDPR compliance but did not specify the exact reasons."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Can you specify the exact number of remote artists and their locations?",
+        "missing_info": "number of remote artists and their locations",
+        "why_it_matters": "It will influence the network and data transfer considerations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "people"
+        },
+        "assumption": "10 remote artists in Montreal and Lisbon",
+        "priority": "low",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned remote artists but did not provide specific numbers."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact uptime percentage required during the launch week?",
+        "missing_info": "exact uptime percentage",
+        "why_it_matters": "It will determine the redundancy and failover mechanisms needed.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percent"
+        },
+        "assumption": "99.9% uptime",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R13"
+        ],
+        "evidence_lines": [
+          "L32",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 'ninety nine something' but did not provide a specific number."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the exact budget allocated for the game servers, and what is the current cost of operating the servers?",
+        "missing_info": "exact budget and current cost",
+        "why_it_matters": "It will influence the choice of cloud services and infrastructure.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget is similar to the build tools, around 8000 EUR per month",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R25"
+        ],
+        "evidence_lines": [
+          "L47"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a budget but did not provide specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the acceptable data loss (RPO) and recovery time (RTO) for the game sessions?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "It will determine the backup and disaster recovery strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 10 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10",
+          "R28"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned that losing data since the last save (every 10 minutes) is acceptable, but did not specify RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the latency requirements in more detail, such as the 95th percentile latency?",
+        "missing_info": "detailed latency requirements",
+        "why_it_matters": "It will influence the choice of server locations and network configurations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "95th percentile latency of 70 milliseconds",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a general latency requirement but did not provide specific percentiles."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the expected growth rate of the player base beyond the first weekend of early access?",
+        "missing_info": "growth rate of player base",
+        "why_it_matters": "It will influence the scaling strategy and infrastructure planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percent per month"
+        },
+        "assumption": "10% growth per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R21"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The customer provided an initial range but did not specify a growth rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you specify the exact legal or contractual reasons for complying with GDPR for European players?",
+        "missing_info": "legal or contractual reasons for GDPR compliance",
+        "why_it_matters": "It will influence the data storage and processing locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard GDPR requirements for data protection",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned GDPR compliance but did not specify the exact reasons."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you specify the exact number of remote artists and their locations?",
+        "missing_info": "number of remote artists and their locations",
+        "why_it_matters": "It will influence the network and data transfer considerations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "people"
+        },
+        "assumption": "10 remote artists in Montreal and Lisbon",
+        "priority": "low",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned remote artists but did not provide specific numbers."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step1_run": "eval/runs/20261213T141352Z_13_harbec_step1.json"
+}

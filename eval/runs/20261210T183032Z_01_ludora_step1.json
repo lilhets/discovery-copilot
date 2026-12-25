@@ -1,0 +1,121 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v3",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2394,
+    "output_tokens": 709
+  },
+  "latency_s": 4.83,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The website must be available during sales events, with minimal downtime.",
+        "evidence_lines": [
+          "L6",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Hugo explicitly mentioned the site going down during Black Friday and the need for it to stay up during sales."
+        },
+        "evidence_quote": "Hugo: Black Friday, honestly. Last year the site went down for about three hours on the Friday evening. That's our biggest day of the year, so you can imagine. We lost a lot of sales and a lot of customers were angry on social media. / Hugo: Yes, that's the number one thing. The site cannot go down during the sales. The rest of the year, a few minutes at night, okay, nobody dies. But not during the sales."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Product pages must load in under two seconds, especially on mobile.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Hugo explicitly mentioned the need for product pages to load in under two seconds."
+        },
+        "evidence_quote": "Hugo: Yes, on mobile especially. Product pages are slow when there are a lot of photos. We'd like product pages to load in under two seconds. That's the number our marketing agency keeps telling us about for conversion."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Customer data must remain within the EU due to GDPR compliance.",
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly mentioned the necessity for customer data to stay in the EU."
+        },
+        "evidence_quote": "Claire: Yes, we're under GDPR, so for us the customer data has to stay in the EU. That's not negotiable. Our lawyer was very clear about that."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Stock information must be updated in near real-time to prevent overselling.",
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned the need for near real-time stock updates, but it was not clear if the current ERP system can support this."
+        },
+        "evidence_quote": "Claire: We have an ERP in the warehouse, it's on premises, in Lyon. Right now there's a script that syncs the stock to the shop every fifteen minutes. During the sales that's a problem, because we sell items that are already out of stock and then we have to cancel orders. / Claire: Ideally yes, near real time. But I don't know exactly how the ERP can expose the data. I think there's an API but I'd have to check with Marc, he's the one who manages the ERP."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The average monthly cost should be around 3,000 euros, with some flexibility during peak times.",
+        "evidence_lines": [
+          "L36",
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly mentioned the current cost and the desire to keep it similar in the cloud."
+        },
+        "evidence_quote": "Claire: Today we pay around 3,000 euros a month for the hosting. We know the cloud can cost more during the peaks, that's fine, but we don't want to end up paying double all year round. Something in the same range on average would be good. / Presales: So roughly the same monthly budget on average, with some flexibility during peaks."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new system must be live before next Black Friday, ideally by September of the next year.",
+        "evidence_lines": [
+          "L34",
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Hugo explicitly mentioned the need to be live before next Black Friday and ideally by September."
+        },
+        "evidence_quote": "Hugo: Before next Black Friday, for sure. Ideally we want it live by September next year, so we have a couple of months to test before the peak. / Claire: Yes, that's a good summary."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should be managed services to free up the team to focus on feature development rather than server management.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Claire explicitly mentioned the desire to move to managed services."
+        },
+        "evidence_quote": "Claire: Mostly me, in the evenings. Which is part of why I want to change. We don't want to manage servers anymore. If we move, it has to be managed services as much as possible. My developers should be writing features, not patching Linux."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt"
+}

@@ -1,0 +1,554 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v1",
+  "config": {
+    "plan_version": "step4_plan.v1",
+    "prompt_version": "step4_architecture.v1",
+    "passages": 3,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 21705,
+    "output_tokens": 5863
+  },
+  "latency_s": 39.55,
+  "calls": 3,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "C1: the quote must be at least 6 words copied exactly from D165",
+    "C4: the quote must be at least 6 words copied exactly from D663",
+    "C7: the quote must be at least 6 words copied exactly from D18",
+    "C11: the quote must be at least 6 words copied exactly from D803"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "User Authentication and Authorization",
+        "service": "Amazon Cognito",
+        "location": "aws",
+        "requirement_ids": [
+          "R7",
+          "R9"
+        ],
+        "query": "Amazon Cognito two-factor authentication"
+      },
+      {
+        "name": "API Gateway",
+        "service": "Amazon API Gateway",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "query": "Amazon API Gateway integrating with external services and managing user access"
+      },
+      {
+        "name": "Database",
+        "service": "Amazon RDS",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R10",
+          "R15"
+        ],
+        "query": "Amazon RDS for scalable and managed database solutions"
+      },
+      {
+        "name": "Object Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R3",
+          "R12"
+        ],
+        "query": "Amazon S3 for long-term storage of exam images"
+      },
+      {
+        "name": "Logging and Monitoring",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon CloudWatch for logging and retaining access logs for six months"
+      },
+      {
+        "name": "Content Delivery",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R3"
+        ],
+        "query": "Amazon CloudFront for delivering prescriptions, results, and exam images"
+      },
+      {
+        "name": "Integration with External Systems",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "query": "AWS AppSync for integrating with external booking provider and patient record software"
+      },
+      {
+        "name": "Virtual Private Cloud",
+        "service": "Amazon VPC",
+        "location": "aws",
+        "requirement_ids": [
+          "R6"
+        ],
+        "query": "Amazon VPC for isolating resources in a private network within an HDS certified region"
+      },
+      {
+        "name": "Data Backup",
+        "service": "AWS Backup",
+        "location": "aws",
+        "requirement_ids": [
+          "R12"
+        ],
+        "query": "AWS Backup for retaining exam images for twenty years"
+      },
+      {
+        "name": "DDoS Protection",
+        "service": "AWS Shield",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "AWS Shield for protecting the portal from DDoS attacks"
+      },
+      {
+        "name": "Web Application Firewall",
+        "service": "AWS WAF",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "AWS WAF for protecting the portal from common web exploits"
+      },
+      {
+        "name": "On-Premises PACS",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R11",
+          "R12"
+        ],
+        "query": "On-premises PACS for offline operation and data retention"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D164",
+    "D166",
+    "D165",
+    "D6",
+    "D4",
+    "D5",
+    "D538",
+    "D557",
+    "D540",
+    "D663",
+    "D603",
+    "D605",
+    "D143",
+    "D138",
+    "D144",
+    "D112",
+    "D113",
+    "D121",
+    "D18",
+    "D17",
+    "D19",
+    "D789",
+    "D794",
+    "D790",
+    "D58",
+    "D70",
+    "D74",
+    "D707",
+    "D703",
+    "D704",
+    "D809",
+    "D803",
+    "D798"
+  ],
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "User Authentication and Authorization",
+          "service": "Amazon Cognito",
+          "location": "aws",
+          "purpose": "Provides two-factor authentication and manages user access to the portal.",
+          "requirement_ids": [
+            "R7",
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D165",
+              "quote": "With the OAuth 2.0 and OpenID Connect (OIDC) tokens that an Amazon Cognito user pool issues, you can",
+              "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon Cognito is a well-documented service for user authentication and authorization, including two-factor authentication."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "API Gateway",
+          "service": "Amazon API Gateway",
+          "location": "aws",
+          "purpose": "Integrates with external services and manages user access to the portal.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D4",
+              "quote": "API Gateway handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls.",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+            },
+            {
+              "passage_id": "D5",
+              "quote": "Powerful, flexible authentication mechanisms, such as AWS Identity and Access Management policies, Lambda authorizer functions, and Amazon Cognito user pools.",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon API Gateway is designed to integrate with external services and manage user access, as documented."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Database",
+          "service": "Amazon RDS",
+          "location": "aws",
+          "purpose": "Provides a scalable and managed database solution for the portal.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R10",
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D538",
+              "quote": "Amazon RDS is a managed database service.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            },
+            {
+              "passage_id": "D540",
+              "quote": "We recommend Amazon RDS as your default choice for most relational database deployments.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon RDS is a well-documented, managed database service suitable for the portal's needs."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Object Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Provides long-term storage for exam images.",
+          "requirement_ids": [
+            "R2",
+            "R3",
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D663",
+              "quote": "With S3 Lifecycle configuration rules you can tell Amazon S3 to transition objects to less-expensive storage classes, archive or delete them.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon S3 is documented for long-term storage and is suitable for retaining exam images for twenty years."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Logging and Monitoring",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Logs and retains access logs for six months.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D143",
+              "quote": "CloudWatch Logs offers a suite of powerful features for comprehensive log management and analysis.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon CloudWatch is documented for logging and monitoring, suitable for retaining access logs."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Content Delivery",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Delivers prescriptions, results, and exam images.",
+          "requirement_ids": [
+            "R2",
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D112",
+              "quote": "Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon CloudFront is documented for delivering web content, suitable for the portal's needs."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Integration with External Systems",
+          "service": "AWS AppSync",
+          "location": "aws",
+          "purpose": "Integrates with external booking provider and patient record software.",
+          "requirement_ids": [
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D18",
+              "quote": "Simplified data access and querying, powered by GraphQL Serverless WebSockets for GraphQL subscriptions and pub/sub channels",
+              "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS AppSync is documented for integrating with external systems using GraphQL."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Virtual Private Cloud",
+          "service": "Amazon VPC",
+          "location": "aws",
+          "purpose": "Isolates resources in a private network within an HDS certified region.",
+          "requirement_ids": [
+            "R6"
+          ],
+          "citations": [
+            {
+              "passage_id": "D789",
+              "quote": "With Amazon Virtual Private Cloud (Amazon VPC), you can launch AWS resources in a logically isolated virtual network.",
+              "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon VPC is documented for isolating resources in a private network, suitable for HDS certification."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Data Backup",
+          "service": "AWS Backup",
+          "location": "aws",
+          "purpose": "Retains exam images for twenty years.",
+          "requirement_ids": [
+            "R12"
+          ],
+          "citations": [
+            {
+              "passage_id": "D58",
+              "quote": "AWS Backup provides a centralized backup console, a set of backup APIs, and the AWS Command Line Interface (AWS CLI) to manage backups across the AWS services that your applications use.",
+              "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Backup is documented for managing backups across AWS services, suitable for long-term retention."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "DDoS Protection",
+          "service": "AWS Shield",
+          "location": "aws",
+          "purpose": "Protects the portal from DDoS attacks.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D707",
+              "quote": "AWS Shield Standard and AWS Shield Advanced provide protections against Distributed Denial of Service (DDoS) attacks for AWS resources at the network and transport layers (layer 3 and 4) and the application layer (layer 7).",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Shield is documented for protecting against DDoS attacks, suitable for the portal's needs."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Web Application Firewall",
+          "service": "AWS WAF",
+          "location": "aws",
+          "purpose": "Protects the portal from common web exploits.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D803",
+              "quote": "Strings that appear in requests, either specific strings or strings that match regular expression (regex) patterns.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS WAF is documented for protecting web applications from common exploits, suitable for the portal's needs."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "On-Premises PACS",
+          "service": null,
+          "location": "on_premises",
+          "purpose": "Provides offline operation and data retention for exam images.",
+          "requirement_ids": [
+            "R11",
+            "R12"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "high",
+            "reason": "On-premises PACS is necessary for offline operation and data retention, as per the deployment model."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "label": "Authenticates users"
+        },
+        {
+          "from": "C2",
+          "to": "C3",
+          "label": "Accesses database"
+        },
+        {
+          "from": "C3",
+          "to": "C5",
+          "label": "Logs access"
+        },
+        {
+          "from": "C2",
+          "to": "C4",
+          "label": "Stores images"
+        },
+        {
+          "from": "C4",
+          "to": "C6",
+          "label": "Delivers images"
+        },
+        {
+          "from": "C2",
+          "to": "C7",
+          "label": "Integrates systems"
+        },
+        {
+          "from": "C8",
+          "to": "C2",
+          "label": "Isolates resources"
+        },
+        {
+          "from": "C3",
+          "to": "C9",
+          "label": "Backs up data"
+        },
+        {
+          "from": "C10",
+          "to": "C2",
+          "label": "Protects from DDoS"
+        },
+        {
+          "from": "C11",
+          "to": "C2",
+          "label": "Protects from exploits"
+        },
+        {
+          "from": "C12",
+          "to": "C2",
+          "label": "Provides images"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R13",
+          "reason": "The IT team's lack of expertise is not directly addressed by AWS services."
+        },
+        {
+          "requirement_id": "R14",
+          "reason": "The timeline for pilot and full deployment is not directly addressed by AWS services."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Retention period different from 20 years",
+          "change": "Modify C4 and C9 to align with the new retention period."
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Modify C9 to align with the new RPO and RTO."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"User Authentication and Authorization<br/>Amazon Cognito\"]\n    C2[\"API Gateway<br/>Amazon API Gateway\"]\n    C3[\"Database<br/>Amazon RDS\"]\n    C4[\"Object Storage<br/>Amazon S3\"]\n    C5[\"Logging and Monitoring<br/>Amazon CloudWatch\"]\n    C6[\"Content Delivery<br/>Amazon CloudFront\"]\n    C7[\"Integration with External Systems<br/>AWS AppSync\"]\n    C8[\"Virtual Private Cloud<br/>Amazon VPC\"]\n    C9[\"Data Backup<br/>AWS Backup\"]\n    C10[\"DDoS Protection<br/>AWS Shield\"]\n    C11[\"Web Application Firewall<br/>AWS WAF\"]\n  end\n  subgraph on_premises[\"Customer site\"]\n    C12[\"On-Premises PACS\"]\n  end\n  C1 -->|\"Authenticates users\"| C2\n  C2 -->|\"Accesses database\"| C3\n  C3 -->|\"Logs access\"| C5\n  C2 -->|\"Stores images\"| C4\n  C4 -->|\"Delivers images\"| C6\n  C2 -->|\"Integrates systems\"| C7\n  C8 -->|\"Isolates resources\"| C2\n  C3 -->|\"Backs up data\"| C9\n  C10 -->|\"Protects from DDoS\"| C2\n  C11 -->|\"Protects from exploits\"| C2\n  C12 -->|\"Provides images\"| C2"
+    }
+  },
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step3_run": "eval/runs/20261224T003743Z_06_avea_step3.json"
+}

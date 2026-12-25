@@ -1,0 +1,110 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9943,
+    "output_tokens": 904
+  },
+  "latency_s": 16.1,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer",
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment model is recommended to meet the requirements for stock visibility, volunteer management, family registration, and time slot booking. The system will be hosted in the AWS eu-west-3 region to ensure data stays in Europe.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15"
+          ],
+          "reason": "All requirements can be met with a public cloud deployment."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in Europe."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming data must stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "All requirements can be met with a public cloud deployment, but some assumptions about data rules need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Warehouse management system",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "strength": "wish",
+        "reason_type": "offline_app"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L25",
+        "rule": "only coordinators see income information",
+        "rule_type": "unclear",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

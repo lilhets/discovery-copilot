@@ -1,0 +1,288 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v6",
+  "config": {
+    "prompt_version": "step1_requirements.v6",
+    "structured_output": false,
+    "retry": false,
+    "samples": 1,
+    "temperature": 0.0
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2596,
+    "output_tokens": 1736
+  },
+  "latency_s": 11.0,
+  "calls": 1,
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "R2: cites only presales lines (L9), no customer line",
+        "R3: cites only presales lines (L9), no customer line"
+      ],
+      "attempts": 1
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "R2: cites only presales lines (L9), no customer line",
+    "R3: cites only presales lines (L9), no customer line"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must collect sensor data from CNC machines.",
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien and confirmed by Nathalie."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must analyze sensor data to predict machine failures.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien and confirmed by Nathalie."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must alert maintenance teams when a machine failure is predicted.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien and confirmed by Nathalie."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide a dashboard per plant and one for the whole group.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically stop the spindle on certain machines if vibration exceeds a threshold, with a reaction time under 10 milliseconds and functionality without internet connection.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the SAP ERP to create maintenance work orders automatically.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must integrate with the MES to know which batch is running on which machine.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must support approximately 50 internal users.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle data from around 400 machines, with each machine potentially sending sensor readings every second.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Alerts must be delivered to maintenance teams within a minute or two.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The automatic safety stop must react in under 10 milliseconds.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The automatic safety stop must function even if the internet connection is down.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must retain sensor data for at least two years.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the sites.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All other data must stay in France.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "Employees must log in to the system using Active Directory, on-premises.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must be operated by Julien's team of five people, who are experienced with Windows Server and VMware, with some knowledge of Linux and minimal cloud experience.",
+        "evidence_lines": [
+          "L42"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The solution should be managed, as the team does not have the resources to run complex infrastructure.",
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot on 20 machines in the Bourges plant must be deployed within six months, with full deployment in other plants the following year if the pilot is successful.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

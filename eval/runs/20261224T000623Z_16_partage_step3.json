@@ -1,0 +1,100 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9896,
+    "output_tokens": 959
+  },
+  "latency_s": 5.66,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for stock visibility across centres, family registration, and time slot booking, a public cloud solution is recommended. The system will handle sensitive data in compliance with GDPR and the federation's data charter, ensuring data stays in Europe. The solution will be manageable without a dedicated technical team, within the given budget and timeline constraints.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15"
+          ],
+          "reason": "The system must handle stock visibility, family registration, time slot booking, sensitive data, and be manageable without a technical team, within budget and timeline constraints."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "data must stay in Europe"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming data must stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the need for a scalable, manageable solution within budget and timeline constraints, with some assumptions about data location and access controls."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "warehouse stock management",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "strength": "wish",
+        "reason_type": "offline_app"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

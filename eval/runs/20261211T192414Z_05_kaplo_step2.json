@@ -1,0 +1,163 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9448,
+    "output_tokens": 1910
+  },
+  "latency_s": 14.09,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q5: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss (RPO) in minutes for technician reports, and the expected recovery time (RTO) in hours after an incident?",
+        "missing_info": "Exact RPO and RTO",
+        "why_it_matters": "This will determine the backup strategy and the architecture for high availability.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for architectural decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the addition of the new large customer?",
+        "missing_info": "Peak load details",
+        "why_it_matters": "This is critical for sizing the infrastructure and ensuring it can handle the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users and transactions per second"
+        },
+        "assumption": "Double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer does not provide enough detail for accurate sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on what the security questionnaire requires as proof for backups and disaster recovery?",
+        "missing_info": "Proof requirements for backups and DR",
+        "why_it_matters": "This will guide the implementation of the backup and disaster recovery plan.",
+        "answer_format": {
+          "type": "text",
+          "unit": "details"
+        },
+        "assumption": "Standard backup and DR practices will suffice",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L46"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current answer is a placeholder and requires clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the expected latency for user interactions with the system, especially during peak times?",
+        "missing_info": "Expected latency",
+        "why_it_matters": "This will influence the choice of technology stack and deployment regions.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "Latency of 200 milliseconds",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed, but it is important for user experience."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific compliance or regulatory requirements beyond data residency in the EU that we need to consider?",
+        "missing_info": "Additional compliance requirements",
+        "why_it_matters": "This will affect the choice of cloud provider and services used.",
+        "answer_format": {
+          "type": "text",
+          "unit": "requirements"
+        },
+        "assumption": "No additional compliance requirements beyond data residency",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The current answer only mentions data residency, but there may be more."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

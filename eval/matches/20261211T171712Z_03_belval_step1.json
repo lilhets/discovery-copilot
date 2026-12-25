@@ -1,0 +1,104 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.41,
+    "shared_lines": [
+      "L7"
+    ],
+    "predicted": "Implement a chatbot to answer drivers' recurring questions.",
+    "gold": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "The chatbot will be used by approximately 80 drivers and 15 office staff members.",
+    "gold": "About 80 drivers using the chatbot and about 15 office staff."
+  },
+  "R3": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "The system must handle high usage during the early morning hours (5 to 8 AM).",
+    "gold": "Peak usage early morning, 5 am to 8 am."
+  },
+  "R4": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L25",
+      "L27"
+    ],
+    "predicted": "The system must be available during the critical morning departures period.",
+    "gold": "Availability: the CEO says it must always work; the office manager says only the morning departures matter and nobody uses it at night."
+  },
+  "R5": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.21,
+    "shared_lines": [
+      "L29"
+    ],
+    "predicted": "The system must ensure zero data loss.",
+    "gold": "No data loss accepted; conflicts with the lowest-cost requirement (R10)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "Customer data must be stored locally in the company's offices.",
+    "gold": "Data must stay in the company's offices; conflicts with removing the on-premises server (R2)."
+  },
+  "R7": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L31",
+      "L45"
+    ],
+    "predicted": "The solution must be as cost-effective as possible.",
+    "gold": "As cheap as possible; no budget envelope or figure given."
+  },
+  "R8": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The solution should be implemented as soon as possible, preferably before the server warranty ends in June.",
+    "gold": "Server warranty ends in June (to be confirmed), a natural deadline for the migration."
+  },
+  "R9": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L39"
+    ],
+    "predicted": "Martine and an external IT company will manage the solution day to day.",
+    "gold": "Operated by a non-technical office manager with occasional help from a local IT company."
+  }
+}

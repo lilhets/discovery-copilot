@@ -1,0 +1,352 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4498,
+    "output_tokens": 2174
+  },
+  "latency_s": 13.36,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L27"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "answered",
+      "lines": [
+        "L2",
+        "L37"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L29"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "OPS3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC1",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L33"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L31"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "answered",
+      "lines": [
+        "L33"
+      ]
+    },
+    {
+      "topic": "REL1",
+      "status": "answered",
+      "lines": [
+        "L11"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "answered",
+      "lines": [
+        "L13"
+      ]
+    },
+    {
+      "topic": "REL3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL4",
+      "status": "answered",
+      "lines": [
+        "L15"
+      ]
+    },
+    {
+      "topic": "PERF1",
+      "status": "answered",
+      "lines": [
+        "L6"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "gap",
+      "lines": [
+        "L16"
+      ]
+    },
+    {
+      "topic": "PERF3",
+      "status": "answered",
+      "lines": [
+        "L6",
+        "L21",
+        "L23"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "status": "gap",
+      "lines": [
+        "L19"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "status": "answered",
+      "lines": [
+        "L8",
+        "L21",
+        "L23"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "answered",
+      "lines": [
+        "L35"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "answered",
+      "lines": [
+        "L25"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a detailed list of all the interfaces that SAP currently exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "full list of SAP interfaces",
+        "why_it_matters": "The list of interfaces will determine the integration points and potential dependencies during the migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list of interfaces is unknown until provided by the customer.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer acknowledged the need to provide a more complete list."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP, and what is the acceptable threshold for these response times post-migration?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "Understanding the current and acceptable response times will help in designing the network and ensuring performance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current response times are unknown and will be measured by the customer.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer acknowledged the need to measure the current response times."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project, and are there any specific cost constraints or priorities within this budget?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The migration budget will influence the migration strategy, tools, and resources allocated to the project.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "The migration budget is unknown until provided by the customer.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer acknowledged the need to validate the migration budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you describe the current network design between the data center and the plants, and what changes are expected post-migration to the cloud?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network design will impact latency, security, and overall performance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network design to the cloud is unknown until provided by the customer.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer acknowledged the need to discuss the network design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How do you currently deploy changes to your systems, and what process will you follow post-migration?",
+        "missing_info": "how changes are deployed",
+        "why_it_matters": "The deployment process will impact the migration strategy and ongoing maintenance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current deployment process is unknown until provided by the customer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call, but it is relevant for ongoing operations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What monitoring tools and processes are currently in place, and who is responsible for alerting and incident management?",
+        "missing_info": "monitoring and alerting",
+        "why_it_matters": "The monitoring and alerting processes will impact the migration strategy and ongoing maintenance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current monitoring and alerting processes are unknown until provided by the customer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call, but it is relevant for ongoing operations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How do different types of users and administrators currently log in to the systems, and what changes are expected post-migration?",
+        "missing_info": "login methods for users and administrators",
+        "why_it_matters": "The login methods will impact the migration strategy and security post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current login methods are unknown until provided by the customer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call, but it is relevant for security and access management."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the current backup and restore process for your systems, and how often are restore tests conducted?",
+        "missing_info": "backups and restore tests",
+        "why_it_matters": "The backup and restore process will impact the migration strategy and disaster recovery plan post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current backup and restore process is unknown until provided by the customer.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic was not discussed in the call, but it is relevant for disaster recovery."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

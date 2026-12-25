@@ -1,0 +1,101 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5249,
+    "output_tokens": 505
+  },
+  "latency_s": 6.27,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need to keep European customers' data in Europe and the requirement for the Python script for the irrigation model to run on-premises, a hybrid deployment model is recommended. This will allow for the necessary data residency and the continued use of the existing script.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R5"
+          ],
+          "reason": "European customers' data must reside in Europe."
+        },
+        {
+          "requirement_ids": [
+            "R13"
+          ],
+          "reason": "The platform must ensure no loss of sensor readings, with sensors buffering data for about two hours during network outages."
+        }
+      ],
+      "on_premises_parts": [
+        "Python script for irrigation model"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "European customers' data must reside in Europe."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "European data must stay in Europe, Chile's data location is flexible",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the need to keep European data in Europe and the requirement for the irrigation model script to run on-premises. However, the exact data location for Chile is still to be clarified."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Python script for irrigation model",
+        "line": "L30",
+        "words": "one of the agronomists runs on her laptop every night",
+        "strength": "must",
+        "reason_type": "no_cloud_support"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "European customers' data in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L24",
+        "rule": "Chilean data location to be clarified",
+        "rule_type": "unclear",
+        "could_change": "region",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/15_terravigne.txt",
+  "step2_run": "eval/runs/20261213T143947Z_15_terravigne_step2.json"
+}

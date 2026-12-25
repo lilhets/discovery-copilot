@@ -1,0 +1,345 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7566,
+    "output_tokens": 3905
+  },
+  "latency_s": 18.1,
+  "calls": 3,
+  "repairs": [
+    "R11: category 'access' -> 'other'",
+    "R12: category 'operation' -> 'other'"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The new system should allow users to search for similar formulas based on criteria such as scent, cost, and allergens.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Noémie: Say \"something green, like fig leaf, under 40 francs a kilo, without this allergen\", and get ten starting points from our own history. And see at once if an ingredient becomes forbidden in Europe, which formulas are touched. Today that is two weeks of work for a trainee."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should provide real-time alerts when an ingredient becomes forbidden in Europe and identify which formulas are affected.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Noémie: Say \"something green, like fig leaf, under 40 francs a kilo, without this allergen\", and get ten starting points from our own history. And see at once if an ingredient becomes forbidden in Europe, which formulas are touched. Today that is two weeks of work for a trainee."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The new system must integrate with the weighing robots in the laboratory.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Beat: Three parts. The formula application, the link to the weighing robots in the laboratory, and the statistics for management, consumption of raw materials, margin per customer."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should provide statistics for management, including consumption of raw materials and margin per customer.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Beat: Three parts. The formula application, the link to the weighing robots in the laboratory, and the statistics for management, consumption of raw materials, margin per customer."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store all composition formulas, currently about 48,000, with the possibility of growth.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Noémie: The formula book. We call it a book, it's an application from 2006. It holds every composition we have ever made, about 48,000 of them. The perfumers hate it. To find something similar to an old formula you must remember its number."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must ensure that no formula is ever sent via email.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Beat: No, email and Teams are with Microsoft, as everybody. No formula may be put in an email, we have a filter which checks for that. We caught a trainee once."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All sensitive data, including formulas, must be stored and processed only on Aldermatt Aromen's own equipment in controlled rooms.",
+        "evidence_lines": [
+          "L17",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Regula: Our three largest ones audit us every year. Their contracts say that their compositions, and anything derived from them, are only on equipment that belongs to us, in rooms that we control. They come and they look at the rack. One of them counts the disks. / Regula: No. I'll be direct, because the last company lost three weeks with this. The consumption of raw materials tells a clever person what is in the product. We discussed it in the board in spring, with the auditors, and we decided for the complete project. Formulas, robots, statistics, the test environment, the backups. It runs on our machines, in our two buildings. We don't rent somebody else's computer for any of it, encrypted or not encrypted."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system should support 35 users in creation, 20 in the laboratory, and some in purchasing, all on-site, plus four remote users in Grasse.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Noémie: 35 in creation, 20 in the laboratory, some in purchasing. All on site. We have a small studio in Grasse with four perfumers, they connect here by a private line."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system should allow for one hour of interruption per day for the laboratory, with failover to a secondary room.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Beat: The laboratory works from six to eight in the evening. One hour is acceptable. If the first room stops, the second takes over, that must remain so. Data loss, a few minutes."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must log which user has accessed which formula for audit purposes.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Noémie: No. Each customer has a team. If you're not in the team, you see that a formula exists, but not what is in it. And we want to know who has opened what, for the audits."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must be operated by Beat's team, who are skilled in Oracle, Windows, and some Linux.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Beat: My team, we are six. We know Oracle, Windows, some Linux. I'd be happy to leave Oracle because of the price. PostgreSQL perhaps. That is open."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for the project is 1.2 million francs over two years, including hardware.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Regula: 1.2 million francs over two years, with the hardware. I would like the new search before the end of next year. The audits are in October, so nothing changes in October."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new search functionality should be available before the end of next year.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Regula: 1.2 million francs over two years, with the hardware. I would like the new search before the end of next year. The audits are in October, so nothing changes in October."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must ensure that no formula is stored or transmitted outside of Aldermatt Aromen's controlled equipment and rooms.",
+        "evidence_lines": [
+          "L17",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Regula."
+        },
+        "evidence_quote": "Regula: Our three largest ones audit us every year. Their contracts say that their compositions, and anything derived from them, are only on equipment that belongs to us, in rooms that we control. They come and they look at the rack. One of them counts the disks. / Regula: No. I'll be direct, because the last company lost three weeks with this. The consumption of raw materials tells a clever person what is in the product. We discussed it in the board in spring, with the auditors, and we decided for the complete project. Formulas, robots, statistics, the test environment, the backups. It runs on our machines, in our two buildings. We don't rent somebody else's computer for any of it, encrypted or not encrypted."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must comply with audit requirements from major customers, including physical inspections of equipment.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Regula."
+        },
+        "evidence_quote": "Regula: Our three largest ones audit us every year. Their contracts say that their compositions, and anything derived from them, are only on equipment that belongs to us, in rooms that we control. They come and they look at the rack. One of them counts the disks."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The system must allow for one hour of acceptable interruption for the laboratory, which operates from six to eight in the evening.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Beat."
+        },
+        "evidence_quote": "Beat: The laboratory works from six to eight in the evening. One hour is acceptable. If the first room stops, the second takes over, that must remain so. Data loss, a few minutes."
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must have a failover mechanism where the second machine room takes over if the first one stops.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Beat."
+        },
+        "evidence_quote": "Beat: The laboratory works from six to eight in the evening. One hour is acceptable. If the first room stops, the second takes over, that must remain so. Data loss, a few minutes."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must have role-based access control, where users can only see formulas relevant to their customer team.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Noémie."
+        },
+        "evidence_quote": "Noémie: No. Each customer has a team. If you're not in the team, you see that a formula exists, but not what is in it. And we want to know who has opened what, for the audits."
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must not use any software that requires nightly internet connectivity for licensing.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Beat."
+        },
+        "evidence_quote": "Beat: No. We download on a separate station, we check, we carry it over. It's slow and I like it slow. So no product that calls home every night for its licence, please. We refused one for that."
+      },
+      {
+        "id": "R20",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "If the primary data center stops, the secondary must take over immediately.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Beat."
+        },
+        "evidence_quote": "Beat: The laboratory works from six to eight in the evening. One hour is acceptable. If the first room stops, the second takes over, that must remain so. Data loss, a few minutes."
+      },
+      {
+        "id": "R21",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must allow for access rights differentiated by customer teams, with logging of who has accessed which formulas for audit purposes.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Noémie."
+        },
+        "evidence_quote": "Noémie: No. Each customer has a team. If you're not in the team, you see that a formula exists, but not what is in it. And we want to know who has opened what, for the audits."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/21_aldermatt.txt"
+}

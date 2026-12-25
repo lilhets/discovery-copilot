@@ -1,0 +1,105 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7751,
+    "output_tokens": 1221
+  },
+  "latency_s": 8.23,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a specific page speed target for mobile devices, especially during peak times?",
+        "missing_info": "specific page speed target",
+        "why_it_matters": "To ensure the solution meets the customer's expectations for page load times.",
+        "answer_format": {
+          "type": "number",
+          "unit": "seconds"
+        },
+        "assumption": "A target of 2 seconds for page load times on mobile devices.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned 'faster than today' but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How many products are currently in the WooCommerce store, and what is the size of the media library?",
+        "missing_info": "number of products and media library size",
+        "why_it_matters": "To properly size the new solution and ensure it can handle the current and future product catalog and media assets.",
+        "answer_format": {
+          "type": "number",
+          "unit": "products/GB"
+        },
+        "assumption": "An estimate of 1,000 products and a 10 GB media library.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide specific numbers for products or media library size."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How many orders do you typically take per two-hour delivery slot at peak times, such as Valentine's Day?",
+        "missing_info": "orders per delivery slot at peak",
+        "why_it_matters": "To ensure the solution can handle the expected order volume during peak times and maintain limited delivery slots per slot.",
+        "answer_format": {
+          "type": "number",
+          "unit": "orders"
+        },
+        "assumption": "An estimate of 50 orders per two-hour delivery slot at peak times.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R13",
+          "R14"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide specific numbers for orders per delivery slot at peak times."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step1_run": "eval/runs/20261211T175632Z_08_marin_step1.json"
+}

@@ -1,0 +1,86 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4365,
+    "output_tokens": 412
+  },
+  "latency_s": 8.59,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement to maintain the same level of security for the tokenisation vault keys as currently provided by the hardware security modules in the data centers, a hybrid deployment is necessary. The tokenisation vault keys will remain on-premises, while other components of the platform will move to the cloud.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "The tokenisation vault keys must remain in hardware security modules, which are currently on-premises."
+        }
+      ],
+      "on_premises_parts": [
+        "tokenisation vault keys"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "All data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assume the tokenisation vault uses a standard API and the HSMs are cloud-compatible.",
+          "question_ids": [
+            "Q6"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The need to maintain the same security level for the tokenisation vault keys as currently provided by the hardware security modules in the data centers is a clear requirement."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "tokenisation vault keys",
+        "line": "L12",
+        "words": "the auditors expect the same level in the cloud",
+        "strength": "must",
+        "reason_type": "no_cloud_support"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "data in the European Union",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "step2_run": "eval/runs/20261213T143830Z_11_quillo_step2.json"
+}

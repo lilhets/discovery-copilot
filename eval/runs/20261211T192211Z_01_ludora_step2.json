@@ -1,0 +1,131 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3562,
+    "output_tokens": 847
+  },
+  "latency_s": 6.62,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify a target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "availability target",
+        "why_it_matters": "The availability target will influence the choice of architecture and services to ensure the website remains operational during critical times.",
+        "answer_format": {
+          "type": "range",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability during peak sales periods",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific availability target, which is critical for designing a reliable system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is your acceptable data loss (RPO) and recovery time (RTO) in case of a failure?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "RPO and RTO will determine the backup and recovery strategies needed for the system.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour",
+            "Other (please specify)"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify RPO and RTO, which are essential for designing a robust backup and recovery plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the exact number of users expected during peak times, including both visitors and active users?",
+        "missing_info": "number of users",
+        "why_it_matters": "The number of users will impact the scaling requirements and resource allocation for the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "400,000 visitors and 100,000 active users during peak times",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned 400,000 visits but did not specify the number of active users, which is important for resource planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the ERP system's API capabilities for near real-time stock synchronization?",
+        "missing_info": "ERP API details",
+        "why_it_matters": "Understanding the ERP's API capabilities will help determine the feasibility and implementation of near real-time stock synchronization.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP has a REST API for stock synchronization",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but did not provide specific details, which are necessary for integration planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

@@ -1,0 +1,212 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8615,
+    "output_tokens": 2326
+  },
+  "latency_s": 16.51,
+  "calls": 2,
+  "repairs": [
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q2: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q4: answer_format cleaned",
+    "Q6: answer_format cleaned",
+    "Q1: answer_format cleaned",
+    "Q3: answer_format cleaned",
+    "Q5: answer_format cleaned",
+    "Q6: answer_format cleaned"
+  ],
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "questions/0/answer_format/unit: '' should be non-empty",
+        "questions/2/answer_format/unit: '' should be non-empty",
+        "questions/4/answer_format/unit: '' should be non-empty",
+        "questions/5/answer_format/unit: '' should be non-empty"
+      ],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "Software version and cloud support",
+        "why_it_matters": "Determines migration strategy and compatibility with cloud services.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software is compatible with cloud deployment.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for migration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "Needed for sizing the chatbot and understanding the load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "500 calls per week",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for load estimation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify the legal or contractual reason for keeping the data on-site?",
+        "missing_info": "Reason for on-site data storage",
+        "why_it_matters": "Determines whether a cloud region is acceptable or if on-site solutions are required.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific legal or contractual reason provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for compliance and solution design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you provide a specific budget range or current IT cost for comparison?",
+        "missing_info": "Budget amount",
+        "why_it_matters": "Needed to align solution cost with customer expectations.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "No specific budget provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for cost alignment."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you clarify the acceptable data loss and recovery time (RPO and RTO) for the system?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the redundancy and backup strategy needed.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour",
+            "Other"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing the redundancy and backup strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Could you provide the contact information of the IT company that maintains your current systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Needed for coordination and support during the migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No specific contact information provided.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L15",
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Important for coordination but not critical for initial design."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json",
+  "revalidated": "repaired offline with the updated repair code"
+}

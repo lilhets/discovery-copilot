@@ -1,0 +1,157 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R2",
+      "R7"
+    ],
+    "similarity": 0.22,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The system must predict machine failures to reduce unplanned downtime by 30%.",
+    "gold": "Predict machine failures a few days in advance and alert maintenance teams.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R3",
+      "R8"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must provide alerts and dashboards for about 50 internal users.",
+    "gold": "Dashboards per plant and one consolidated group dashboard."
+  },
+  "R3": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.53,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The automatic safety stop must react in under 10 milliseconds.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant."
+  },
+  "R4": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The automatic safety stop must work without internet.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant."
+  },
+  "R5": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "Technical drawings and machining programs for defense customers must never leave the company sites.",
+    "gold": "Technical drawings and machining programs for defense customers never leave the company's sites."
+  },
+  "R6": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "The rest of the data must stay in France.",
+    "gold": "All other data stays in France."
+  },
+  "R7": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must connect to the SAP ERP to create maintenance work orders automatically.",
+    "gold": "Automatically create maintenance work orders in the on-premises SAP ERP.",
+    "reviewed": true
+  },
+  "R8": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must connect to the MES to know which batch is running on which machine.",
+    "gold": "Automatically create maintenance work orders in the on-premises SAP ERP.",
+    "reviewed": true
+  },
+  "R9": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.61,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "Employees must log in to applications through Active Directory.",
+    "gold": "Authentication through the existing on-premises Active Directory, no separate accounts."
+  },
+  "R10": {
+    "gold_ids": [
+      "R18"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L46"
+    ],
+    "predicted": "A pilot on 20 machines in the Bourges plant must be completed within six months.",
+    "gold": "Pilot on 20 machines in the Bourges plant within six months, other plants next year."
+  },
+  "R11": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must keep sensor data for at least two years.",
+    "gold": "Keep at least two years of sensor history for model training."
+  },
+  "R12": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "Dashboards can be down for an hour without causing significant issues, as long as the local safety stop keeps working.",
+    "gold": "Dashboards tolerate outages as long as the local safety stop keeps working."
+  },
+  "R13": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.18,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "The legal position on sensor data must be confirmed with the legal team.",
+    "gold": "All other data stays in France."
+  },
+  "R14": {
+    "gold_ids": [],
+    "similarity": 0.12,
+    "shared_lines": [],
+    "predicted": "A budget envelope for the pilot must be determined based on the proposed solution.",
+    "gold": "Authentication through the existing on-premises Active Directory, no separate accounts."
+  }
+}

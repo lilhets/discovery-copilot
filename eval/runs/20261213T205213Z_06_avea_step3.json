@@ -1,0 +1,88 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v1",
+  "config": {
+    "prompt_version": "step3_deployment.v1",
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6949,
+    "output_tokens": 898
+  },
+  "latency_s": 6.17,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "status": "needs_clarification",
+      "summary": "A hybrid model is proposed where the portal runs in the cloud, but the PACS and critical clinic systems remain on-premises to ensure continuous operation without internet dependency. The cloud components will be hosted in an HDS-certified data center in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "Health data must be hosted by an HDS-certified provider and located in France."
+        },
+        {
+          "requirement_ids": [
+            "R11"
+          ],
+          "reason": "Clinics must keep working even if the internet is down."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS: Must remain on-premises to ensure continuous operation of imaging and consultations.",
+        "Critical clinic systems: Must remain on-premises to ensure continuous operation without internet dependency."
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France."
+        }
+      ],
+      "blocking_question_ids": [
+        "Q1",
+        "Q2",
+        "Q6",
+        "Q7"
+      ],
+      "assumptions": [
+        {
+          "text": "Retention period of 20 years",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "No budget constraint",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "PACS exposes data via API",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard server sizing",
+          "question_ids": [
+            "Q7"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The model is based on critical requirements but requires clarification on blocking questions to finalize the deployment details."
+      }
+    }
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

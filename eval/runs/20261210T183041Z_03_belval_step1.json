@@ -1,0 +1,104 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v3",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2248,
+    "output_tokens": 579
+  },
+  "latency_s": 3.98,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Implement a chatbot to answer drivers' recurring questions.",
+        "evidence_lines": [
+          "L7"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Martine explicitly mentioned the need for a chatbot."
+        },
+        "evidence_quote": "Martine: The drivers call us all day with the same questions. Where to deliver, opening hours of the customer, what to do if the customer is absent. If they could ask a chatbot on their phone, it would free up a lot of our time."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must be available 24 hours a day, with a focus on the morning departures from 5 to 8.",
+        "evidence_lines": [
+          "L25",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Gérard and Martine explicitly stated the need for 24/7 availability with a focus on morning departures."
+        },
+        "evidence_quote": "Gérard: It can't happen. It has to work all the time. / Martine: Honestly, at night nobody uses it. The mornings are what matters."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must ensure zero data loss.",
+        "evidence_lines": [
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Gérard explicitly stated that any data loss is unacceptable."
+        },
+        "evidence_quote": "Gérard: We cannot lose any data. Ever."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "All data must be stored within the company's offices.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Gérard explicitly mentioned the need for data to stay within the company's control."
+        },
+        "evidence_quote": "Gérard: Our data must stay here, in our offices. I don't want our customer data sitting somewhere I don't control."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The solution must be as cheap as possible.",
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Gérard explicitly mentioned the need for the solution to be as cheap as possible."
+        },
+        "evidence_quote": "Gérard: Fine. But it has to be as cheap as possible, we're a small company."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The transition to the new system should be completed before the server warranty ends in June.",
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Martine mentioned the server warranty ends in June, but it was not explicitly stated as a hard deadline."
+        },
+        "evidence_quote": "Martine: The server warranty ends in June, I think."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt"
+}

@@ -1,0 +1,75 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8676,
+    "output_tokens": 636
+  },
+  "latency_s": 5.26,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "location_rules 1: L30 is a presales line, cite the customer",
+    "on_site_systems 1: L26 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirement to move out of the Lyon data center and the need to store data in the European Union, a public cloud deployment in an EU region is the best fit. The project will migrate SAP ECC 6.0, the Oracle database if possible, and the Windows servers, while keeping the plants' own industrial systems on-site.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear customer requirements and no contradictions in the transcript."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Plants' own industrial systems",
+        "line": "L27",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L31",
+        "rule": "Data must be in the European Union",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

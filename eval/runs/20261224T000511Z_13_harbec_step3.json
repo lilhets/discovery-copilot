@@ -1,0 +1,92 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12632,
+    "output_tokens": 931
+  },
+  "latency_s": 6.84,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "question Q34 does not exist"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment is recommended to accommodate the on-premises Perforce server, which is essential for the team's version control workflow. The game servers and build pipeline will be hosted in the cloud to meet performance and scalability requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R16"
+          ],
+          "reason": "The Perforce server must remain on-premises due to the team's familiarity and reliance on it."
+        }
+      ],
+      "on_premises_parts": [
+        "Perforce server"
+      ],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To serve players in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "To serve players in North America"
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "medium",
+        "reason": "The need to keep Perforce on-premises is clear, but the exact configuration and migration details for the Perforce server are still to be confirmed."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L40",
+        "words": "we keep Perforce, the team knows it, the artists know it, we don't want to change that.",
+        "strength": "must",
+        "reason_type": "vendor_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L22",
+        "rule": "players mostly in Europe and North America",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "comply with GDPR for European players",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}

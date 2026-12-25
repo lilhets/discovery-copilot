@@ -1,0 +1,111 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2371,
+    "output_tokens": 580
+  },
+  "latency_s": 3.17,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Implement a chatbot to answer drivers' recurring questions about deliveries.",
+        "evidence_lines": [
+          "L7",
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Martine."
+        },
+        "evidence_quote": "Martine: The drivers call us all day with the same questions. Where to deliver, opening hours of the customer, what to do if the customer is absent. If they could ask a chatbot on their phone, it would free up a lot of our time. / Martine: The drivers, about 80 of them. And the office staff, maybe 15 people, for the software and files."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must be available 24/7, with a focus on morning departures from 5 to 8 AM.",
+        "evidence_lines": [
+          "L25",
+          "L23",
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Gérard and Martine."
+        },
+        "evidence_quote": "Gérard: It can't happen. It has to work all the time. / Martine: Early morning, from 5 to 8, when the tours start. After that it's calmer. / Presales: I understand. To size it properly, is that true 24 hours a day, or mainly during the morning departures? / Martine: Honestly, at night nobody uses it. The mornings are what matters."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Zero data loss is required at all times.",
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Gérard."
+        },
+        "evidence_quote": "Gérard: We cannot lose any data. Ever. / Presales: I'll note that. In practice, zero data loss is the most expensive option, so we'll come back to it with two or three scenarios and their costs, so you can choose."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "All data, including customer addresses, delivery details, driver information, and accounting, must be stored within the company's offices.",
+        "evidence_lines": [
+          "L33",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Martine and Gérard."
+        },
+        "evidence_quote": "Martine: Customer addresses, delivery details, driver information, and the accounting. / Gérard: Our data must stay here, in our offices. I don't want our customer data sitting somewhere I don't control."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The solution should be as cost-effective as possible.",
+        "evidence_lines": [
+          "L31",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Gérard."
+        },
+        "evidence_quote": "Gérard: Fine. But it has to be as cheap as possible, we're a small company. / Gérard: I told you, as cheap as possible. Send me a proposal and we'll see."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The transition to a new system should be completed before the server warranty ends in June.",
+        "evidence_lines": [
+          "L41",
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implied by the mention of the server warranty ending in June."
+        },
+        "evidence_quote": "Gérard: As soon as possible. / Martine: The server warranty ends in June, I think."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt"
+}

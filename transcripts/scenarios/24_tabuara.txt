@@ -1,0 +1,108 @@
+Scenario 24: Tabuara Móveis, furniture manufacturer and retailer, Brazil
+Call: first discovery call, 45 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Seu Anselmo (Founder and President, Tabuara Móveis)
+  - Lívia (Commercial Director, Tabuara Móveis)
+  - Caio (IT Coordinator, Tabuara Móveis)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Good morning everyone. Thanks for making time. Who would like to introduce the company?
+
+[Seu Anselmo] Me, I'm the oldest. I started in 1981 with a saw and a borrowed truck. Today we have the factory in Bento Gonçalves, 480 employees, and 26 stores in the south. Tables, wardrobes, kitchens. Real wood when the customer can pay for it.
+
+[Presales] Impressive. And what brings you to us?
+
+[Lívia] The stores and the website live in two different worlds. A customer designs a kitchen in the store with our salesperson, goes home to think about it, and on the website there's no trace of it. She has to begin again. So she buys from somebody else.
+
+[Presales] So you want one system for both.
+
+[Lívia] One system for the sale. The design of the kitchen in 3D, the quote, the order, the payment, the delivery date. The same in the store, on the website, and on the phone.
+
+[Caio] At the moment there are 26 small servers, one in each store, with the sales program. At night they send the sales to the head office. When one breaks I put a new one in the car. I've done 40,000 kilometres this year.
+
+[Presales] And the website?
+
+[Caio] It's with a company that hosts online shops. It's separate, we'd close it once the new one works.
+
+[Presales] Seu Anselmo, what matters to you in this project?
+
+[Seu Anselmo] That nobody steals from me again. In 2021 we had the whole accounts with a hosting company, a small one, in Porto Alegre. A friend of my nephew. One morning everything was locked, and the thieves wanted money. The hosting company had no copy. Nothing. It took us four months to rebuild. So I said, never again, everything comes back home, under my roof, where I can put my hand on it.
+
+[Presales] I understand. That's a hard experience. And is that what you'd want for this project?
+
+[Seu Anselmo] That's what I said at the time, and I said it loudly.
+
+[Lívia] He said it very loudly.
+
+[Seu Anselmo] Then in May the river came into the factory. A metre and a half of water in the office. And my computers were under my roof, yes. Under my roof and under the water. Caio saved two with his arms.
+
+[Caio] One and a half.
+
+[Seu Anselmo] So I went to see how others do it. I spent a day with a friend who has supermarkets, all his systems are with one of the big ones, the Americans, in São Paulo. He showed me the copies, in three places. I came home, I called the family together and I signed the paper. The sales system goes there, and I'm not building another computer room. But the copies, I want to see that they work. Not a promise. I want to see one come back, every three months, with my eyes.
+
+[Presales] A restore test every quarter, with you in the room. We can plan that.
+
+[Seu Anselmo] In the room, with coffee.
+
+[Presales] So no doubt remains on that point, among the family?
+
+[Lívia] None. My brother was the last one, and he was convinced by the smell of the carpets.
+
+[Presales] What happens in a store if the internet goes down?
+
+[Caio] I asked the store managers. It's furniture, it isn't a bakery. A sale takes two hours of conversation. If the line is down they take a paper, they call head office, or they share the connection of a phone. I'd rather put a second line in each store than keep one machine there. They're all going to the scrap dealer.
+
+[Presales] Understood. And the factory, does it take part in the project?
+
+[Caio] The cutting machines have their own computers, from the Italian manufacturer. We don't change anything there. The new system sends the list of the orders, once in the morning, and the production people import it as they do today.
+
+[Presales] How many sales are we talking about?
+
+[Lívia] About 1,900 orders a month in the stores, 600 on the website. In November, with Black Friday, it's five times that on the website. Last year the site fell at nine in the evening and came back at two in the morning. I cried a little.
+
+[Presales] And the 3D design, is there a tool today?
+
+[Lívia] In the store there's a program on the salesperson's PC. It's good, but only two people per store know how to use it. I want something simple in the browser. The customer moves a cabinet with her finger.
+
+[Presales] Would you develop that, or buy a component?
+
+[Caio] Buy, I think. We've seen two. One is from Curitiba, one is Spanish. We haven't chosen.
+
+[Presales] Which payments do you accept?
+
+[Lívia] Card in twelve instalments, Pix, and our own credit. Yes, we still have our own credit, my father knows the grandmothers of the customers.
+
+[Seu Anselmo] And the grandmothers pay.
+
+[Presales] So there's personal and credit data. Have you talked to someone about the data protection law?
+
+[Lívia] Our lawyer. She wants the consent done properly and she wants us to delete the old credit files. She'd prefer the data in Brazil, and since São Paulo exists that suits everybody.
+
+[Presales] What about the invoices, the tax side?
+
+[Caio] The fiscal invoice goes through a service we already use, by internet. It's one call per order. That stays as it is.
+
+[Presales] Who will take care of the system afterwards?
+
+[Caio] Me and two technicians. We know Windows and SQL Server. We're not programmers. I need something that takes care of itself as much as possible, and a partner I can call.
+
+[Presales] What budget have you set aside?
+
+[Lívia] 60,000 reais a month for operation, at most. For the project we'll look at the proposals. We have a line of credit from the development bank, but they pay in three parts, and the first comes in March.
+
+[Presales] And the date?
+
+[Lívia] Before November. Before Black Friday, please. Five stores to begin in August, the others after.
+
+[Presales] What's still open on your side?
+
+[Lívia] The 3D component. Whether we show the prices on the website before the customer registers. And whether the old quotes are taken over, there are 200,000 of them.
+
+[Presales] Very good. Send me the list of stores with their internet lines, and the November figures. I'll come back with questions next week.
+
+[Seu Anselmo] And you'll come here to eat. We don't sign with people who haven't eaten with us.
+
+[Presales] With pleasure.

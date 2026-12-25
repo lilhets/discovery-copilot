@@ -1,0 +1,80 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3891,
+    "output_tokens": 362
+  },
+  "latency_s": 4.15,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for high availability, scalability, and managed services, along with the requirement to store customer data within the EU, a public cloud solution is recommended. The ERP will remain on-premises but will be integrated with the cloud-based web shop.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R5",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "reason": "The need for high availability, scalability, managed services, and GDPR compliance drives the choice of a public cloud solution."
+        }
+      ],
+      "on_premises_parts": [
+        "ERP"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "To comply with GDPR, customer data must be stored within the EU."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The ERP uses an API for data exposure.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer's requirements and constraints are clearly defined, and the choice of a public cloud solution aligns well with their needs."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_conflicts": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deployment.schema.json",
+  "title": "Step 3 output: deployment model",
+  "type": "object",
+  "required": [
+    "deployment"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "status",
+        "summary",
+        "drivers",
+        "on_premises_parts",
+        "regions",
+        "blocking_question_ids",
+        "assumptions",
+        "confidence"
+      ],
+      "properties": {
+        "model": {
+          "enum": [
+            "public_cloud",
+            "hybrid",
+            "on_premises"
+          ],
+          "description": "Best draft choice, even when it still depends on open questions (Option A)."
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "needs_clarification"
+          ],
+          "description": "needs_clarification when a blocking question could change the model."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "drivers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_ids",
+              "reason"
+            ],
+            "properties": {
+              "requirement_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/requirement_id"
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "on_premises_parts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What stays on premises, and why, for a hybrid model."
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region",
+              "reason"
+            ],
+            "properties": {
+              "region": {
+                "type": "string",
+                "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]$"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "blocking_question_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/question_id"
+          },
+          "description": "Open questions whose answer could change the model. Can be empty when a location conflict has no question yet."
+        },
+        "location_conflicts": {
+          "type": "array",
+          "description": "What the customer has not settled about where things run, with the lines that show it (prompt v3).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "lines",
+              "explanation",
+              "question_ids"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "contradiction",
+                  "unclear_rule"
+                ]
+              },
+              "lines": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/line_id"
+                }
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/question_id"
+                }
+              }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "question_ids"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/question_id"
+                }
+              }
+            }
+          }
+        },
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/confidence"
+        }
+      }
+    }
+  }
+}

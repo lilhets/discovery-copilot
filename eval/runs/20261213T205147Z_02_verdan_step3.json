@@ -1,0 +1,91 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v1",
+  "config": {
+    "prompt_version": "step3_deployment.v1",
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7910,
+    "output_tokens": 972
+  },
+  "latency_s": 7.03,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "deployment/on_premises_parts: 'Automatic spindle stop (R5, R6, R7)' is not of type 'array'"
+  ],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "status": "needs_clarification",
+      "summary": "A hybrid model is proposed, with the automatic spindle stop running on-premises due to latency and availability constraints, and the rest of the system in the AWS eu-west-3 region to comply with data location requirements. A pilot will be deployed within six months, followed by full deployment if successful.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "reason": "Automatic spindle stop must be on-premises for low latency and availability without internet."
+        },
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "All data must stay in France."
+        }
+      ],
+      "on_premises_parts": "Automatic spindle stop (R5, R6, R7)",
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France (R10)"
+        }
+      ],
+      "blocking_question_ids": [
+        "Q1",
+        "Q2",
+        "Q6",
+        "Q7",
+        "Q9"
+      ],
+      "assumptions": [
+        {
+          "text": "100 bytes per second per machine",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "on-premises",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "API, latest version, valid license",
+          "question_ids": [
+            "Q6",
+            "Q7"
+          ]
+        },
+        {
+          "text": "100 Mbps, no redundancy",
+          "question_ids": [
+            "Q9"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The model is based on clear requirements for on-premises automatic spindle stop and data location in France, but several blocking questions need clarification."
+      }
+    }
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

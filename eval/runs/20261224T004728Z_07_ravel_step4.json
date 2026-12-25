@@ -1,0 +1,556 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v2",
+  "config": {
+    "plan_version": "step4_plan.v2",
+    "prompt_version": "step4_architecture.v2",
+    "passages": 5,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13761,
+    "output_tokens": 4487
+  },
+  "latency_s": 18.57,
+  "calls": 3,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "requirements in no component and not in not_covered: R21"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "SAP Migration",
+        "service": "AWS Application Migration Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R2",
+          "R17"
+        ],
+        "query": "AWS Application Migration Service site:.aws"
+      },
+      {
+        "name": "Oracle Database Migration",
+        "service": "AWS Database Migration Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "AWS Database Migration Service site:.aws"
+      },
+      {
+        "name": "SAP Availability",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "Amazon EC2 site:.aws"
+      },
+      {
+        "name": "Disaster Recovery",
+        "service": "AWS Elastic Disaster Recovery",
+        "location": "aws",
+        "requirement_ids": [
+          "R5",
+          "R18",
+          "R19"
+        ],
+        "query": "AWS Elastic Disaster Recovery site:.aws"
+      },
+      {
+        "name": "Data Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R9",
+          "R10",
+          "R15"
+        ],
+        "query": "Amazon S3 site:.aws"
+      },
+      {
+        "name": "Data Compliance",
+        "service": "AWS Key Management Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R12",
+          "R13"
+        ],
+        "query": "AWS Key Management Service site:.aws"
+      },
+      {
+        "name": "Active Directory",
+        "service": "AWS Directory Service",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "AWS Directory Service site:.aws"
+      },
+      {
+        "name": "External Systems Integration",
+        "service": null,
+        "location": "external",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": ""
+      },
+      {
+        "name": "Audit Logs",
+        "service": "AWS CloudTrail",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "AWS CloudTrail site:.aws"
+      },
+      {
+        "name": "Multi-Factor Authentication",
+        "service": "AWS IAM Identity Center",
+        "location": "aws",
+        "requirement_ids": [
+          "R13"
+        ],
+        "query": "AWS IAM Identity Center site:.aws"
+      },
+      {
+        "name": "Familiar Platform",
+        "service": "Amazon EC2",
+        "location": "aws",
+        "requirement_ids": [
+          "R14",
+          "R20",
+          "R22"
+        ],
+        "query": "Amazon EC2 site:.aws"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D104",
+    "D102",
+    "D111",
+    "D144",
+    "D143",
+    "D834",
+    "D816",
+    "D835",
+    "D821",
+    "D820",
+    "D1120",
+    "D1094",
+    "D1127",
+    "D1117",
+    "D1089",
+    "D1437",
+    "D1434",
+    "D1429",
+    "D1426",
+    "D1427",
+    "D2878",
+    "D2896",
+    "D2828",
+    "D2727",
+    "D2873",
+    "D1912",
+    "D1914",
+    "D1924",
+    "D1913",
+    "D1921",
+    "D902",
+    "D942",
+    "D898",
+    "D903",
+    "D928",
+    "D600",
+    "D611",
+    "D566",
+    "D571",
+    "D576",
+    "D1811",
+    "D1792",
+    "D1793",
+    "D1803",
+    "D1808"
+  ],
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "SAP Migration",
+          "service": "AWS Application Migration Service",
+          "location": "aws",
+          "purpose": "Migrates SAP ECC 6.0 with minimal changes.",
+          "requirement_ids": [
+            "R2",
+            "R17"
+          ],
+          "citations": [
+            {
+              "passage_id": "D104",
+              "quote": "After migration, you can use AWS services to replatform or refactor your applications, making rehosting a fast first step toward modernization.",
+              "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+            },
+            {
+              "passage_id": "D102",
+              "quote": "To manage migrations at scale, you can group servers into applications and applications into waves.",
+              "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but migration details are not fully specified."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "Oracle Database Migration",
+          "service": "AWS Database Migration Service",
+          "location": "aws",
+          "purpose": "Migrates the Oracle database if possible.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D816",
+              "quote": "AWS Database Migration Service (AWS DMS) is a cloud service that makes it possible to migrate relational databases, data warehouses, NoSQL databases, and other types of data stores.",
+              "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+            },
+            {
+              "passage_id": "D820",
+              "quote": "This service collects data from your on-premises database and analytic servers, and builds an inventory of servers, databases, and schemas that you can migrate to the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Required but feasibility is not confirmed."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "SAP Availability",
+          "service": "Amazon EC2",
+          "location": "aws",
+          "purpose": "Ensures SAP has at most one hour of downtime during month-end closing.",
+          "requirement_ids": [
+            "R4"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1094",
+              "quote": "An EC2 instance is a virtual server in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            },
+            {
+              "passage_id": "D1089",
+              "quote": "Amazon Elastic Compute Cloud (Amazon EC2) provides on-demand, scalable computing capacity in the Amazon Web Services (AWS) Cloud.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Disaster Recovery",
+          "service": "AWS Elastic Disaster Recovery",
+          "location": "aws",
+          "purpose": "Ensures at most 15 minutes of data loss and restarts SAP within 4 hours.",
+          "requirement_ids": [
+            "R5",
+            "R18",
+            "R19"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1426",
+              "quote": "AWS Elastic Disaster Recovery minimizes downtime and data loss with fast, reliable recovery of on-premises and cloud-based applications using affordable storage, minimal compute, and point-in-time recovery.",
+              "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+            },
+            {
+              "passage_id": "D1429",
+              "quote": "Set up AWS Elastic Disaster Recovery on your source servers to initiate secure data replication.",
+              "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Data Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Stores approximately 30 terabytes of data from file servers and about fifteen SQL Server databases.",
+          "requirement_ids": [
+            "R9",
+            "R10",
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D2727",
+              "quote": "To store your data in Amazon S3, you first create a bucket and specify a bucket name and AWS Region.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            },
+            {
+              "passage_id": "D2828",
+              "quote": "Amazon S3 provides strong read-after-write consistency for PUT and DELETE requests of objects in your Amazon S3 bucket in all AWS Regions.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Data Compliance",
+          "service": "AWS Key Management Service",
+          "location": "aws",
+          "purpose": "Ensures data is stored in the European Union and encrypted at rest.",
+          "requirement_ids": [
+            "R12",
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1912",
+              "quote": "AWS Key Management Service (AWS KMS) is an AWS managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.",
+              "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+            },
+            {
+              "passage_id": "D1913",
+              "quote": "The AWS KMS keys that you create in AWS KMS are protected by FIPS 140-3 Security Level 3 validated hardware security modules (HSM).",
+              "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Active Directory",
+          "service": "AWS Directory Service",
+          "location": "aws",
+          "purpose": "Maintains two Active Directory domains as they are.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D902",
+              "quote": "AWS Directory Service includes several directory types to choose from.",
+              "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+            },
+            {
+              "passage_id": "D942",
+              "quote": "Simple AD is a Microsoft Active Directory–compatible directory from AWS Directory Service that is powered by Samba 4.",
+              "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "External Systems Integration",
+          "service": null,
+          "location": "external",
+          "purpose": "Integrates SAP with the warehouse management system, EDI with big customers, banks, and the payroll provider.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [],
+          "confidence": {
+            "level": "low",
+            "reason": "Required but integration details are not specified."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Audit Logs",
+          "service": "AWS CloudTrail",
+          "location": "aws",
+          "purpose": "Provides audit logs for compliance.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D571",
+              "quote": "Actions taken by a user, role, or an AWS service are recorded as events in CloudTrail.",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+            },
+            {
+              "passage_id": "D566",
+              "quote": "When these events become available, they are billed at standard CloudTrail data event rates (see AWS CloudTrail Pricing), which can increase your CloudTrail charges.",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "Multi-Factor Authentication",
+          "service": "AWS IAM Identity Center",
+          "location": "aws",
+          "purpose": "Ensures administrator access uses multi-factor authentication.",
+          "requirement_ids": [
+            "R13"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1811",
+              "quote": "On July 26, 2022, AWS Single Sign-On was renamed to AWS IAM Identity Center.",
+              "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+            },
+            {
+              "passage_id": "D1792",
+              "quote": "AWS managed applications such as Kiro and Amazon Redshift integrate with IAM Identity Center.",
+              "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Familiar Platform",
+          "service": "Amazon EC2",
+          "location": "aws",
+          "purpose": "Provides a platform that looks familiar to the operations team and supports existing Microsoft Enterprise Agreements.",
+          "requirement_ids": [
+            "R14",
+            "R20",
+            "R22"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1094",
+              "quote": "An EC2 instance is a virtual server in the AWS Cloud.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            },
+            {
+              "passage_id": "D1089",
+              "quote": "Amazon Elastic Compute Cloud (Amazon EC2) provides on-demand, scalable computing capacity in the Amazon Web Services (AWS) Cloud.",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "Directly required but specific configuration is not detailed."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C3",
+          "label": "migrates to"
+        },
+        {
+          "from": "C2",
+          "to": "C5",
+          "label": "migrates to"
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "label": "ensures availability"
+        },
+        {
+          "from": "C5",
+          "to": "C6",
+          "label": "stores data"
+        },
+        {
+          "from": "C7",
+          "to": "C11",
+          "label": "integrates with"
+        },
+        {
+          "from": "C8",
+          "to": "C1",
+          "label": "integrates with"
+        },
+        {
+          "from": "C9",
+          "to": "C10",
+          "label": "provides logs for"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R1",
+          "reason": "The timeline requirement is noted but not detailed in the components."
+        },
+        {
+          "requirement_id": "R6",
+          "reason": "The latency requirement is noted but not detailed in the components."
+        },
+        {
+          "requirement_id": "R11",
+          "reason": "The budget requirement is noted but not detailed in the components."
+        },
+        {
+          "requirement_id": "R16",
+          "reason": "The user requirement is noted but not detailed in the components."
+        },
+        {
+          "requirement_id": "R21",
+          "reason": "Email and the plants' own industrial systems are out of scope."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Detailed list of SAP interfaces provided",
+          "change": "Update C1 to include detailed integration plans."
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Current and acceptable response times provided",
+          "change": "Update C3 to ensure response times are maintained."
+        },
+        {
+          "question_ids": [
+            "Q6"
+          ],
+          "if_answer": "CPU, memory, and storage requirements provided",
+          "change": "Update C3 and C11 with specific instance types."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"SAP Migration<br/>AWS Application Migration Service\"]\n    C2[\"Oracle Database Migration<br/>AWS Database Migration Service\"]\n    C3[\"SAP Availability<br/>Amazon EC2\"]\n    C4[\"Disaster Recovery<br/>AWS Elastic Disaster Recovery\"]\n    C5[\"Data Storage<br/>Amazon S3\"]\n    C6[\"Data Compliance<br/>AWS Key Management Service\"]\n    C7[\"Active Directory<br/>AWS Directory Service\"]\n    C9[\"Audit Logs<br/>AWS CloudTrail\"]\n    C10[\"Multi-Factor Authentication<br/>AWS IAM Identity Center\"]\n    C11[\"Familiar Platform<br/>Amazon EC2\"]\n  end\n  subgraph external[\"Existing systems and partners\"]\n    C8[\"External Systems Integration\"]\n  end\n  C1 -->|\"migrates to\"| C3\n  C2 -->|\"migrates to\"| C5\n  C3 -->|\"ensures availability\"| C4\n  C5 -->|\"stores data\"| C6\n  C7 -->|\"integrates with\"| C11\n  C8 -->|\"integrates with\"| C1\n  C9 -->|\"provides logs for\"| C10"
+    }
+  },
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step3_run": "eval/runs/20261224T003742Z_07_ravel_step3.json"
+}

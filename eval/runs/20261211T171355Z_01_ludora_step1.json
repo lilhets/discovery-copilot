@@ -1,0 +1,165 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2517,
+    "output_tokens": 854
+  },
+  "latency_s": 4.0,
+  "calls": 1,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The web shop must be available as much as possible, especially during peak sales events like Black Friday.",
+        "evidence_lines": [
+          "L11",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Hugo and Claire."
+        },
+        "evidence_quote": "Hugo: Yes, that's the number one thing. The site cannot go down during the sales. The rest of the year, a few minutes at night, okay, nobody dies. But not during the sales. / Claire: Not really, no. We've never put a number on it. I'd say as high as possible, but I guess that's not a very useful answer."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Product pages must load in under two seconds, especially on mobile devices.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Hugo."
+        },
+        "evidence_quote": "Hugo: Yes, on mobile especially. Product pages are slow when there are a lot of photos. We'd like product pages to load in under two seconds. That's the number our marketing agency keeps telling us about for conversion."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle up to 400,000 visits per day, especially in the evening.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Hugo."
+        },
+        "evidence_quote": "Hugo: On a normal day we're around 40,000 visits. During Black Friday or the winter sales it's more like ten times that. Something like 400,000 visits in a day, and most of it in the evening."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store around 2 terabytes of high-resolution images, which grows with each new collection.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        },
+        "evidence_quote": "Claire: A lot. Each product has maybe ten to fifteen high resolution photos. All together it's around 2 terabytes of images today, and it grows every season when we add the new collection."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Customer data must remain within the EU due to GDPR requirements.",
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire."
+        },
+        "evidence_quote": "Claire: Yes, we're under GDPR, so for us the customer data has to stay in the EU. That's not negotiable. Our lawyer was very clear about that."
+      },
+      {
+        "id": "R6",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The web shop must integrate with an on-premises ERP system to keep stock levels updated in near real-time.",
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Claire mentioned the need for near real-time stock updates, but the exact method is uncertain."
+        },
+        "evidence_quote": "Claire: We have an ERP in the warehouse, it's on premises, in Lyon. Right now there's a script that syncs the stock to the shop every fifteen minutes. During the sales that's a problem, because we sell items that are already out of stock and then we have to cancel orders. / Claire: Ideally yes, near real time. But I don't know exactly how the ERP can expose the data. I think there's an API but I'd have to check with Marc, he's the one who manages the ERP."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The new system must be live before next Black Friday, ideally by September of the next year.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Hugo."
+        },
+        "evidence_quote": "Hugo: Before next Black Friday, for sure. Ideally we want it live by September next year, so we have a couple of months to test before the peak."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The average monthly budget for the new system should be roughly the same as the current hosting cost, with some flexibility during peak times.",
+        "evidence_lines": [
+          "L36",
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire and confirmed by the presales engineer."
+        },
+        "evidence_quote": "Claire: Today we pay around 3,000 euros a month for the hosting. We know the cloud can cost more during the peaks, that's fine, but we don't want to end up paying double all year round. Something in the same range on average would be good. / Presales: So roughly the same monthly budget on average, with some flexibility during peaks."
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The existing PHP application must be migrated rather than rewritten.",
+        "evidence_lines": [
+          "L41",
+          "L42",
+          "L43"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Claire and confirmed by the presales engineer."
+        },
+        "evidence_quote": "Claire: I think we covered the main things. Maybe just that we'd like to keep the PHP application for now. We can't rewrite everything before September, we don't have the people for that. / Presales: Makes sense, so a migration of the existing application rather than a rebuild. / Claire: Exactly. Maybe we'll modernise some parts later, but first we need it to survive Black Friday."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt"
+}

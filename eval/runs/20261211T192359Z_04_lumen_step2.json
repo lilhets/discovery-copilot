@@ -1,0 +1,158 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4044,
+    "output_tokens": 971
+  },
+  "latency_s": 7.33,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the platform, especially considering the impact of losing recent orders?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy, and whether a multi-zone or multi-region design is needed.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the impact of losing recent orders but did not provide specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected traffic volume and growth for the new markets in Belgium and Switzerland?",
+        "missing_info": "Traffic volume and growth for new markets",
+        "why_it_matters": "Necessary for accurate sizing and scaling of the platform.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Similar growth rate as the current market",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned launching in new markets but did not provide specific traffic estimates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the current size of the database and the product photos, and what is the expected growth rate?",
+        "missing_info": "Database and photos size, growth rate",
+        "why_it_matters": "Critical for storage planning and cost estimation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Moderate growth rate",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the size of the catalog but not the database or photos."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the approved budget for the project, and how does it compare to the current hosting costs?",
+        "missing_info": "Budget amount",
+        "why_it_matters": "Necessary for cost-effective solution design and approval by the CEO.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget similar to current hosting costs",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned working on the budget but did not provide specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security and compliance requirements for storing customer data in Europe, beyond the general preference for data location?",
+        "missing_info": "Security and compliance requirements",
+        "why_it_matters": "Ensures the solution meets all legal and contractual obligations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard EU data protection regulations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned storing data in Europe but did not specify any detailed requirements."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

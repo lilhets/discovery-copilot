@@ -1,0 +1,147 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8009,
+    "output_tokens": 1883
+  },
+  "latency_s": 12.83,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the exact number of registrations expected in the first hours of the school registration period?",
+        "missing_info": "Exact number of registrations in the first hours",
+        "why_it_matters": "This will help in determining the necessary capacity planning for the peak load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "50% of annual registrations in the first two days",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information is vague and needs a specific number for accurate planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact current running cost of the server room, including all associated expenses?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "This will help in comparing the new solution's running costs with the current expenses.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "90,000 euros per year",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information is vague and needs a specific number for accurate budgeting."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What are the acceptable levels of data loss (RPO) and recovery time (RTO) for the portal, especially considering the peak usage during school registration?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the necessary redundancy and backup strategies for the portal.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard RPO and RTO values for a public sector application",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO are critical for designing a resilient system, especially for a public sector application with peak usage."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the expected growth in data volume and user load over the next three years?",
+        "missing_info": "Data volume and user load growth",
+        "why_it_matters": "This will help in planning for future scalability and resource allocation.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Moderate growth based on current usage",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Future growth projections are necessary for long-term planning and scalability."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security and compliance requirements beyond the RGAA and SecNumCloud qualifications that need to be considered for the portal?",
+        "missing_info": "Additional security and compliance requirements",
+        "why_it_matters": "This will ensure that the solution meets all necessary regulatory and security standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional requirements beyond RGAA and SecNumCloud",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R8",
+          "R9"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Additional security and compliance requirements may impact the design and implementation of the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step1_run": "eval/runs/20261211T183341Z_10_valdelise_step1.json"
+}

@@ -1,0 +1,149 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3555,
+    "output_tokens": 894
+  },
+  "latency_s": 5.67,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the acceptable data loss and recovery time (RPO and RTO) for the patient portal, especially considering the critical nature of health data?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a resilient system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a detailed estimate or range for the yearly cost per clinic that the board would consider acceptable for this project?",
+        "missing_info": "Budget",
+        "why_it_matters": "Influences the choice of technology and services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "A budget of 5,000 to 10,000 EUR per clinic per year",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary for financial planning and feasibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify how long the portal needs to retain exam images, considering the twenty-year retention requirement for medical records in France?",
+        "missing_info": "Data retention period for the portal",
+        "why_it_matters": "Affects storage requirements and compliance.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Retention period of 20 years",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needs confirmation to align with legal requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the expected traffic patterns on the portal, especially during peak times like Monday mornings?",
+        "missing_info": "Portal traffic patterns",
+        "why_it_matters": "Essential for performance and scalability planning.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "High traffic on Monday mornings",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Important for load testing and infrastructure sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you detail how images are currently pulled from the PACS in each clinic, and if there are any constraints or preferences for this process in the new portal?",
+        "missing_info": "Image retrieval process from PACS",
+        "why_it_matters": "Impacts integration and data flow design.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard API-based retrieval",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Necessary for accurate integration planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

@@ -1,0 +1,328 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11868,
+    "output_tokens": 3368
+  },
+  "latency_s": 17.47,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the number of registrations expected in the first hour of the school registration period?",
+        "missing_info": "Expected number of registrations in the first hour",
+        "why_it_matters": "This will help in determining the necessary infrastructure to handle the peak load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "5,000 registrations in the first hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact number of registrations in the first hour was not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the exact current running cost of the server room that needs to be matched for the new solution?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "This will help in ensuring that the new solution's running costs are within the acceptable range.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "90,000 euros per year",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact current running cost was mentioned to be checked with finance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the acceptable data loss (RPO) and recovery time (RTO) for the sensitive data that must be hosted by a SecNumCloud-qualified provider?",
+        "missing_info": "RPO and RTO for sensitive data",
+        "why_it_matters": "This will determine the backup and recovery strategy for the sensitive data.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The RPO and RTO for sensitive data were not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the expected growth in the number of households using the portal over the next few years?",
+        "missing_info": "Expected growth in households",
+        "why_it_matters": "This will help in planning for future scalability of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "households per year"
+        },
+        "assumption": "5% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The expected growth in households using the portal was not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you provide details on the inventory and sizing of the virtual machines and applications that will be migrated, including CPU, memory, storage, and current data volume?",
+        "missing_info": "Inventory and sizing of virtual machines and applications",
+        "why_it_matters": "This will help in planning the migration and ensuring the new infrastructure can handle the load.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Detailed inventory and sizing information",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The inventory and sizing of the virtual machines and applications were not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you specify the network links the solution depends on, including those between sites, to on-premises systems, and to partners?",
+        "missing_info": "Network links dependencies",
+        "why_it_matters": "This will help in ensuring the solution can communicate effectively with all necessary systems and partners.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Detailed network links information",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The network links dependencies were not detailed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you confirm the version, license, and cloud compatibility of the civil registry software that must stay on premises?",
+        "missing_info": "Version, license, and cloud compatibility of civil registry software",
+        "why_it_matters": "This will help in ensuring the civil registry software can be properly supported and maintained on premises.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Detailed version, license, and cloud compatibility information",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The version, license, and cloud compatibility of the civil registry software were not detailed."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide an estimate of the number of registrations expected in the first hour of the school registration period?",
+        "missing_info": "Expected number of registrations in the first hour",
+        "why_it_matters": "This will help in determining the necessary infrastructure to handle the peak load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "5,000 registrations in the first hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact number of registrations in the first hour was not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the exact current running cost of the server room that needs to be matched for the new solution?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "This will help in ensuring that the new solution's running costs are within the acceptable range.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "90,000 euros per year",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact current running cost was mentioned to be checked with finance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the acceptable data loss (RPO) and recovery time (RTO) for the sensitive data that must be hosted by a SecNumCloud-qualified provider?",
+        "missing_info": "RPO and RTO for sensitive data",
+        "why_it_matters": "This will determine the backup and recovery strategy for the sensitive data.",
+        "answer_format": {
+          "type": "range",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The RPO and RTO for sensitive data were not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the accessibility requirements beyond the RGAA compliance, such as specific features or levels of compliance needed?",
+        "missing_info": "Specific accessibility features or levels",
+        "why_it_matters": "This will ensure that the solution meets all necessary accessibility standards.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "RGAA compliance level 2",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The specific accessibility features or levels were not detailed beyond RGAA compliance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the expected growth in the number of households using the portal over the next few years?",
+        "missing_info": "Expected growth in households",
+        "why_it_matters": "This will help in planning for future scalability of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "households per year"
+        },
+        "assumption": "5% annual growth",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The expected growth in households using the portal was not specified."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step1_run": "eval/runs/20261211T183341Z_10_valdelise_step1.json"
+}

@@ -1,0 +1,66 @@
+{
+  "R1": {
+    "similarity": 0.46,
+    "predicted": "The site must stay up during sales events, with minimal downtime.",
+    "gold": "The shop must stay up during sales peaks. Short night-time downtime is acceptable the rest of the year.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R2": {
+    "similarity": 0.52,
+    "predicted": "Product pages must load in under two seconds.",
+    "gold": "Product pages must load in under two seconds, including on mobile.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R3": {
+    "similarity": 0.68,
+    "predicted": "Customer data must remain within the EU.",
+    "gold": "Customer data must stay in the EU (GDPR).",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R4": {
+    "similarity": 0.57,
+    "predicted": "The system must handle up to 400,000 visits per day during peak times.",
+    "gold": "Around 40,000 visits per day normally, up to about 400,000 per day (10x) during Black Friday and sales, mostly in the evening.",
+    "gold_ids": [
+      "R2"
+    ]
+  },
+  "R5": {
+    "similarity": 0.24,
+    "predicted": "Stock information must be near real-time.",
+    "gold": "Sync stock from the on-premises warehouse ERP (Lyon) to the shop in near real time, instead of every 15 minutes.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R6": {
+    "similarity": 0.35,
+    "predicted": "The average monthly cost should be around 3,000 euros.",
+    "gold": "Roughly the current 3,000 EUR per month on average. Higher cost during peaks is acceptable, doubling all year is not.",
+    "gold_ids": [
+      "R12"
+    ]
+  },
+  "R7": {
+    "similarity": 0.6,
+    "predicted": "The system must be live by September of the next year.",
+    "gold": "Live by September next year, a couple of months before the next Black Friday.",
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R8": {
+    "similarity": 0.34,
+    "predicted": "The existing PHP application must be migrated rather than rewritten.",
+    "gold": "Migrate the existing PHP / MySQL web shop as is, without a rewrite.",
+    "gold_ids": [
+      "R1"
+    ]
+  }
+}

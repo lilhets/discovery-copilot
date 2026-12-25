@@ -1,0 +1,82 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v4",
+  "config": {
+    "prompt_version": "step3_deployment.v4",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3856,
+    "output_tokens": 382
+  },
+  "latency_s": 3.89,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need to keep the tokenisation vault keys on-premises due to data rule constraints and the requirement to store all data in the European Union, a hybrid deployment model is recommended. The sensitive data will remain on-premises, while other components will be migrated to the cloud.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7",
+            "R9"
+          ],
+          "reason": "The need to keep the tokenisation vault keys on-premises and store all data in the European Union drives the hybrid model."
+        }
+      ],
+      "on_premises_parts": [
+        "tokenisation vault keys"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assume the tokenisation vault uses a standard API and the HSMs are cloud-compatible.",
+          "question_ids": [
+            "Q6"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer clearly stated the need to keep sensitive data on-premises and the requirement to store all data in the European Union."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "tokenisation vault keys",
+        "line": "L12",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "data must be in the European Union",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "step2_run": "eval/runs/20261213T143830Z_11_quillo_step2.json"
+}

@@ -1,0 +1,355 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.17,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "Improve security to prevent ransomware attacks.",
+    "gold": "Protection against ransomware: recover quickly instead of weeks without files."
+  },
+  "R2": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.68,
+    "shared_lines": [
+      "L5"
+    ],
+    "predicted": "Maintain compatibility with existing document management software.",
+    "gold": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email."
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.68,
+    "shared_lines": [
+      "L5"
+    ],
+    "predicted": "Maintain compatibility with existing accounting and billing software.",
+    "gold": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email."
+  },
+  "R4": {
+    "gold_ids": [],
+    "similarity": 0.66,
+    "shared_lines": [
+      "L5"
+    ],
+    "predicted": "Maintain compatibility with existing email system (Exchange server).",
+    "gold": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email.",
+    "reviewed": true
+  },
+  "R5": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L7",
+      "L8"
+    ],
+    "predicted": "Support 34 users, including interns.",
+    "gold": "32 staff (12 lawyers, paralegals and assistants), 34 with the interns."
+  },
+  "R6": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.15,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "Store a large amount of data, including case files dating back to 2004.",
+    "gold": "Keep all case files for the long term (files go back to 2004)."
+  },
+  "R7": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.19,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Ensure professional secrecy and data storage within France.",
+    "gold": "Professional secrecy: client data must stay in France; the partner would prefer the office and distrusts American clouds."
+  },
+  "R8": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "Enable remote access for lawyers to work from home and from the courts.",
+    "gold": "Secure remote access for lawyers from home and from the courts; about 10 people outside on a normal day, half the firm on Fridays."
+  },
+  "R9": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "Support up to 10 remote users on a normal day, and up to half the firm on Fridays.",
+    "gold": "Secure remote access for lawyers from home and from the courts; about 10 people outside on a normal day, half the firm on Fridays."
+  },
+  "R10": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "Consider replacing the on-premises Exchange server.",
+    "gold": "Replace the on-premises Exchange email server."
+  },
+  "R11": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L27"
+    ],
+    "predicted": "Minimize downtime, especially during filing deadlines.",
+    "gold": "No downtime around court filing deadlines; a few hours at other times is annoying."
+  },
+  "R12": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L29",
+      "L30"
+    ],
+    "predicted": "Ensure no data loss, even for a single day.",
+    "gold": "Acceptable data loss: about an hour for the office manager, nothing at all for the partner."
+  },
+  "R13": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "Current IT is handled by Inès and a contractor.",
+    "gold": "No in-house IT: a non-technical office manager and an external contractor who comes when something breaks."
+  },
+  "R14": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "Budget for IT services is around 1500 euros per month, plus special visits. Server replacement cost is around 20000 euros.",
+    "gold": "About 1,500 EUR a month for the contractor today; a server replacement of about 20,000 EUR would be avoided."
+  },
+  "R15": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L40"
+    ],
+    "predicted": "Ideal implementation timeline is before summer, avoiding June.",
+    "gold": "Before summer, but not in June."
+  },
+  "R16": {
+    "gold_ids": [],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "Maintain compatibility with the court platform and the secure national portal for lawyers.",
+    "gold": "Billing is linked to the lawyers' time tracking.",
+    "reviewed": true
+  },
+  "R17": {
+    "gold_ids": [],
+    "similarity": 0.12,
+    "shared_lines": [],
+    "predicted": "Consider upgrading the old phone system.",
+    "gold": "Secure remote access for lawyers from home and from the courts; about 10 people outside on a normal day, half the firm on Fridays.",
+    "reviewed": true
+  },
+  "R18": {
+    "gold_ids": [],
+    "similarity": 0.09,
+    "shared_lines": [],
+    "predicted": "Implement two-factor authentication for logins.",
+    "gold": "No downtime around court filing deadlines; a few hours at other times is annoying.",
+    "reviewed": true
+  },
+  "R19": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.61,
+    "shared_lines": [
+      "L5"
+    ],
+    "predicted": "The system must integrate with the existing document management software used by the firm.",
+    "gold": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email."
+  },
+  "R20": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L5"
+    ],
+    "predicted": "The system must integrate with the accounting and billing software used by the firm.",
+    "gold": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email."
+  },
+  "R21": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "The system must store all case files dating back to 2004, with no specified size limit.",
+    "gold": "Keep all case files for the long term (files go back to 2004)."
+  },
+  "R22": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.34,
+    "shared_lines": [
+      "L27"
+    ],
+    "predicted": "The system must ensure high availability, especially around filing deadlines at the court.",
+    "gold": "No downtime around court filing deadlines; a few hours at other times is annoying."
+  },
+  "R23": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.22,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "The system must have a robust backup solution, preferably offline or separate, to protect against ransomware.",
+    "gold": "Backups on a local disk, frequency unknown and never tested; a copy safe from ransomware is needed."
+  },
+  "R24": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The budget for the new system should be comparable to the current IT contractor costs plus the cost of replacing the server.",
+    "gold": "About 1,500 EUR a month for the contractor today; a server replacement of about 20,000 EUR would be avoided."
+  },
+  "R25": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L40"
+    ],
+    "predicted": "The system should be implemented before summer, avoiding June.",
+    "gold": "Before summer, but not in June."
+  },
+  "R26": {
+    "gold_ids": [],
+    "similarity": 0.11,
+    "shared_lines": [],
+    "predicted": "The system should include two-factor authentication for login.",
+    "gold": "No downtime around court filing deadlines; a few hours at other times is annoying.",
+    "reviewed": true
+  },
+  "R27": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.13,
+    "shared_lines": [],
+    "predicted": "Provide a more reliable VPN solution for remote access.",
+    "gold": "No in-house IT: a non-technical office manager and an external contractor who comes when something breaks.",
+    "reviewed": true
+  },
+  "R28": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.18,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Ensure professional secrecy and data privacy, especially for sensitive client information.",
+    "gold": "Professional secrecy: client data must stay in France; the partner would prefer the office and distrusts American clouds."
+  },
+  "R29": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Store client files within France, preferably within the office.",
+    "gold": "Professional secrecy: client data must stay in France; the partner would prefer the office and distrusts American clouds."
+  },
+  "R30": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.18,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "Keep all case files indefinitely, as required by law.",
+    "gold": "Keep all case files for the long term (files go back to 2004)."
+  },
+  "R31": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "Accommodate up to ten people working remotely on a normal day, and more on Fridays.",
+    "gold": "Secure remote access for lawyers from home and from the courts; about 10 people outside on a normal day, half the firm on Fridays."
+  },
+  "R32": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "Implement a robust backup solution to prevent data loss, including ransomware protection.",
+    "gold": "Backups on a local disk, frequency unknown and never tested; a copy safe from ransomware is needed."
+  },
+  "R33": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The budget for IT services is approximately fifteen hundred euros a month, plus additional costs for special interventions.",
+    "gold": "About 1,500 EUR a month for the contractor today; a server replacement of about 20,000 EUR would be avoided."
+  }
+}

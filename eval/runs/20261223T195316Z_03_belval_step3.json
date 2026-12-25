@@ -1,0 +1,86 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3627,
+    "output_tokens": 317
+  },
+  "latency_s": 3.43,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement to keep customer data on-site due to data rules, a hybrid deployment model is recommended. The chatbot and other systems will be hosted in the cloud, while customer data will remain within the company's offices.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "Customer data must be stored locally within the company's offices."
+        }
+      ],
+      "on_premises_parts": [
+        "customer data"
+      ],
+      "regions": [],
+      "assumptions": [],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the explicit requirement to keep customer data on-site, but there is a contradiction that needs to be resolved."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L19",
+            "L35"
+          ],
+          "explanation": "Gérard wants to get rid of the server room but also wants customer data to stay in their offices.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q1"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "customer data",
+        "line": "L35",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "contradiction",
+        "lines": [
+          "L19",
+          "L35"
+        ],
+        "explanation": "Gérard wants to get rid of the server room but also wants customer data to stay in their offices.",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step2_run": "eval/runs/20261213T143144Z_03_belval_step2.json"
+}

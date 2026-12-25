@@ -1,0 +1,355 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7023,
+    "output_tokens": 4051
+  },
+  "latency_s": 24.91,
+  "calls": 3,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The migration must be completed by the end of August.",
+        "evidence_lines": [
+          "L2",
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: Our data center lease in Lyon ends in September next year, and the board decided not to renew it. We want to move what's in it to the cloud. That's the trigger. / Christine: Everything must be out by the end of August, so we have a margin. Ideally SAP moves in a quiet period, so not at month end, and not in December."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "SAP ECC 6.0 must be migrated as is, with the least change possible.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: As it is. S/4HANA is a separate program, we'll start it in two or three years. For this project we move ECC with the least change possible. Same version, same Oracle database if we can."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The Oracle database must be migrated if possible.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Stated with a condition ('if possible')."
+        },
+        "evidence_quote": "Christine: As it is. S/4HANA is a separate program, we'll start it in two or three years. For this project we move ECC with the least change possible. Same version, same Oracle database if we can."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "SAP must have at most one hour of downtime during month-end closing.",
+        "evidence_lines": [
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Hakim: Very. Month-end closing is the worst moment, the first three working days of each month. If SAP is down then, finance can't close. During those days we can't accept more than one hour of downtime."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The disaster recovery target is to lose at most 15 minutes of data and to restart SAP within 4 hours.",
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: Today we have a secondary site in Grenoble. Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours. We want at least the same in the cloud."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The plants must maintain today's response time over the MPLS network.",
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact response time is not specified."
+        },
+        "evidence_quote": "Olivier: Through an MPLS network from our operator. Each plant has a 200 megabit link. The production lines print their labels from SAP, so if the response time gets worse, the lines slow down."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "integration",
+        "statement": "SAP must exchange data with the warehouse management system, EDI with big customers, banks, and the payroll provider.",
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The full list of interfaces is not provided."
+        },
+        "evidence_quote": "Hakim: A lot. The warehouse management system, EDI with our big customers, the banks, the payroll provider. I'd say around forty interfaces, but I don't have a complete list."
+      },
+      {
+        "id": "R8",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Two Active Directory domains must be kept as they are.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Olivier: We have two Active Directory domains, one from an old acquisition. We want to keep them as they are for now, merging them is another project. The file servers hold about 30 terabytes. People in the plants use them every day."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The file servers hold about 30 terabytes of data.",
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Olivier: We have two Active Directory domains, one from an old acquisition. We want to keep them as they are for now, merging them is another project. The file servers hold about 30 terabytes. People in the plants use them every day."
+      },
+      {
+        "id": "R10",
+        "type": "functional",
+        "category": "feature",
+        "statement": "About fifteen SQL Server databases must be migrated, most under 100 gigabytes.",
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Olivier: About fifteen, for smaller business applications. Most are small, under 100 gigabytes."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The running cost in the cloud must not exceed 1.9 million euros a year.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: The data center costs us about 1.9 million euros a year, everything included: lease, power, hardware, maintenance. The board expects the cloud to cost no more than that once we've moved. The migration itself has its own budget, still being validated."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Data must be stored in the European Union.",
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: In the European Union. We have customers in the defence supply chain who audit us on that."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Data at rest must be encrypted, administrator access must use multi-factor authentication, and audit logs must be available.",
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: Encryption of data at rest, administrator access with multi-factor authentication, and logs we can hand to an auditor. Nothing exotic."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The platform must look as familiar as possible to the operations team.",
+        "evidence_lines": [
+          "L29"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact meaning of 'familiar' is not specified."
+        },
+        "evidence_quote": "Olivier: My team, twelve people. Very strong on VMware and Windows, some Linux. Nobody has cloud experience yet. We'll need training, and I'd like the platform to look as familiar as possible at first."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The SAP database is approximately 4 terabytes in size.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Hakim: The database is about 4 terabytes. Around 1,200 named users, about 400 connected at the same time on a normal day. It runs finance, purchasing, production planning and logistics for our six plants."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "There are around 1,200 named users of the SAP system, with about 400 connected simultaneously on a normal day.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Hakim: The database is about 4 terabytes. Around 1,200 named users, about 400 connected at the same time on a normal day. It runs finance, purchasing, production planning and logistics for our six plants."
+      },
+      {
+        "id": "R17",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The SAP system must be migrated as it is, without conversion to S/4HANA.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Christine: As it is. S/4HANA is a separate program, we'll start it in two or three years. For this project we move ECC with the least change possible. Same version, same Oracle database if we can."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The target for data loss is at most 15 minutes.",
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Christine."
+        },
+        "evidence_quote": "Christine: Today we have a secondary site in Grenoble. Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours. We want at least the same in the cloud."
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The target for restart time after a disaster is within 4 hours.",
+        "evidence_lines": [
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Christine."
+        },
+        "evidence_quote": "Christine: Today we have a secondary site in Grenoble. Our current target is to lose at most 15 minutes of data, and to restart SAP within 4 hours. We want at least the same in the cloud."
+      },
+      {
+        "id": "R20",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server must be reused.",
+        "evidence_lines": [
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Olivier."
+        },
+        "evidence_quote": "Olivier: We have Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server. We'd like to reuse those licences rather than pay again."
+      },
+      {
+        "id": "R21",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Email and the plants' own industrial systems are out of scope.",
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Christine."
+        },
+        "evidence_quote": "Christine: Email. We're moving from Exchange to Microsoft 365, but that's a different project with a different partner. And the plants' own industrial systems stay in the plants."
+      },
+      {
+        "id": "R22",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "Olivier's team, consisting of twelve people, will operate the platform after the move. They need training and the platform should look familiar at first.",
+        "evidence_lines": [
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Olivier."
+        },
+        "evidence_quote": "Olivier: My team, twelve people. Very strong on VMware and Windows, some Linux. Nobody has cloud experience yet. We'll need training, and I'd like the platform to look as familiar as possible at first."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt"
+}

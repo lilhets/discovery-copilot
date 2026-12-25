@@ -1,0 +1,363 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4293,
+    "output_tokens": 2207
+  },
+  "latency_s": 11.9,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "answered",
+      "lines": [
+        "L2",
+        "L6",
+        "L7",
+        "L10",
+        "L11"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L4",
+        "L21",
+        "L30",
+        "L41"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "answered",
+      "lines": [
+        "L34"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L30"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "OPS3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC1",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L21"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L23"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL1",
+      "status": "gap",
+      "lines": [
+        "L12",
+        "L13"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "REL3",
+      "status": "vague",
+      "lines": [
+        "L32"
+      ]
+    },
+    {
+      "topic": "REL4",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "status": "answered",
+      "lines": [
+        "L9"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "answered",
+      "lines": [
+        "L15"
+      ]
+    },
+    {
+      "topic": "PERF3",
+      "status": "answered",
+      "lines": [
+        "L17"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "warehouse ERP",
+      "status": "vague",
+      "lines": [
+        "L25",
+        "L28"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "status": "answered",
+      "lines": [
+        "L4",
+        "L41"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "answered",
+      "lines": [
+        "L36",
+        "L38"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "gap",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To ensure the website remains available during peak traffic times, could you provide a specific availability target as a percentage for the system?",
+        "missing_info": "availability target",
+        "why_it_matters": "The availability target will influence the architecture design, including redundancy and failover mechanisms.",
+        "answer_format": {
+          "type": "number",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the importance of uptime during peak times but did not provide a specific target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Could you clarify how changes are currently deployed to the system, and who is responsible for this process?",
+        "missing_info": "deployment process",
+        "why_it_matters": "Understanding the current deployment process will help in designing an efficient and secure deployment strategy for the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Manual deployment by the CTO",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The deployment process was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What monitoring tools and processes are currently in place, and who receives alerts in case of issues?",
+        "missing_info": "monitoring and alerting",
+        "why_it_matters": "Effective monitoring and alerting are crucial for maintaining system health and quickly addressing issues.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic monitoring by the CTO, no specific alerting process",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Monitoring and alerting were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How do different types of users and administrators currently log in to the system, including any external users such as partners?",
+        "missing_info": "login methods",
+        "why_it_matters": "Understanding current login methods will help in designing a secure and user-friendly authentication system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard username and password",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Login methods were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What specific legal or contractual obligations, beyond GDPR, must the system comply with, and are there any additional data residency requirements?",
+        "missing_info": "additional compliance obligations",
+        "why_it_matters": "Additional compliance requirements may influence the choice of cloud services and data storage locations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional compliance obligations beyond GDPR",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Only GDPR was mentioned, but there may be other obligations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What must be logged or proven, and to whom, beyond the requirements of GDPR?",
+        "missing_info": "additional logging requirements",
+        "why_it_matters": "Additional logging requirements may influence the design of the logging and auditing systems.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional logging requirements beyond GDPR",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Only GDPR was mentioned, but there may be other logging requirements."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide more details on the current backup process, including the frequency and whether restores have been tested?",
+        "missing_info": "backup details",
+        "why_it_matters": "Understanding the current backup process will help in designing a robust backup and recovery strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Nightly backups, no restore tests",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned nightly backups but no restore tests."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Could you describe the network links between your current on-premises systems and any external services, including the cloud?",
+        "missing_info": "network links",
+        "why_it_matters": "Understanding the current network infrastructure will help in designing an efficient and secure network architecture.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connection",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network links were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Are there any existing licenses or contracts (such as for databases or operating systems) that can be utilized in the cloud environment?",
+        "missing_info": "existing licenses and contracts",
+        "why_it_matters": "Utilizing existing licenses can help reduce costs and simplify the migration process.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No existing licenses or contracts",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Existing licenses and contracts were not discussed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

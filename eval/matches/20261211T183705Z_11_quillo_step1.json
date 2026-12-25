@@ -1,0 +1,182 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L2"
+    ],
+    "predicted": "The system must accept card payments online and in-store, and receive transfers.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite."
+  },
+  "R2": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The system must integrate with the card networks through the acquiring partner, the SEPA transfer system through the bank, and the merchants' e-commerce plugins through a public API.",
+    "gold": "Keep the connections to the card networks (via the acquirer), SEPA (via the bank) and the merchants' plugins (public API) working during the migration."
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.46,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The system must handle 2 million transactions per month, growing by about 8% a month, with a target of 10 million transactions per month within two years.",
+    "gold": "About 2 million transactions a month, growing about 8% a month, 10 million a month within two years."
+  },
+  "R4": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The payment authorisation API must answer in under 300 milliseconds for 99% of requests.",
+    "gold": "Payment authorisation API under 300 ms for 99% of requests."
+  },
+  "R5": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The payment API must have 99.95% availability, and the merchant dashboard must have 99.5% availability.",
+    "gold": "99.95% availability for the payment API (contractual); 99.5% for the merchant dashboard."
+  },
+  "R6": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must be able to recover from the loss of a whole region with zero data loss for confirmed transactions, and the payment service must be back within one hour.",
+    "gold": "Survive the loss of a whole region; zero data loss for payments and recovery within one hour."
+  },
+  "R7": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must be PCI DSS level 1 compliant, with card numbers stored in a tokenisation vault and keys in hardware security modules.",
+    "gold": "PCI DSS level 1: card numbers only in a tokenisation vault, keys in hardware security modules at the same level as today."
+  },
+  "R8": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.47,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The system must comply with DORA, including notifying the ACPR before outsourcing a critical function to a cloud provider and having an exit plan.",
+    "gold": "DORA: notify the ACPR before outsourcing a critical function, and have a documented, demonstrable exit plan."
+  },
+  "R9": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.72,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "All data must be stored in the European Union, and audit logs must be kept for five years and be immutable.",
+    "gold": "Data in the European Union; audit logs kept five years and immutable."
+  },
+  "R10": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The system must keep Kubernetes to allow for service migration without rewriting them.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite.",
+    "reviewed": true
+  },
+  "R11": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The infrastructure budget is around 60,000 euros a month for the first year, with a projection needed for 10 million transactions a month.",
+    "gold": "About 60,000 EUR a month for infrastructure in the first year."
+  },
+  "R12": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The dashboard and internal tools can move from April, but payments cannot move before September.",
+    "gold": "Payments move from September at the earliest, after the ACPR notification; dashboard and internal tools from April."
+  },
+  "R13": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L2",
+      "L22"
+    ],
+    "predicted": "The system must run on Kubernetes clusters.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite."
+  },
+  "R14": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must store card numbers in a tokenisation vault, with everything else seeing only tokens. The vault and its keys are the most sensitive part.",
+    "gold": "PCI DSS level 1: card numbers only in a tokenisation vault, keys in hardware security modules at the same level as today."
+  },
+  "R15": {
+    "gold_ids": [
+      "R9",
+      "R10"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The system must not have planned downtime on the payment API during the migration, while the dashboard can have a maintenance window at night.",
+    "gold": "Keep the connections to the card networks (via the acquirer), SEPA (via the bank) and the merchants' plugins (public API) working during the migration."
+  },
+  "R16": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.37,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The platform will be run by 25 engineers, including a platform team of five who know Kubernetes, Terraform, and PostgreSQL.",
+    "gold": "Move the payment platform from two Kubernetes data centers to the cloud, keeping Kubernetes so services move without a rewrite.",
+    "reviewed": true
+  }
+}

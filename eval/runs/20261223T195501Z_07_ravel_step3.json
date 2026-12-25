@@ -1,0 +1,89 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8352,
+    "output_tokens": 838
+  },
+  "latency_s": 6.7,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirement to move out of the Lyon data center and the need to store data in the European Union, a public cloud deployment in an EU region is recommended. The project does not require any systems to remain on-premises for critical reasons such as low latency, data rules, or vendor constraints.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R12"
+          ],
+          "reason": "The migration must be completed by the end of August and data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+          "question_ids": [
+            "Q4"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer has clearly stated the need to move out of the data center and the requirement to store data in the EU, which aligns with a public cloud deployment in an EU region."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L31"
+          ],
+          "explanation": "The customer states a restriction on where data may be, and its meaning is too unclear to know if an AWS Region is acceptable.",
+          "question_ids": []
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Plants' own industrial systems",
+        "line": "L27",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "unclear_rule",
+        "lines": [
+          "L31"
+        ],
+        "explanation": "The customer states a restriction on where data may be, and its meaning is too unclear to know if an AWS Region is acceptable.",
+        "question_ids": []
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

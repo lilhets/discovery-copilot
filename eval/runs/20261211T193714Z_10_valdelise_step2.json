@@ -1,0 +1,157 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8104,
+    "output_tokens": 2073
+  },
+  "latency_s": 14.21,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide an estimate of the number of registrations expected in the first hours of the school registration opening?",
+        "missing_info": "Expected number of registrations in the first hours",
+        "why_it_matters": "This information is crucial for designing the system to handle peak loads effectively.",
+        "answer_format": {
+          "type": "number",
+          "unit": "registrations"
+        },
+        "assumption": "An assumption of 10,000 registrations in the first hours will be used until confirmed.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a significant peak but does not provide specific numbers for the first hours."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact current running cost of the server room, including all associated expenses?",
+        "missing_info": "Exact current running cost",
+        "why_it_matters": "Accurate running cost information is necessary for budgeting and cost comparison.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros per year"
+        },
+        "assumption": "An assumption of 90,000 euros per year will be used until the exact figure is confirmed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an approximate figure but indicates a need to check with finance for the exact cost."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "For the sensitive data applications (social services and partly HR), what are the specific RPO and RTO requirements?",
+        "missing_info": "RPO and RTO for sensitive data applications",
+        "why_it_matters": "These requirements will determine the backup and recovery strategies needed for sensitive data.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 4 hours and RTO of 24 hours",
+            "Other (please specify)"
+          ]
+        },
+        "assumption": "An assumption of RPO of 1 hour and RTO of 4 hours will be used until specific requirements are provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions sensitive data but does not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the expected growth in data volume and user numbers over the next three years?",
+        "missing_info": "Expected growth in data volume and user numbers",
+        "why_it_matters": "This information is essential for long-term scalability planning.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "An assumption of 10% annual growth will be used until confirmed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not provide information on expected growth."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Are there any specific security or compliance obligations beyond RGAA and SecNumCloud that we should be aware of?",
+        "missing_info": "Additional security or compliance obligations",
+        "why_it_matters": "Additional obligations may require specific design considerations or additional components.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No additional obligations beyond those mentioned will be assumed until confirmed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8",
+          "R9"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions RGAA and SecNumCloud but does not rule out additional obligations."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/10_valdelise.txt",
+  "step1_run": "eval/runs/20261211T183341Z_10_valdelise_step1.json"
+}

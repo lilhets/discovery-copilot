@@ -1,0 +1,224 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": false,
+    "samples": 3,
+    "temperature": 0.5
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 6240,
+    "output_tokens": 3569
+  },
+  "latency_s": 13.45,
+  "calls": 3,
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "requirements/6/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']"
+      ],
+      "attempts": 1
+    },
+    {
+      "valid": false,
+      "errors": [
+        "requirements/6/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']"
+      ],
+      "attempts": 1
+    },
+    {
+      "valid": false,
+      "errors": [
+        "requirements/6/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']"
+      ],
+      "attempts": 1
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "requirements/6/category: 'security' is not one of ['feature', 'integration', 'users', 'scale', 'latency', 'availability', 'data', 'compliance', 'budget', 'timeline', 'other']"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal must allow patients to book and reschedule appointments.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Laurent."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal must allow patients to download their prescriptions and exam results.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Laurent."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The patient portal must allow referring doctors to view exam images of the patients they referred.",
+        "evidence_lines": [
+          "L4",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Laurent and confirmed by Nadia."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The patient portal must use the existing online booking provider's interface.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Paul."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The patient portal must read prescriptions and results from the hosted patient record software via its API.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Paul."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The hosting of patient data must comply with the French HDS certification and must be within France.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nadia."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "security",
+        "statement": "Patients must log in with two-factor authentication.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nadia."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Access to patient data must be logged, including who accessed what and when, and logs must be kept for at least six months.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nadia."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The patient portal must support up to 30,000 patient users per year, with peaks on Monday mornings, plus around 400 referring doctors and 140 staff.",
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Paul."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The patient portal can be down for a few hours at night, but the clinics must keep working without internet.",
+        "evidence_lines": [
+          "L22",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Laurent."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot of the patient portal must be deployed in two clinics by June, with all nine clinics deployed by the end of the year.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Laurent."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Exam images must be stored for at least twenty years, but it is unclear if the portal itself must keep them that long.",
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Nadia needs to confirm the retention requirement for the portal."
+        }
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The IT team must rely on a provider or managed services to operate the patient portal as they do not have the expertise to manage a complex system.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Paul."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt"
+}

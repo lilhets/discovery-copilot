@@ -1,0 +1,163 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8081,
+    "output_tokens": 1511
+  },
+  "latency_s": 9.25,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The entire solution will be migrated to AWS, with data stored in the European Union to meet compliance requirements. The migration will include SAP ECC 6.0 with its Oracle database, two Active Directory domains, file servers, and SQL Server databases, all while maintaining current performance and security standards.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R19",
+            "R20",
+            "R22"
+          ],
+          "reason": "All requirements can be met in the public cloud, with data stored in the EU to satisfy compliance needs."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union (R12)."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "A partial list of SAP interfaces is available.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "The current response times are unknown, and any degradation is unacceptable.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The migration budget is still being validated.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The current network design is MPLS-based, and it needs to be adapted for cloud connectivity.",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "The method of data exposure is not specified.",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "The specific hardware requirements are not detailed.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "The version and license information are not detailed.",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "The login methods are not detailed.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "All critical requirements can be met in the public cloud, and there are no explicit on-premises constraints."
+      },
+      "blocking_question_ids": [],
+      "status": "proposed"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "No interfaces can be identified.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "Current response times are known and can be maintained.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "The migration budget is significantly lower than expected.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "The current network design cannot be adapted for cloud connectivity.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "SAP exposes data through a proprietary API.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "The hardware requirements exceed AWS limits.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "The database versions are incompatible with AWS services.",
+      "model_then": "public_cloud"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "Users log in through a third-party SSO provider.",
+      "model_then": "public_cloud"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

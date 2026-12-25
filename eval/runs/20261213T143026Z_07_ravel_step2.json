@@ -1,0 +1,273 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 13162,
+    "output_tokens": 3012
+  },
+  "latency_s": 20.18,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all the systems SAP ECC exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The list of systems SAP integrates with is crucial for designing the migration and ensuring all necessary connections are maintained.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list of interfaces is limited to those mentioned (warehouse management system, EDI with big customers, banks, payroll provider).",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current list is incomplete as per L19."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific numbers for the current response times from the plants to SAP, including any thresholds or benchmarks that are used to measure performance?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "Specific response time metrics are necessary to ensure the migration maintains or improves current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The response time is acceptable as long as people do not complain (L17).",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current response times are vague as per L17."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project, and is there a range within which it must fall?",
+        "missing_info": "migration budget",
+        "why_it_matters": "Knowing the migration budget is essential for planning and selecting the appropriate migration strategy and tools.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is separate from the annual running cost and is yet to be validated.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget is mentioned as being validated but not specified (L35)."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration, especially concerning the MPLS network and the 200 megabit links to each plant?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "Understanding the current network design and its adaptation for the cloud is critical for ensuring connectivity and performance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network design will be adapted to connect to the cloud without significant changes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The network design to the cloud was identified as an open question (L40)."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "For the Oracle database, can you confirm its version, the type of licence you hold, and whether it can be run in a cloud environment?",
+        "missing_info": "Oracle database version, licence type, cloud compatibility",
+        "why_it_matters": "This information is critical for planning the migration of the Oracle database and ensuring compatibility with the cloud environment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The Oracle database version and licence type are known, and it is assumed to be compatible with the cloud unless stated otherwise.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The Oracle database is a critical component of the SAP ECC system, and its migration requirements were not fully covered in the existing questions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide an inventory and sizing details (CPU, memory, storage) for the 180 Windows servers that will be migrated, along with the current data volume on these servers?",
+        "missing_info": "inventory and sizing of Windows servers, current data volume",
+        "why_it_matters": "Detailed inventory and sizing information are necessary for planning the migration of the Windows servers and ensuring adequate resources are provisioned in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The inventory and sizing details for the Windows servers are not yet provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9",
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L21",
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration of a large number of Windows servers requires detailed inventory and sizing information, which was not covered in the existing questions."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all the systems SAP ECC exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The list of systems SAP integrates with is crucial for designing the migration and ensuring all necessary connections are maintained.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The list of interfaces is limited to those mentioned (warehouse management system, EDI with big customers, banks, payroll provider).",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current list is incomplete as per L19."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific numbers for the current response times from the plants to SAP, including any thresholds or benchmarks that are used to measure performance?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "Specific response time metrics are necessary to ensure the migration maintains or improves current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "The response time is acceptable as long as people do not complain (L17).",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current response times are vague as per L17."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project, and is there a range within which it must fall?",
+        "missing_info": "migration budget",
+        "why_it_matters": "Knowing the migration budget is essential for planning and selecting the appropriate migration strategy and tools.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros"
+        },
+        "assumption": "The migration budget is separate from the annual running cost and is yet to be validated.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The migration budget is mentioned as being validated but not specified (L35)."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to be adapted for the cloud migration, especially concerning the MPLS network and the 200 megabit links to each plant?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "Understanding the current network design and its adaptation for the cloud is critical for ensuring connectivity and performance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network design will be adapted to connect to the cloud without significant changes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The network design to the cloud was identified as an open question (L40)."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

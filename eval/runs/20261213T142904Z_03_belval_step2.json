@@ -1,0 +1,380 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7214,
+    "output_tokens": 2613
+  },
+  "latency_s": 16.44,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "Software version and cloud support",
+        "why_it_matters": "Determines migration feasibility and approach",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "Needed for sizing the chatbot and understanding the load",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An estimate of 100 calls per week.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the number of calls."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify the acceptable data loss and recovery time for the system?",
+        "missing_info": "Acceptable data loss and recovery time",
+        "why_it_matters": "Determines the required backup and recovery strategy",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Up to 1 hour of data loss",
+            "Close to zero data loss"
+          ]
+        },
+        "assumption": "Close to zero data loss as a default.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a vague requirement for zero data loss."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current IT cost that we can use as a reference for comparing the new solution's budget?",
+        "missing_info": "Current IT cost",
+        "why_it_matters": "Needed to understand the budget constraints and compare costs",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "The current IT cost is unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the contact information of the IT company that currently supports your systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Needed for potential collaboration or information gathering",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The contact information is unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How does the transport management software expose its data (API, files, database access, widget)?",
+        "missing_info": "Data exposure method of the transport management software",
+        "why_it_matters": "Determines the integration approach for migrating the software to the cloud",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The data exposure method is unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify how the software exposes its data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What is the inventory and sizing of the current server (CPU, memory, storage) and the current data volume?",
+        "missing_info": "Inventory and sizing of the current server and data volume",
+        "why_it_matters": "Needed for proper migration planning and resource allocation",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The inventory and sizing details are unknown.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L14",
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not provide details about the server's inventory and sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Are there any network links that the current system depends on (between sites, to an on-premises system, to partners)?",
+        "missing_info": "Network dependencies of the current system",
+        "why_it_matters": "Needed to ensure the new solution can maintain or replace these dependencies",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network dependencies are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript does not mention any specific network dependencies."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "How do the drivers and office staff currently log in to the transport management software and other systems?",
+        "missing_info": "Login methods for users",
+        "why_it_matters": "Needed to ensure the new solution supports the same or similar login methods",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The login methods are unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript does not specify how users log in."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide the name and version of the transport management software, and confirm whether the vendor supports cloud deployment?",
+        "missing_info": "Software version and cloud support",
+        "why_it_matters": "Determines migration feasibility and approach",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be possible.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a lack of knowledge about the software version and cloud support."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you give us a rough estimate of the number of driver calls over one week?",
+        "missing_info": "Number of driver calls",
+        "why_it_matters": "Needed for sizing the chatbot and understanding the load",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls"
+        },
+        "assumption": "An estimate of 100 calls per week.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the number of calls."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify the acceptable data loss and recovery time for the system?",
+        "missing_info": "Acceptable data loss and recovery time",
+        "why_it_matters": "Determines the required backup and recovery strategy",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Up to 1 hour of data loss",
+            "Close to zero data loss"
+          ]
+        },
+        "assumption": "Close to zero data loss as a default.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a vague requirement for zero data loss."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the current IT cost that we can use as a reference for comparing the new solution's budget?",
+        "missing_info": "Current IT cost",
+        "why_it_matters": "Needed to understand the budget constraints and compare costs",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "The current IT cost is unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows a vague answer about the budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the contact information of the IT company that currently supports your systems?",
+        "missing_info": "IT company contact",
+        "why_it_matters": "Needed for potential collaboration or information gathering",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The contact information is unknown.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates a need for this information."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

@@ -1,0 +1,530 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8472,
+    "output_tokens": 4698
+  },
+  "latency_s": 27.46,
+  "calls": 3,
+  "repairs": [
+    "R14: presales-only evidence, added the customer's answer L46"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Improve security to prevent ransomware attacks.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Maître Vasseur: Security. Last year a firm in Lyon, colleagues of ours, got hit by ransomware. Everything encrypted. They couldn't open a single file for three weeks, they had to postpone hearings. Three weeks! I don't want that here. Inès, tell him about our server."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Maintain compatibility with existing document management software.",
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Maintain compatibility with existing accounting and billing software.",
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Maintain compatibility with existing email system (Exchange server).",
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "Support 34 users, including interns.",
+        "evidence_lines": [
+          "L7",
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: Thirty-two. Twelve lawyers, the rest are paralegals and assistants. And two interns, sometimes three. / Maître Vasseur: Thirty-four with the interns. Inès, the interns count, they use the computers too. You know, the interns this year are excellent, one of them comes from Sciences Po, very sharp, she found a case from 1987 that—"
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Store a large amount of data, including case files dating back to 2004.",
+        "evidence_lines": [
+          "L13",
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: A lot. We keep everything. The case files go back to 2004. I don't know the size, the IT contractor would know. / Maître Vasseur: We have to keep everything, it's the law. Ten years, twenty years, I don't remember exactly, but we keep everything forever anyway, just in case. You never know when a client from 2005 comes back."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Ensure professional secrecy and data storage within France.",
+        "evidence_lines": [
+          "L15",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Presales: Understood. Are there rules about where the client files can be stored? / Maître Vasseur: Professional secrecy. Absolutely critical. Our clients are companies, some are listed, some are in mergers. If a document leaks, it's the end of the firm. So, the data stays in France. Actually, ideally, it stays here, in the office. I don't trust these American clouds, with their laws, the, what's it called, the Cloud Act."
+      },
+      {
+        "id": "R8",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Enable remote access for lawyers to work from home and from the courts.",
+        "evidence_lines": [
+          "L17",
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: But Maître, you also want the lawyers to work from home and from the courts. That's why we're doing this. / Maître Vasseur: Yes, yes, both. I want both. That's your job to find how, isn't it? (laughs)"
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "Support up to 10 remote users on a normal day, and up to half the firm on Fridays.",
+        "evidence_lines": [
+          "L21",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Presales: How many would work remotely? / Inès: All the lawyers, some of the time. On a normal day maybe ten people outside the office. On Fridays more, half the firm works from home on Fridays."
+      },
+      {
+        "id": "R10",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Consider replacing the on-premises Exchange server.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Inès expressed a desire to get rid of it, but it's not a confirmed requirement."
+        },
+        "evidence_quote": "Inès: Yes, honestly, I'd love to get rid of it. It's the thing that breaks the most."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "Minimize downtime, especially during filing deadlines.",
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Presales: That's frustrating. If the systems were down for a few hours, what would be the impact? / Maître Vasseur: Depends when. If we have a filing deadline at the court, it's a disaster, we can't miss a deadline, it's professional liability. Otherwise, it's annoying."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Ensure no data loss, even for a single day.",
+        "evidence_lines": [
+          "L28",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Presales: And losing data, say the last day of work? / Inès: A day of documents, that would be really bad. Lawyers draft all day. An hour maybe, if we have to. / Maître Vasseur: Nothing. We can't lose anything. Ever."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "Current IT is handled by Inès and a contractor.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: Me, a bit, for the small things, passwords, printers. And the contractor, he comes when there's a problem. He's not very fast. I'm not technical, I was the office manager and it fell on me."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "Budget for IT services is around 1500 euros per month, plus special visits. Server replacement cost is around 20000 euros.",
+        "evidence_lines": [
+          "L37",
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur and Inès."
+        },
+        "evidence_quote": "Maître Vasseur: Security has no price. Well. It has a price. We're a firm of thirty people, not a bank. Inès, what do we pay the contractor? / Inès: Around fifteen hundred euros a month, plus when he comes for something special. And the server, we'd have to replace it anyway, it's seven years old, so that's maybe twenty thousand euros we wouldn't spend."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "Ideal implementation timeline is before summer, avoiding June.",
+        "evidence_lines": [
+          "L39",
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Presales: Okay. And timing, is there a date? / Maître Vasseur: The sooner the better. Before summer, ideally. But not in June, June is the worst month, everybody closes deals before the holidays."
+      },
+      {
+        "id": "R16",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Maintain compatibility with the court platform and the secure national portal for lawyers.",
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: The billing is linked to the time tracking, the lawyers enter their hours. And the court platform, the lawyers file documents through a secure national portal for lawyers, with a physical key, a USB key. That one is outside our control."
+      },
+      {
+        "id": "R17",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Consider upgrading the old phone system.",
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Maître Vasseur mentioned it, but it's not a confirmed requirement."
+        },
+        "evidence_quote": "Maître Vasseur: Ah, and the phones. Our phone system is old too. Can you do the phones?"
+      },
+      {
+        "id": "R18",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Implement two-factor authentication for logins.",
+        "evidence_lines": [
+          "L45",
+          "L46"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Inès confirmed they do not use two-factor authentication currently, implying a potential need."
+        },
+        "evidence_quote": "Presales: Let's note it, we'll see if it's in scope. Two-factor login, do you use it anywhere today? / Inès: No. Just passwords. Some of them are written on post-its, I know."
+      },
+      {
+        "id": "R19",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the existing document management software used by the firm.",
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Inès."
+        },
+        "evidence_quote": "Inès: So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server."
+      },
+      {
+        "id": "R20",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the accounting and billing software used by the firm.",
+        "evidence_lines": [
+          "L5"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly mentioned by Inès."
+        },
+        "evidence_quote": "Inès: So we have a server in the office, it's about seven years old. It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server."
+      },
+      {
+        "id": "R21",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store all case files dating back to 2004, with no specified size limit.",
+        "evidence_lines": [
+          "L13",
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: A lot. We keep everything. The case files go back to 2004. I don't know the size, the IT contractor would know. / Maître Vasseur: We have to keep everything, it's the law. Ten years, twenty years, I don't remember exactly, but we keep everything forever anyway, just in case. You never know when a client from 2005 comes back."
+      },
+      {
+        "id": "R22",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must ensure high availability, especially around filing deadlines at the court.",
+        "evidence_lines": [
+          "L26",
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Presales: That's frustrating. If the systems were down for a few hours, what would be the impact? / Maître Vasseur: Depends when. If we have a filing deadline at the court, it's a disaster, we can't miss a deadline, it's professional liability. Otherwise, it's annoying."
+      },
+      {
+        "id": "R23",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must have a robust backup solution, preferably offline or separate, to protect against ransomware.",
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: There's a backup on a disk that the contractor set up. I don't know how often it runs. I'm not sure anyone ever tested it. / Maître Vasseur: That's exactly the ransomware thing. If the backup is in the office and it gets encrypted too, we're dead."
+      },
+      {
+        "id": "R24",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for the new system should be comparable to the current IT contractor costs plus the cost of replacing the server.",
+        "evidence_lines": [
+          "L37",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implicitly derived from the discussion about current expenses and server replacement."
+        },
+        "evidence_quote": "Maître Vasseur: Security has no price. Well. It has a price. We're a firm of thirty people, not a bank. Inès, what do we pay the contractor? / Inès: Around fifteen hundred euros a month, plus when he comes for something special. And the server, we'd have to replace it anyway, it's seven years old, so that's maybe twenty thousand euros we wouldn't spend."
+      },
+      {
+        "id": "R25",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system should be implemented before summer, avoiding June.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Maître Vasseur: The sooner the better. Before summer, ideally. But not in June, June is the worst month, everybody closes deals before the holidays."
+      },
+      {
+        "id": "R26",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should include two-factor authentication for login.",
+        "evidence_lines": [
+          "L45",
+          "L46"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implied by the presales engineer's question and Inès's response."
+        },
+        "evidence_quote": "Presales: Let's note it, we'll see if it's in scope. Two-factor login, do you use it anywhere today? / Inès: No. Just passwords. Some of them are written on post-its, I know."
+      },
+      {
+        "id": "R27",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Provide a more reliable VPN solution for remote access.",
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implied by Inès describing the current VPN as slow and unreliable."
+        },
+        "evidence_quote": "Inès: They mostly don't. They email documents to themselves, which I've told them a hundred times not to do. Some use a VPN that the contractor set up, but it's slow and it disconnects all the time."
+      },
+      {
+        "id": "R28",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Ensure professional secrecy and data privacy, especially for sensitive client information.",
+        "evidence_lines": [
+          "L15",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Presales: Understood. Are there rules about where the client files can be stored? / Maître Vasseur: Professional secrecy. Absolutely critical. Our clients are companies, some are listed, some are in mergers. If a document leaks, it's the end of the firm. So, the data stays in France. Actually, ideally, it stays here, in the office. I don't trust these American clouds, with their laws, the, what's it called, the Cloud Act."
+      },
+      {
+        "id": "R29",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Store client files within France, preferably within the office.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Maître Vasseur."
+        },
+        "evidence_quote": "Maître Vasseur: Professional secrecy. Absolutely critical. Our clients are companies, some are listed, some are in mergers. If a document leaks, it's the end of the firm. So, the data stays in France. Actually, ideally, it stays here, in the office. I don't trust these American clouds, with their laws, the, what's it called, the Cloud Act."
+      },
+      {
+        "id": "R30",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Keep all case files indefinitely, as required by law.",
+        "evidence_lines": [
+          "L13",
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: A lot. We keep everything. The case files go back to 2004. I don't know the size, the IT contractor would know. / Maître Vasseur: We have to keep everything, it's the law. Ten years, twenty years, I don't remember exactly, but we keep everything forever anyway, just in case. You never know when a client from 2005 comes back."
+      },
+      {
+        "id": "R31",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "Accommodate up to ten people working remotely on a normal day, and more on Fridays.",
+        "evidence_lines": [
+          "L21",
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Presales: How many would work remotely? / Inès: All the lawyers, some of the time. On a normal day maybe ten people outside the office. On Fridays more, half the firm works from home on Fridays."
+      },
+      {
+        "id": "R32",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Implement a robust backup solution to prevent data loss, including ransomware protection.",
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès and Maître Vasseur."
+        },
+        "evidence_quote": "Inès: There's a backup on a disk that the contractor set up. I don't know how often it runs. I'm not sure anyone ever tested it. / Maître Vasseur: That's exactly the ransomware thing. If the backup is in the office and it gets encrypted too, we're dead."
+      },
+      {
+        "id": "R33",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for IT services is approximately fifteen hundred euros a month, plus additional costs for special interventions.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Inès."
+        },
+        "evidence_quote": "Inès: Around fifteen hundred euros a month, plus when he comes for something special. And the server, we'd have to replace it anyway, it's seven years old, so that's maybe twenty thousand euros we wouldn't spend."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/14_vasseur.txt"
+}

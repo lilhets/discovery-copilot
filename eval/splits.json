@@ -1,0 +1,52 @@
+{
+  "dev": [
+    "01_ludora",
+    "02_verdan",
+    "03_belval",
+    "04_lumen",
+    "05_kaplo",
+    "06_avea",
+    "07_ravel",
+    "08_marin"
+  ],
+  "test": [
+    "09_orsel",
+    "10_valdelise",
+    "11_quillo",
+    "12_bonnefoy"
+  ],
+  "stress": [
+    "13_harbec",
+    "14_vasseur",
+    "15_terravigne",
+    "16_partage"
+  ],
+  "tune": [
+    "01_ludora",
+    "02_verdan",
+    "03_belval",
+    "04_lumen",
+    "05_kaplo",
+    "06_avea",
+    "07_ravel",
+    "08_marin",
+    "09_orsel",
+    "10_valdelise",
+    "11_quillo",
+    "12_bonnefoy",
+    "13_harbec",
+    "14_vasseur",
+    "15_terravigne",
+    "16_partage"
+  ],
+  "exam": [
+    "17_halmoy",
+    "18_corrigane",
+    "19_drevita",
+    "20_bimara",
+    "21_aldermatt",
+    "22_veldhorst",
+    "23_montrevel",
+    "24_tabuara"
+  ]
+}

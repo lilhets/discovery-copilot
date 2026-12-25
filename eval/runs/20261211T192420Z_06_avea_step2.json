@@ -1,0 +1,151 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3584,
+    "output_tokens": 918
+  },
+  "latency_s": 6.1,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you specify the acceptable data loss and recovery time (RPO and RTO) for the patient portal, especially concerning patient data and exam images?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L21"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the impact of the portal being down but does not specify RPO and RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide a budget range for the yearly cost per clinic for the patient portal?",
+        "missing_info": "budget",
+        "why_it_matters": "Influences the choice of technology and services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per year"
+        },
+        "assumption": "No budget defined yet",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions the budget is not decided yet."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the retention period for exam images within the portal, whether it matches the twenty years required for medical records or if it's shorter?",
+        "missing_info": "data retention period",
+        "why_it_matters": "Affects storage requirements and costs.",
+        "answer_format": {
+          "type": "number",
+          "unit": "years"
+        },
+        "assumption": "Twenty years",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates a need to check the retention period for the portal specifically."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you detail the expected traffic on the portal, including the number of concurrent users during peak times, especially on Monday mornings?",
+        "missing_info": "portal traffic details",
+        "why_it_matters": "Critical for performance testing and infrastructure sizing.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "30,000 users with unspecified concurrency",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10",
+          "R15"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions peaks on Monday mornings but does not specify concurrent users."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you specify how images are currently pulled from the PACS in each clinic, and if there are any constraints or preferences for this process in the new portal?",
+        "missing_info": "image retrieval process",
+        "why_it_matters": "Impacts integration approach and performance.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard API or file transfer",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript indicates a need for more information on image retrieval."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step1_run": "eval/runs/20261211T175546Z_06_avea_step1.json"
+}

@@ -1,0 +1,413 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7872,
+    "output_tokens": 3767
+  },
+  "latency_s": 16.75,
+  "calls": 3,
+  "repairs": [
+    "R10: category 'languages' -> 'other'",
+    "R9: category 'languages' -> 'other'"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should allow users to view their pension information.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should allow users to simulate pension scenarios.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should allow users to change their address.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should allow users to upload documents.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system should allow users to ask questions.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R6",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system should integrate with the existing calculation engine via its API.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: A portal from 2015 that shows a PDF once a year. We'll throw it away. The calculation engine is a different matter, it's a package, it was renewed two years ago, it has a good API, it's outside this programme. We ask it a question and we get a number."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system should handle up to 120,000 users in the first week after the big letter is sent out.",
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: The big letter goes out in October. We think 120,000 people will come in the first week, in the evenings mainly, after work and after dinner. A quarter of them have never logged in before."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The overview page should load in two seconds.",
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: Two seconds for the overview. The simulation can take five, the engine needs time. We'll need to protect the engine, it can't take 30,000 questions together. So a queue, or prepare the results in the night."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The simulation feature can take up to five seconds to load.",
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: Two seconds for the overview. The simulation can take five, the engine needs time. We'll need to protect the engine, it can't take 30,000 questions together. So a queue, or prepare the results in the night."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system should support Dutch, Polish, and English languages.",
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Dutch and Polish, and English. Many of our plasterers are Polish. And simple language, please, we have members who don't read easily. The accessibility standard is mandatory for us."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system should have an availability of 99.8%.",
+        "evidence_lines": [
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: 99.8 is in the brief. At night we may do maintenance. For the week of the letter nothing may go wrong, obviously."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Pension data should be retained practically for life.",
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: Pension data practically for life. For the uploaded documents we're still discussing, seven years probably."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The total budget for the program is 2.8 million over two years, with running costs of 45,000 a month.",
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: 2.8 million for the programme, over two years. Running costs, we've put 45,000 a month in the plan. Finance would like less. I have some margin, I won't tell you how much."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A first vision from the supplier is expected by the end of January.",
+        "evidence_lines": [
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Three companies, you're one of them. We'd like a first vision from you at the end of January. I know, it's before the vote. Everybody has the same difficulty."
+      },
+      {
+        "id": "R15",
+        "type": "functional",
+        "category": "feature",
+        "statement": "A personal page where users can see their pension, simulate, change their address, upload a document, and ask a question.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: A personal page where you see your pension, simulate, change your address, upload a document, ask a question. We call it Mijn Veldhorst. And behind that a file for our own staff, so the person on the phone sees the same as the member."
+      },
+      {
+        "id": "R16",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Support for managed containers, a managed Postgres, a queue, and serverless for documents.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: My drawing has managed containers, a managed Postgres, a queue, a bit of serverless for the documents. My team did a proof of concept in the spring with invented members, on Azure, and later the same on AWS. Both worked. The load test with 30,000 people at once was impressive, and it cost us 80 euros."
+      },
+      {
+        "id": "R17",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Support for login with the national digital identity.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Salary history, the partner, children, divorce, incapacity for work. And the citizen service number. So sensitive, yes. Members log in with the national digital identity, that's an obligation for us."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Compliance with European rules for the financial sector on IT risk, including a register of suppliers, exit plan, and tests.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Well. There's the European rule for the financial sector on IT risk, so register of suppliers, exit plan, tests. That's a lot of paper but we know how to do it, my colleague in risk has the templates ready."
+      },
+      {
+        "id": "R19",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Compliance with accessibility standards.",
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Dutch and Polish, and English. Many of our plasterers are Polish. And simple language, please, we have members who don't read easily. The accessibility standard is mandatory for us."
+      },
+      {
+        "id": "R20",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "Target availability of 99.8%, with possible maintenance at night.",
+        "evidence_lines": [
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: 99.8 is in the brief. At night we may do maintenance. For the week of the letter nothing may go wrong, obviously."
+      },
+      {
+        "id": "R21",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Pension data retention practically for life, uploaded documents for seven years.",
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: Pension data practically for life. For the uploaded documents we're still discussing, seven years probably."
+      },
+      {
+        "id": "R22",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "Expected volumes: 120,000 people in the first week, with a quarter being new users.",
+        "evidence_lines": [
+          "L31"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: The big letter goes out in October. We think 120,000 people will come in the first week, in the evenings mainly, after work and after dinner. A quarter of them have never logged in before."
+      },
+      {
+        "id": "R23",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Support for document uploads, including divorce agreements and birth certificates, with human review required.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Divorce agreements, mostly. Also birth certificates from abroad. Twelve thousand a year, and somebody reads each of them. If that could be faster, wonderful, but a person must decide."
+      },
+      {
+        "id": "R24",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must allow users to log in using the national digital identity.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: Salary history, the partner, children, divorce, incapacity for work. And the citizen service number. So sensitive, yes. Members log in with the national digital identity, that's an obligation for us."
+      },
+      {
+        "id": "R25",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must address concerns regarding American law and data storage, potentially requiring an outside legal opinion and board vote.",
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Marloes."
+        },
+        "evidence_quote": "Marloes: And then there's the trustees. In November there was a discussion about American law, whether an authority over there could ask a provider for our members' data, even if it's stored here. One of the union trustees has made it his subject. So they've asked for an outside legal opinion, and until they've voted on it we don't sign with anybody."
+      },
+      {
+        "id": "R26",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must achieve 99.8% availability, with potential maintenance during nighttime hours.",
+        "evidence_lines": [
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Ruben."
+        },
+        "evidence_quote": "Ruben: 99.8 is in the brief. At night we may do maintenance. For the week of the letter nothing may go wrong, obviously."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/22_veldhorst.txt"
+}

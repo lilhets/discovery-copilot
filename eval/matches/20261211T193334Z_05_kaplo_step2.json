@@ -1,0 +1,31 @@
+{
+  "Q1": {
+    "gold_ids": [
+      "M1"
+    ],
+    "label": "matched",
+    "similarity": 0.5,
+    "shared_lines": [
+      "L24"
+    ],
+    "reviewed": true
+  },
+  "Q2": {
+    "gold_ids": [
+      "M2"
+    ],
+    "label": "matched",
+    "similarity": 0.31,
+    "shared_lines": [],
+    "reviewed": true
+  },
+  "Q3": {
+    "gold_ids": [
+      "M3"
+    ],
+    "label": "matched",
+    "similarity": 0.32,
+    "shared_lines": [],
+    "reviewed": true
+  }
+}

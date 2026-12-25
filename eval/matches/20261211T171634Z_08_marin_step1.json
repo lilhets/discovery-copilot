@@ -1,0 +1,140 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.46,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The website must be able to handle up to twenty times the normal traffic on peak days.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date."
+  },
+  "R2": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.71,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The website must allow customers to choose a bouquet, select a delivery date, book a two-hour delivery slot, pay, and track the delivery.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The website must integrate with a local courier company's API for order processing and delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back."
+  },
+  "R4": {
+    "gold_ids": [
+      "R8",
+      "R7"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Customer data, including names, addresses, phone numbers, and personal messages, must be stored in France or Europe.",
+    "gold": "Data stored in France, or at least in Europe.",
+    "reviewed": true
+  },
+  "R5": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The website must be available with minimal downtime, especially during the three days before Valentine's Day and Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable.",
+    "reviewed": true
+  },
+  "R6": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The website must be able to handle a budget of up to 400 euros per month, with potential increases during peak periods.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today)."
+  },
+  "R7": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The new website must be ready for the next Valentine's Day, with at least two weeks of testing before, by mid-January at the latest.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.23,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The website must not crash during peak days such as Valentine's Day and Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable."
+  },
+  "R9": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "The website must have pages that load faster than four or five seconds on mobile devices, especially on peak days.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target."
+  },
+  "R10": {
+    "gold_ids": [
+      "R3",
+      "R2"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The website must handle up to twenty times the normal traffic of about 1,500 visitors per day during peak days.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date.",
+    "reviewed": true
+  },
+  "R11": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The website must integrate with the payment provider's hosted page for payment processing, without handling card numbers directly.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop."
+  },
+  "R12": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must retain the use of WordPress and WooCommerce.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop."
+  }
+}

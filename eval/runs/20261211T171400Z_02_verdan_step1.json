@@ -1,0 +1,190 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "usage": {
+    "input_tokens": 2555,
+    "output_tokens": 983
+  },
+  "latency_s": 4.35,
+  "calls": 1,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Predict machine failures to reduce unplanned downtime by 30%.",
+        "evidence_lines": [
+          "L4",
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: Unplanned machine breakdowns. When a CNC machine stops in the middle of a batch, we scrap the parts and we're late on deliveries. Last year it cost us a lot, and two of our aerospace customers made it very clear that delivery delays will affect future contracts. / Nathalie: Fewer unplanned stops. If we could predict a failure a few days before it happens, we would schedule maintenance between batches. I'd say reducing unplanned downtime by 30% would be a real success."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Provide alerts and dashboards for about 50 internal users.",
+        "evidence_lines": [
+          "L10",
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie and Julien."
+        },
+        "evidence_quote": "Nathalie: Yes. And a dashboard per plant and one for the whole group, so I can compare the plants. / Nathalie: The maintenance teams in each plant, about 40 people in total, plus the plant managers and me. So maybe 50 users, all internal."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Implement an automatic safety stop that reacts in under 10 milliseconds and works without internet.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Yes, one thing. On some machines we want to stop the spindle automatically if the vibration goes above a threshold. That has to react in under 10 milliseconds, and it has to work even if the internet connection is down. A plant cannot depend on the internet to protect a machine."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "Dashboards can be unavailable for an hour without significant impact, as long as the local safety stop keeps working.",
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Implied by Nathalie's response."
+        },
+        "evidence_quote": "Nathalie: Nothing dramatic, as long as the local safety stop keeps working. We'd catch up later."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Keep sensor data for at least two years to train models properly.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: The data scientists we're working with say they need at least two years of history to train the models properly."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the company sites.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        },
+        "evidence_quote": "Sophie: The main one comes from our contracts. Technical drawings and machining programs for our defense customers must never leave our sites. That's non-negotiable."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "Sensor readings must not reveal which part is being machined, and the rest of the data must stay in France.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Explicitly stated by Sophie, pending legal confirmation."
+        },
+        "evidence_quote": "Sophie: Sensor readings on their own, I'd say no, as long as they don't reveal which part is being machined. But that needs to be checked with our legal team. For everything else, the data must stay in France."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The solution must integrate with SAP ERP to create maintenance work orders and with MES to know which batch is running on which machine.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: The SAP ERP, to create maintenance work orders automatically, and the MES, to know which batch is running on which machine. Both are on-premises, in our data center at the main plant."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The solution must support logins through the existing on-premises Active Directory.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        },
+        "evidence_quote": "Sophie: Active Directory, on-premises. I don't want a separate set of accounts for this project."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The solution must handle data from around 400 machines, with each machine sending sensor readings every second.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        },
+        "evidence_quote": "Julien: Around 400 across the three plants. Each one could send sensor readings every second."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "Start with a pilot on 20 machines in the Bourges plant within six months.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        },
+        "evidence_quote": "Nathalie: A pilot on 20 machines in the Bourges plant within six months. If it works, the other plants next year."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

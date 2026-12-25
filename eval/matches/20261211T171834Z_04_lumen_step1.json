@@ -1,0 +1,103 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.17,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must remain operational during Black Friday and sales periods without downtime.",
+    "gold": "Pages load in under 2 seconds, including at peak.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Pages must load in under two seconds, even during peak times like Black Friday.",
+    "gold": "Pages load in under 2 seconds, including at peak."
+  },
+  "R3": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.25,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The platform must support expansion into Belgium and Switzerland.",
+    "gold": "Support the launch in Belgium and Switzerland next year."
+  },
+  "R4": {
+    "gold_ids": [
+      "R16"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "Customer data, including orders and personal information, must be stored.",
+    "gold": "Stores orders and customer accounts, including personal data (names, addresses, emails)."
+  },
+  "R5": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.43,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "Customer data must be stored within Europe.",
+    "gold": "Customer personal data (names, addresses, emails) stored in Europe."
+  },
+  "R6": {
+    "gold_ids": [
+      "R12",
+      "R14"
+    ],
+    "similarity": 0.31,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The system must integrate with the existing payment provider, emailing tool, and warehouse software.",
+    "gold": "Keep the nightly file export to the warehouse software working."
+  },
+  "R7": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The system must be operable by a two-person team with limited cloud experience.",
+    "gold": "Simple enough to be operated by a 2-person team without cloud experience."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The system must be operational before next Black Friday, with a target test during the summer sales in July.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales."
+  },
+  "R9": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The existing PHP application must be migrated without changes.",
+    "gold": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live."
+  }
+}

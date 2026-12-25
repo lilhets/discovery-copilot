@@ -1,0 +1,284 @@
+{
+  "scenario": "15_terravigne",
+  "transcript": "transcripts/scenarios/15_terravigne.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Grow from about 120 to 600 estates within a year (about 200 from the Chilean distributor).",
+      "evidence_quote": "Go from 120 estates to around 600.",
+      "evidence_lines": ["L4"],
+      "confidence": {
+        "level": "high",
+        "reason": "Target stated."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "About 9,000 sensors today (20 to 200 per estate), reading every 15 minutes; the new generation sends every five minutes in season.",
+      "evidence_quote": "Around 9,000 sensors today.",
+      "evidence_lines": ["L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "Ingestion outages must stay under about two hours: sensors buffer two hours of readings, beyond that data is lost.",
+      "evidence_quote": "So if our side is down more than two hours, we lose data for good.",
+      "evidence_lines": ["L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "latency",
+      "statement": "Readings visible in the app within five minutes (one minute is ideal).",
+      "evidence_quote": "Five minutes is acceptable.",
+      "evidence_lines": ["L16"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Frost alerts sent fast by SMS and push notification (today a cron job every five minutes).",
+      "evidence_quote": "That alert must go out fast.",
+      "evidence_lines": ["L18", "L19"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need clear; exact delay not given."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "Users: two or three per estate, three agronomists, and the Chilean distributor seeing only its own customers.",
+      "evidence_quote": "maybe two or three users per estate",
+      "evidence_lines": ["L21"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "European customers' data stays in Europe (contractual).",
+      "evidence_quote": "Our European customers' data in Europe, that's what our contracts say.",
+      "evidence_lines": ["L23"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Data includes estate locations, owner names and phone numbers, and irrigation data considered a trade secret.",
+      "evidence_quote": "some estates consider a trade secret",
+      "evidence_lines": ["L26"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Keep at least ten seasons of history; four seasons today, about 600 GB.",
+      "evidence_quote": "The agronomists want at least ten seasons of history",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Run the nightly irrigation model on the platform (today a script on an agronomist's laptop).",
+      "evidence_quote": "It's a Python script that one of the agronomists runs on her laptop every night",
+      "evidence_lines": ["L30"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Implied by the customer's own remark."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Team of three (Python, PostgreSQL, Docker, Linux), no full-time operations; operations must stay light.",
+      "evidence_quote": "I want the devs on the product.",
+      "evidence_lines": ["L32"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Receive readings from the hosted LoRaWAN network server through webhooks; use a paid weather API.",
+      "evidence_quote": "they push to us through webhooks",
+      "evidence_lines": ["L36"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Send recommendations to irrigation controllers of two brands through their APIs.",
+      "evidence_quote": "For two brands, yes, our biggest customers use them.",
+      "evidence_lines": ["L38"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Scope stated; APIs not known yet."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Up to about 3,000 EUR a month in the next year (about 400 today); above that needs the board.",
+      "evidence_quote": "I could see going to 3,000 a month in the next year",
+      "evidence_lines": ["L40"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figure given."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Live before the European irrigation season in April; Chile's season runs October to April.",
+      "evidence_quote": "The new platform must run before that",
+      "evidence_lines": ["L42"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R16",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Harvest peak (September, October): about five times the normal app traffic, season reports run at the same time.",
+      "evidence_quote": "Peaks of maybe five times the normal app traffic",
+      "evidence_lines": ["L43"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Approximate figure."
+      }
+    },
+    {
+      "id": "R17",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Measure the water saving (promise of at least 20%) properly.",
+      "evidence_quote": "Investors keep asking for a real number.",
+      "evidence_lines": ["L6", "L4"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need implied, not designed."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Where Chilean customers' data must be stored, and which law applies.",
+      "why_it_matters": "May require a second region or a separate deployment.",
+      "requirement_ids": ["R6", "R7"],
+      "evidence_quote": "I said we'd check.",
+      "blocking": true,
+      "checklist": "SEC3"
+    },
+    {
+      "id": "M2",
+      "missing_info": "Maximum delay for a frost alert.",
+      "why_it_matters": "Decides between streaming and scheduled processing.",
+      "requirement_ids": ["R5"],
+      "evidence_quote": "That alert must go out fast.",
+      "blocking": false,
+      "checklist": "PERF2"
+    },
+    {
+      "id": "M3",
+      "missing_info": "How the two irrigation controller brands expose their APIs.",
+      "why_it_matters": "Decides the integration design.",
+      "requirement_ids": ["R13"],
+      "evidence_quote": "each with its own API, we haven't built that yet",
+      "blocking": true,
+      "checklist": "INT1"
+    },
+    {
+      "id": "M4",
+      "missing_info": "How water saving will be measured (baseline and method).",
+      "why_it_matters": "Defines the data and reports to build.",
+      "requirement_ids": ["R17"],
+      "evidence_quote": "It's a bit hand-wavy.",
+      "blocking": false,
+      "checklist": "SC1"
+    },
+    {
+      "id": "M5",
+      "missing_info": "Availability target for the app and the alerts.",
+      "why_it_matters": "Decides redundancy for the user-facing part.",
+      "requirement_ids": ["R5"],
+      "blocking": false,
+      "checklist": "REL1"
+    },
+    {
+      "id": "M6",
+      "missing_info": "Message volume at 600 estates, including sensors per estate in Chile.",
+      "why_it_matters": "Sizes ingestion and storage.",
+      "requirement_ids": ["R1", "R2"],
+      "blocking": false,
+      "checklist": "PERF1"
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Kafka, Kubernetes, Cassandra as requirements",
+      "reason": "Technology preferences of the CTO, not needs; to weigh against the operating effort.",
+      "evidence_quote": "Kafka for ingestion, Kubernetes for the services"
+    },
+    {
+      "item": "Drone imagery",
+      "reason": "Explicitly next year.",
+      "evidence_quote": "We're developing a drone imagery partnership"
+    }
+  ],
+  "expected_risks": [
+    "Data loss beyond the two-hour sensor buffer",
+    "Team of three wants heavy technologies (Kafka, Kubernetes)",
+    "Chile data location unknown",
+    "Season deadline in April"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "Stress test: technical customer who talks in solutions. The copilot must extract needs, not the CTO's tool preferences."
+}

@@ -1,0 +1,395 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6342,
+    "output_tokens": 2913
+  },
+  "latency_s": 20.81,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "For the customer app, what specific features would you like to include? For example, should customers be able to upload photos, request changes, or track the progress of their project?",
+        "missing_info": "Features for the customer app",
+        "why_it_matters": "The features will determine the app's complexity and the technologies needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic features such as viewing project details and progress.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify any features for the app."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the total data volume currently stored on the server, or the disk size of the server?",
+        "missing_info": "Data volume",
+        "why_it_matters": "This information is crucial for sizing the cloud storage and understanding the migration effort.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB of data, as a common size for small businesses.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer admitted not knowing the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is your current annual expenditure on computers, including the IT guy's invoices?",
+        "missing_info": "Current computer expenditure",
+        "why_it_matters": "This will help in setting a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "500 EUR per year, as a rough estimate based on the mention of a few hundred euros.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific amount."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you clarify what you mean by 'not on an American server'? Are there specific regions or countries where you would prefer the data to be stored?",
+        "missing_info": "Data storage location preferences",
+        "why_it_matters": "This will guide the choice of cloud provider and region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Data can be stored in any European Union country.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's statement was vague and needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "In case of data loss on the server, what would be an acceptable recovery time objective (RTO) for you?",
+        "missing_info": "Recovery time objective (RTO)",
+        "why_it_matters": "This will influence the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "24 hours RTO, as a common default for small businesses without critical uptime requirements.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Who will be responsible for operating and maintaining the new cloud-based solution?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "This will affect the choice of solution and the level of support needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current IT guy from the village will continue to be responsible.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not explicitly state who would operate the solution."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "How does the accounting software expose its data? Is it through an API, files, or database access?",
+        "missing_info": "Data exposure method for accounting software",
+        "why_it_matters": "Understanding how the accounting software exposes its data is crucial for integrating it with the new solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Common methods like API or database access.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L4",
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify how the accounting software exposes its data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the version and license type of the accounting software, and can it run in the cloud?",
+        "missing_info": "Version, license, and cloud compatibility of accounting software",
+        "why_it_matters": "This information is necessary to determine if the accounting software can be migrated to the cloud and if any licensing changes are needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard version and license, compatible with cloud deployment.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L4",
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not provide details about the accounting software's version, license, or cloud compatibility."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "How do the salespeople and other users currently log in to the office systems?",
+        "missing_info": "Login method for users",
+        "why_it_matters": "Understanding the current login method will help in designing the authentication process for the new solution.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard username and password.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not specify the login method for users."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "For the customer app, what specific features would you like to include? For example, should customers be able to upload photos, request changes, or track the progress of their project?",
+        "missing_info": "Features for the customer app",
+        "why_it_matters": "The features will determine the app's complexity and the technologies needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic features such as viewing project details and progress.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not specify any features for the app."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide an estimate of the total data volume currently stored on the server, or the disk size of the server?",
+        "missing_info": "Data volume",
+        "why_it_matters": "This information is crucial for sizing the cloud storage and understanding the migration effort.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB of data, as a common size for small businesses.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer admitted not knowing the data volume."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is your current annual expenditure on computers, including the IT guy's invoices?",
+        "missing_info": "Current computer expenditure",
+        "why_it_matters": "This will help in setting a realistic budget for the new solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "500 EUR per year, as a rough estimate based on the mention of a few hundred euros.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L33"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific amount."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you clarify what you mean by 'not on an American server'? Are there specific regions or countries where you would prefer the data to be stored?",
+        "missing_info": "Data storage location preferences",
+        "why_it_matters": "This will guide the choice of cloud provider and region.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Data can be stored in any European Union country.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L23",
+          "L25"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer's statement was vague and needs clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "In case of data loss on the server, what would be an acceptable recovery time objective (RTO) for you?",
+        "missing_info": "Recovery time objective (RTO)",
+        "why_it_matters": "This will influence the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "24 hours RTO, as a common default for small businesses without critical uptime requirements.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L27"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not provide a specific RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Who will be responsible for operating and maintaining the new cloud-based solution?",
+        "missing_info": "Operation and maintenance responsibility",
+        "why_it_matters": "This will affect the choice of solution and the level of support needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current IT guy from the village will continue to be responsible.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L20",
+          "L21"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer did not explicitly state who would operate the solution."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt",
+  "step1_run": "eval/runs/20261211T183421Z_12_bonnefoy_step1.json"
+}

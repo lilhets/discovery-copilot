@@ -1,0 +1,99 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12891,
+    "output_tokens": 952
+  },
+  "latency_s": 6.73,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L42 is a presales line, cite the customer",
+    "on_site_systems 1: words must be copied from L42 and say that it must stay. If no customer line says so, use connected_only, leaving, offline_app, out_of_project"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment model is recommended to serve players in Europe and North America, and to ensure compliance with GDPR for European players. The Perforce server will remain on-premises due to the team's preference and the artists' familiarity with it.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R8",
+            "R12"
+          ],
+          "reason": "Low latency requirements for players and GDPR compliance for European players."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To serve players in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "To serve players in North America"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Perforce server will remain on-premises due to team preference and artist familiarity.",
+          "question_ids": []
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for low latency, GDPR compliance, and Perforce server location."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L40",
+        "words": "We keep Perforce, the team knows it, the artists know it, we don't want to change that.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L22",
+        "rule": "Players mostly in Europe and North America",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "Comply with GDPR for European players",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}

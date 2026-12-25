@@ -1,0 +1,130 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8328,
+    "output_tokens": 1452
+  },
+  "latency_s": 10.28,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact data loss you can accept in minutes?",
+        "missing_info": "exact data loss in minutes",
+        "why_it_matters": "This will determine the RPO and the backup strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "Assuming a data loss of 5 minutes until clarified.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of concurrent users with the new customer on board?",
+        "missing_info": "expected peak load with new customer",
+        "why_it_matters": "This will affect the scaling and load balancing strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Assuming a doubling of the current peak load until clarified.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is an estimate and needs a precise number for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What specific proof does the security questionnaire require for backups and disaster recovery?",
+        "missing_info": "proof requirements for backups and disaster recovery",
+        "why_it_matters": "This will dictate the backup and disaster recovery plan and documentation.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming standard backup and disaster recovery practices until clarified.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is incomplete and requires clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any specific compliance or regulatory requirements beyond data residency in the EU that we need to consider?",
+        "missing_info": "additional compliance or regulatory requirements",
+        "why_it_matters": "This will influence the choice of services and regions for deployment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming only data residency in the EU is required until clarified.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current answer does not cover all possible compliance requirements."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

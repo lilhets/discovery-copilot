@@ -1,0 +1,350 @@
+[
+ {
+  "service": "Amazon API Gateway",
+  "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+ },
+ {
+  "service": "AWS Amplify",
+  "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+ },
+ {
+  "service": "AWS AppSync",
+  "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+ },
+ {
+  "service": "AWS Application Migration Service",
+  "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+ },
+ {
+  "service": "Amazon Athena",
+  "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+ },
+ {
+  "service": "Amazon Aurora",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+ },
+ {
+  "service": "Amazon Aurora",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+ },
+ {
+  "service": "AWS Backup",
+  "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+ },
+ {
+  "service": "AWS Batch",
+  "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+ },
+ {
+  "service": "Amazon Bedrock",
+  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+ },
+ {
+  "service": "Amazon Bedrock",
+  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+ },
+ {
+  "service": "AWS Budgets",
+  "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+ },
+ {
+  "service": "AWS Client VPN",
+  "url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+ },
+ {
+  "service": "Amazon CloudFront",
+  "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+ },
+ {
+  "service": "AWS CloudHSM",
+  "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+ },
+ {
+  "service": "AWS CloudTrail",
+  "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+ },
+ {
+  "service": "Amazon CloudWatch",
+  "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+ },
+ {
+  "service": "AWS CodePipeline",
+  "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+ },
+ {
+  "service": "Amazon Cognito",
+  "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+ },
+ {
+  "service": "Amazon Connect",
+  "url": "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+ },
+ {
+  "service": "AWS DataSync",
+  "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+ },
+ {
+  "service": "AWS Database Migration Service",
+  "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+ },
+ {
+  "service": "AWS Direct Connect",
+  "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+ },
+ {
+  "service": "AWS Directory Service",
+  "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+ },
+ {
+  "service": "Amazon DynamoDB",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+ },
+ {
+  "service": "Amazon EBS",
+  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+ },
+ {
+  "service": "Amazon EC2",
+  "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+ },
+ {
+  "service": "Amazon EC2",
+  "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+ },
+ {
+  "service": "Amazon EC2 Auto Scaling",
+  "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+ },
+ {
+  "service": "Amazon ECS",
+  "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+ },
+ {
+  "service": "Amazon ECS",
+  "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+ },
+ {
+  "service": "Amazon EFS",
+  "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+ },
+ {
+  "service": "Amazon EKS",
+  "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+ },
+ {
+  "service": "Amazon ElastiCache",
+  "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+ },
+ {
+  "service": "AWS Elastic Disaster Recovery",
+  "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+ },
+ {
+  "service": "AWS End User Messaging SMS",
+  "url": "https://docs.aws.amazon.com/sms-voice/latest/userguide/what-is-sms-mms.html"
+ },
+ {
+  "service": "Amazon EventBridge",
+  "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+ },
+ {
+  "service": "Amazon FSx",
+  "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+ },
+ {
+  "service": "AWS Fargate",
+  "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+ },
+ {
+  "service": "Amazon GameLift Servers",
+  "url": "https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-intro.html"
+ },
+ {
+  "service": "AWS Glue",
+  "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+ },
+ {
+  "service": "Amazon GuardDuty",
+  "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+ },
+ {
+  "service": "AWS IAM Identity Center",
+  "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+ },
+ {
+  "service": "AWS IoT Core",
+  "url": "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+ },
+ {
+  "service": "AWS IoT Greengrass",
+  "url": "https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html"
+ },
+ {
+  "service": "AWS IoT SiteWise",
+  "url": "https://docs.aws.amazon.com/iot-sitewise/latest/userguide/what-is-sitewise.html"
+ },
+ {
+  "service": "AWS Key Management Service",
+  "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+ },
+ {
+  "service": "Amazon Kinesis Data Streams",
+  "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+ },
+ {
+  "service": "AWS Lake Formation",
+  "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+ },
+ {
+  "service": "AWS Lambda",
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+ },
+ {
+  "service": "Amazon Lex",
+  "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+ },
+ {
+  "service": "Amazon Lightsail",
+  "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+ },
+ {
+  "service": "Elastic Load Balancing",
+  "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+ },
+ {
+  "service": "Elastic Load Balancing",
+  "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+ },
+ {
+  "service": "Amazon Location Service",
+  "url": "https://docs.aws.amazon.com/location/latest/developerguide/what-is.html"
+ },
+ {
+  "service": "Amazon OpenSearch Service",
+  "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+ },
+ {
+  "service": "AWS Outposts",
+  "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+ },
+ {
+  "service": "AWS Outposts",
+  "url": "https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html"
+ },
+ {
+  "service": "AWS PrivateLink",
+  "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+ },
+ {
+  "service": "Amazon QuickSight",
+  "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+ },
+ {
+  "service": "Amazon RDS",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+ },
+ {
+  "service": "Amazon RDS",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+ },
+ {
+  "service": "Amazon RDS",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+ },
+ {
+  "service": "Amazon Redshift",
+  "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+ },
+ {
+  "service": "Amazon Route 53",
+  "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+ },
+ {
+  "service": "Amazon Route 53",
+  "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+ },
+ {
+  "service": "Amazon S3",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+ },
+ {
+  "service": "Amazon S3",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+ },
+ {
+  "service": "Amazon S3",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+ },
+ {
+  "service": "Amazon SES",
+  "url": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+ },
+ {
+  "service": "Amazon SNS",
+  "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+ },
+ {
+  "service": "Amazon SQS",
+  "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+ },
+ {
+  "service": "Amazon SageMaker AI",
+  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+ },
+ {
+  "service": "AWS Secrets Manager",
+  "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+ },
+ {
+  "service": "AWS Shield",
+  "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+ },
+ {
+  "service": "AWS Shield",
+  "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+ },
+ {
+  "service": "AWS Site-to-Site VPN",
+  "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+ },
+ {
+  "service": "AWS Step Functions",
+  "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+ },
+ {
+  "service": "AWS Storage Gateway",
+  "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+ },
+ {
+  "service": "AWS Systems Manager",
+  "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+ },
+ {
+  "service": "Amazon Textract",
+  "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+ },
+ {
+  "service": "Amazon Timestream for InfluxDB",
+  "url": "https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html"
+ },
+ {
+  "service": "AWS Transfer Family",
+  "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+ },
+ {
+  "service": "Amazon VPC",
+  "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+ },
+ {
+  "service": "AWS WAF",
+  "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+ },
+ {
+  "service": "AWS WAF",
+  "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+ },
+ {
+  "service": "Amazon WorkSpaces",
+  "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
+ }
+]

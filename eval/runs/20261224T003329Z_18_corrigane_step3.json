@@ -1,0 +1,113 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10290,
+    "output_tokens": 923
+  },
+  "latency_s": 5.48,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirement to keep client files in the firm's custody and the decision to have no servers in the new building, the system will be deployed in the public cloud. Client files will be stored securely in the cloud, ensuring compliance with professional obligations regarding client confidentiality and data storage.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R13",
+            "R15"
+          ],
+          "reason": "The system must comply with professional obligations regarding client confidentiality and data storage, and the firm retains custody of the files."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [],
+      "assumptions": [
+        {
+          "text": "The current document system, CaseKeep, can move to the cloud, and client files can be stored securely in the cloud.",
+          "question_ids": [
+            "Q1",
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision to keep client files in the firm's custody is clear, but the exact implementation details and cloud compatibility of CaseKeep are still to be confirmed."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L16",
+            "L19"
+          ],
+          "explanation": "The firm voted to have no servers in the new building, but insists that client files must stay with them, which implies on-site storage.",
+          "question_ids": [
+            "Q1",
+            "Q2"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q1",
+        "Q2"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "CaseKeep",
+        "line": "L16",
+        "words": "no servers in the new building",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L19",
+        "rule": "client files must stay with the firm, in their custody",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L16",
+          "L19"
+        ],
+        "explanation": "The firm voted to have no servers in the new building, but insists that client files must stay with them, which implies on-site storage.",
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/18_corrigane.txt",
+  "step2_run": "eval/runs/20261224T003323Z_18_corrigane_step2.json"
+}

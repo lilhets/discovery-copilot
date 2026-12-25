@@ -1,0 +1,121 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v3",
+  "config": {
+    "prompt_version": "step3_deployment.v3",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3987,
+    "output_tokens": 547
+  },
+  "latency_s": 4.51,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "The solution will be a hybrid architecture with the automatic safety stop running on-premises due to low latency and offline operation requirements. The rest of the system, including data storage and processing, will be in the public cloud, with data compliance ensured by keeping it in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R7"
+          ],
+          "reason": "The automatic safety stop requires low latency and must work without internet connectivity."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "Technical drawings and machining programs for defense customers must never leave the sites."
+        }
+      ],
+      "on_premises_parts": [
+        "automatic safety stop"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "All other data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Sensor data can be stored and processed in the cloud.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The deployment model is based on clear requirements for on-premises components, but the legal position on sensor data is still to be confirmed."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L34"
+          ],
+          "explanation": "The legal position on sensor data is still to be confirmed.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "automatic safety stop",
+        "line": "L24",
+        "reason_type": "low_latency"
+      },
+      {
+        "system": "automatic safety stop",
+        "line": "L24",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "technical drawings and machining programs",
+        "line": "L32",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "SAP ERP",
+        "line": "L38",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "MES",
+        "line": "L38",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_conflicts": [
+      {
+        "kind": "unclear_rule",
+        "lines": [
+          "L34"
+        ],
+        "explanation": "The legal position on sensor data is still to be confirmed.",
+        "question_ids": [
+          "Q2"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

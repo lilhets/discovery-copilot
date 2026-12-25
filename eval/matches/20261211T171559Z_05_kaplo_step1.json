@@ -1,0 +1,143 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L14",
+      "L16"
+    ],
+    "predicted": "The system must support per-customer database isolation on demand.",
+    "gold": "Isolate a customer's data in a dedicated database on demand; small customers can keep sharing."
+  },
+  "R2": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L14",
+      "L18"
+    ],
+    "predicted": "The system must support single sign-on with Microsoft Entra ID for enterprise customers.",
+    "gold": "Single sign-on with customers' identity providers (Microsoft Entra ID) for enterprise customers; email and password stay for small customers."
+  },
+  "R3": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.36,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "The system must guarantee 99.9% availability over the month, all the time.",
+    "gold": "99.9% availability over the month, all the time, with contractual penalties below it."
+  },
+  "R4": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must ensure data loss of no more than a few minutes.",
+    "gold": "Backups and a disaster recovery plan that can be proven to customers; at most a few minutes of data loss."
+  },
+  "R5": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.21,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The system must store data within the European Union.",
+    "gold": "Data must stay in the European Union (contractual for the new customer)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must integrate with Stripe for billing, Google Calendar, Outlook, and an SMS provider for notifications.",
+    "gold": "Keep the integrations with Stripe billing, Google Calendar and Outlook sync, and the SMS provider."
+  },
+  "R7": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L40",
+      "L42"
+    ],
+    "predicted": "The system must operate within a budget of 4,000 euros a month, with a hard limit for this year.",
+    "gold": "Infrastructure budget of at most 4,000 EUR a month this year, a hard limit (about 600 EUR today)."
+  },
+  "R8": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must handle around 6,000 daily users, with expected doubling due to a new large customer.",
+    "gold": "Around 6,000 daily users today, expected to roughly double with the new customer (about 2,000 technicians from March).",
+    "reviewed": true
+  },
+  "R9": {
+    "gold_ids": [
+      "R3",
+      "R2"
+    ],
+    "similarity": 0.62,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must store around 120 gigabytes of database data and 800 gigabytes of photo data, growing by 50 gigabytes per month.",
+    "gold": "About 800 GB of on-site photos attached to reports, growing by about 50 GB a month.",
+    "reviewed": true
+  },
+  "R10": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The system must be deployed using managed services with automated deployments.",
+    "gold": "Automated deployments instead of manual deployments on the server.",
+    "reviewed": true
+  },
+  "R11": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.26,
+    "shared_lines": [
+      "L14",
+      "L16"
+    ],
+    "predicted": "The system must store customer data in dedicated databases when requested by large customers.",
+    "gold": "Isolate a customer's data in a dedicated database on demand; small customers can keep sharing."
+  },
+  "R12": {
+    "gold_ids": [
+      "R14"
+    ],
+    "similarity": 0.71,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The system must be migrated to the new platform and meet the new customer's security requirements by mid-February.",
+    "gold": "On the new platform, with the security requirements met, by mid-February, before the new customer starts on March 1st."
+  }
+}

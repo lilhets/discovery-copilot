@@ -1,0 +1,128 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9139,
+    "output_tokens": 1614
+  },
+  "latency_s": 12.75,
+  "calls": 2,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all the systems SAP ECC exchanges data with, including any that were not mentioned in the call?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design of the integration layer depends on knowing all the systems SAP must connect to.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume there are forty interfaces as mentioned, until a complete list is provided.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer explicitly asked for a complete list and it was not provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you share the current response times from the plants to SAP, or at least the thresholds where performance issues start to affect production?",
+        "missing_info": "current response times from the plants",
+        "why_it_matters": "The network design and performance tuning depend on knowing the current and acceptable response times.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume a response time similar to the current MPLS network until specific numbers are provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for numbers and was told they would need to be measured."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the allocated budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "The migration approach and any additional services or features included in the migration depend on the budget.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "The architect will assume a budget similar to the current data center cost until a specific amount is provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked about the budget and it was mentioned as 'still being validated'."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will need to change to connect to the cloud?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "The network architecture and any required changes to the MPLS or addition of new connections depend on the current design.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The architect will assume the current MPLS design will be extended to the cloud until specific changes are detailed.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The presales engineer asked for the network design and it was not provided in detail."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

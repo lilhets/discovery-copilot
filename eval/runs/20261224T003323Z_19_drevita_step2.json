@@ -1,0 +1,295 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8598,
+    "output_tokens": 2197
+  },
+  "latency_s": 10.13,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the existing ERP system expose its data for integration with the new portal?",
+        "missing_info": "ERP data exposure method",
+        "why_it_matters": "Understanding the ERP's data exposure method is crucial for designing the integration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "The transcript mentions an interface but does not specify how it exposes data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide specific details on the acceptable data loss (RPO) and recovery time (RTO) for the new portal, especially during peak seasons?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "These details are crucial for designing the appropriate backup and disaster recovery strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an interruption scenario but lacks specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the expected growth rate in data volume and number of users for the new portal, especially considering future expansions into new countries like Romania?",
+        "missing_info": "Data volume and user growth",
+        "why_it_matters": "This information is essential for accurate system sizing and future-proofing the architecture.",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes per year, users per year"
+        },
+        "assumption": "10% annual growth in data volume and users",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions future expansion but does not provide growth rates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you confirm the budget range for the construction of the new portal, as mentioned by Kinga?",
+        "missing_info": "Construction budget",
+        "why_it_matters": "A clear budget range is necessary for selecting appropriate technologies and solutions within the financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "zloty"
+        },
+        "assumption": "Budget is unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget will be provided upon seeing an offer, implying it is currently undefined."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How will the success of the demand forecast feature be measured, and what are the baseline and target metrics for its performance?",
+        "missing_info": "Success measurement for demand forecast",
+        "why_it_matters": "Defining success metrics is crucial for validating the effectiveness of the forecast feature and making necessary adjustments.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Success metrics are undefined",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a test with a student but does not specify how success will be measured."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you clarify the exact role and responsibilities of the internal team in maintaining and developing the portal after the initial build by a partner?",
+        "missing_info": "Role of internal team",
+        "why_it_matters": "Understanding the team's role is important for designing a solution that aligns with their skills and responsibilities.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Internal team will handle code and not administration",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R17"
+        ],
+        "evidence_lines": [
+          "L39",
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript suggests a collaborative approach but lacks specific details on the internal team's role."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide specific details on the acceptable data loss (RPO) and recovery time (RTO) for the new portal, especially during peak seasons?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "These details are crucial for designing the appropriate backup and disaster recovery strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript mentions an interruption scenario but lacks specific RPO and RTO values."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected growth rate in data volume and number of users for the new portal, especially considering future expansions into new countries like Romania?",
+        "missing_info": "Data volume and user growth",
+        "why_it_matters": "This information is essential for accurate system sizing and future-proofing the architecture.",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes per year, users per year"
+        },
+        "assumption": "10% annual growth in data volume and users",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions future expansion but does not provide growth rates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the budget range for the construction of the new portal, as mentioned by Kinga?",
+        "missing_info": "Construction budget",
+        "why_it_matters": "A clear budget range is necessary for selecting appropriate technologies and solutions within the financial constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "zloty"
+        },
+        "assumption": "Budget is unknown",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget will be provided upon seeing an offer, implying it is currently undefined."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How will the success of the demand forecast feature be measured, and what are the baseline and target metrics for its performance?",
+        "missing_info": "Success measurement for demand forecast",
+        "why_it_matters": "Defining success metrics is crucial for validating the effectiveness of the forecast feature and making necessary adjustments.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Success metrics are undefined",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3",
+          "R14"
+        ],
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions a test with a student but does not specify how success will be measured."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you clarify the exact role and responsibilities of the internal team in maintaining and developing the portal after the initial build by a partner?",
+        "missing_info": "Role of internal team",
+        "why_it_matters": "Understanding the team's role is important for designing a solution that aligns with their skills and responsibilities.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Internal team will handle code and not administration",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R17"
+        ],
+        "evidence_lines": [
+          "L39",
+          "L41"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript suggests a collaborative approach but lacks specific details on the internal team's role."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/19_drevita.txt",
+  "step1_run": "eval/runs/20261224T003313Z_19_drevita_step1.json"
+}

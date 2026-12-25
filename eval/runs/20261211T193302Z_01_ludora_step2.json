@@ -1,0 +1,160 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3914,
+    "output_tokens": 974
+  },
+  "latency_s": 7.03,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the system, especially considering the critical nature of the sales events?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "Determines the backup and recovery strategy, including whether a multi-zone or multi-region design is needed.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L11",
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a resilient system for peak sales events."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the exact method the ERP uses to expose its data for stock synchronization (e.g., API, file transfer)?",
+        "missing_info": "ERP data exposure method",
+        "why_it_matters": "Affects the integration approach and technology choices for near real-time stock synchronization.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exposure",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed to design the integration with the ERP."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more specific details on the expected growth rate of the 2 terabytes of high-resolution product images?",
+        "missing_info": "Data growth rate",
+        "why_it_matters": "Necessary for accurate storage and bandwidth planning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per season"
+        },
+        "assumption": "10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed for storage and bandwidth planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you specify the target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "Guides the choice of infrastructure and redundancy strategies.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1",
+          "R11"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Critical for designing a highly available system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you clarify the exact budget range you are comfortable with for the cloud solution, considering the current hosting cost of 3,000 euros per month?",
+        "missing_info": "Exact budget range",
+        "why_it_matters": "Influences the choice of cloud services and managed services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros per month"
+        },
+        "assumption": "3,000 to 4,000 euros per month",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L36",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Needed for cost-effective solution design."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

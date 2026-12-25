@@ -1,0 +1,116 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4606,
+    "output_tokens": 485
+  },
+  "latency_s": 7.2,
+  "calls": 2,
+  "checks": [
+    {
+      "system": "customer data",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "The customer explicitly states that the data must stay in their offices and they don't want it somewhere they don't control, implying a prohibition of cloud storage.",
+      "latency_s": 2.9
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement to keep customer data on-site, a hybrid deployment model is necessary. The chatbot and other systems will be hosted in the cloud, while customer data will remain within the company's offices.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "Customer data must be stored locally within the company's offices."
+        }
+      ],
+      "on_premises_parts": [
+        "customer data"
+      ],
+      "regions": [],
+      "assumptions": [
+        {
+          "text": "The transport management software, accounting, and shared files can be migrated to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the explicit requirement to keep customer data on-site, but there is a contradiction that needs to be resolved regarding the server room."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L19",
+            "L35"
+          ],
+          "explanation": "Gérard wants to get rid of the server room completely, but also insists that customer data must stay in the company's offices.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q1"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "customer data",
+        "line": "L35",
+        "words": "Our data must stay here, in our offices. I don't want our customer data sitting somewhere I don't control.",
+        "strength": "must",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L35",
+        "rule": "data must stay in the company's offices",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L19",
+          "L35"
+        ],
+        "explanation": "Gérard wants to get rid of the server room completely, but also insists that customer data must stay in the company's offices.",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step2_run": "eval/runs/20261213T143144Z_03_belval_step2.json"
+}

@@ -1,0 +1,107 @@
+Scenario 23: Groupe Montrevel, casinos and hotels, Belgium
+Call: first discovery call, 50 minutes, video
+Participants:
+  - Presales: presales engineer
+  - Laurence (Chief Information Officer, Groupe Montrevel)
+  - Didier (Gaming Operations Director, Groupe Montrevel)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Thank you for taking the time. Laurence, you wrote that you have "one project with two heads". Can you explain?
+
+[Laurence] Yes, that was after a long day. We have four casinos, three hotels, 1,100 employees. The first head is the slot machines. Each machine reports what it does, every coin, every spin, every door opened, to a central system. This system is at the end of its life. The second head is the customers. We want an application with a loyalty card, offers, hotel bookings, everything in the phone.
+
+[Presales] And both are in the same project?
+
+[Laurence] Same project, same budget, same steering committee. Because the points on the card depend on what you play. The two heads must talk to each other.
+
+[Presales] Let's take the loyalty side first. What exists today?
+
+[Didier] A plastic card, and a lady at the desk who prints vouchers. In Ostend we have 38,000 card holders, in total 95,000. Maybe a third are active. A regular client from Namur who goes to our casino on the coast is a stranger there. It's absurd.
+
+[Presales] What should the application do on the first day?
+
+[Didier] Show the points, across the four houses. Give an offer when it makes sense. A free dinner, a room on a Tuesday, because on Tuesday the hotel is empty.
+
+[Laurence] And analysis behind that. Who comes, how often, what makes them come back. My group has a rule since 2024: we don't buy new hardware any more, new things are rented services. The hotel booking is already like that, the HR also. So for the application it's natural.
+
+[Presales] Where are the card holders' data allowed to be?
+
+[Laurence] In Europe. It's personal data, and it's a sensitive topic, gambling. Our data protection officer has approved the principle for the loyalty part, with a list of measures. Nothing exotic.
+
+[Presales] Good. Now the slot machines. How many?
+
+[Didier] 640 in the four houses. Each one sends small messages, all the time. When a jackpot falls above a certain amount, the system locks the machine, and a technician and a cashier have to come. If the system is stopped, I have to close the floor. I did it once on a New Year's Eve. Never again.
+
+[Presales] What does the central system look like?
+
+[Didier] In each casino, a room with a grey door. Two servers, and a journal of everything. The inspector has a key, and we have a key.
+
+[Presales] The inspector has a key?
+
+[Didier] The gaming commission. They come without calling before. They open the door, they put their seal on the machine if they have a doubt, and they take a copy of the journal with them.
+
+[Presales] Is that a habit, or is it a rule?
+
+[Didier] It's in the licence, for each house. The system that records the games and its journal are inside the casino building, accessible to the inspector at any hour. A colleague in another group had it in their headquarters, 20 kilometres away. They suspended him for five weeks.
+
+[Laurence] I'll admit that I tried. I asked our lawyer if the group's rule could apply there too, because I'd have loved to get rid of these four rooms. He wrote to the commission, the commission answered in one line. No.
+
+[Presales] So you've got it in writing.
+
+[Laurence] In one line, yes. So for the replacement I have an exception from my own rule. It hurts a bit.
+
+[Presales] May a copy of the journal go elsewhere, for the points and the analysis?
+
+[Laurence] That, yes. We asked in the same letter. What we do with a copy is our business, as long as the original is where it is.
+
+[Didier] The copy doesn't need the detail of every spin. The card number, the amount, the time, the machine.
+
+[Presales] How quickly must the points appear on the phone?
+
+[Didier] If I play and I see it ten minutes later it's fine. The next day is too late, he's already home and he's forgotten us.
+
+[Presales] What do you replace the slot system with? Do you have a product in mind?
+
+[Didier] There are three certified products in Europe, more or less. We've seen two demonstrations. It has to be a certified one, we can't write it ourselves.
+
+[Laurence] And the choice is not made. The price difference is big. We'd like your help with the integration whichever we take.
+
+[Presales] Understood. Are the casinos connected to each other?
+
+[Laurence] Each one has fibre with a 4G backup. The network is managed by an operator. The connection isn't a concern for me.
+
+[Presales] What about responsible gaming, exclusion lists?
+
+[Didier] At the entrance we check the identity card against the national list. That's a separate application, given by the state, we don't touch it. But the phone app must never send an offer to an excluded person. That is a red line. The fine is enormous, and besides it's wrong.
+
+[Presales] So a check before each offer. Who will use the analysis?
+
+[Laurence] Marketing, six people, and the four house directors. They like Power BI, I'd keep it.
+
+[Presales] And who operates the systems?
+
+[Laurence] I have nine people. Four are on the road between the casinos. The others look after the network and the workstations. For the mobile application we need a partner, we have no developer.
+
+[Presales] Timing?
+
+[Laurence] The support of the old slot system ends in December next year. The first house must change over before summer, Namur, it's the smallest. The app should come out with Namur, for the marketing effect.
+
+[Didier] And no change between the 15th of December and the 5th of January. I insist.
+
+[Presales] Budget?
+
+[Laurence] 1.9 million for the investment. Then around 25,000 euros a month for operation, licences not included. I still have to defend it in February, the hotel side finds it's too much for the casinos.
+
+[Presales] What else might change before the start?
+
+[Laurence] The name of the app. We've had eleven meetings about the name.
+
+[Didier] Twelve.
+
+[Presales] I wish you courage. Could you send me the licence conditions for one house, and the commission's reply?
+
+[Laurence] The one line? With pleasure. And the list from the data protection officer.
+
+[Presales] Perfect. I'll prepare questions about the message formats for Didier. Thank you both.

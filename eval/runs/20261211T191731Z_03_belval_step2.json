@@ -1,0 +1,133 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3054,
+    "output_tokens": 817
+  },
+  "latency_s": 7.56,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To better understand your needs, could you provide a rough estimate of the number of driver calls received over a typical week?",
+        "missing_info": "number of driver calls per week",
+        "why_it_matters": "This information is crucial for scaling the chatbot and ensuring it can handle the expected load.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The number of calls directly impacts the system's design and capacity planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Regarding data storage, could you clarify if there are any specific compliance or security requirements that must be met for storing customer data locally?",
+        "missing_info": "compliance and security requirements for local data storage",
+        "why_it_matters": "Understanding these requirements is essential for ensuring the solution meets all necessary standards and regulations.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L34",
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Compliance and security requirements can significantly influence the architecture and technology choices."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you specify a budget range or provide a comparison to your current IT costs to help us understand your financial constraints better?",
+        "missing_info": "budget range or comparison to current IT costs",
+        "why_it_matters": "This information will help us propose solutions that align with your financial expectations and constraints.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "A clear budget range or comparison will guide the proposal of cost-effective solutions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you confirm the exact end date of the server warranty to help us plan the migration timeline more accurately?",
+        "missing_info": "exact end date of the server warranty",
+        "why_it_matters": "Knowing the warranty end date will help us ensure the migration is completed before any potential issues arise.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L42",
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact warranty end date will influence the urgency and scheduling of the migration."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Could you provide the name and version of the transport management software currently in use?",
+        "missing_info": "name and version of the transport management software",
+        "why_it_matters": "This information is necessary to assess compatibility and support options for migrating the software to the cloud.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R2"
+        ],
+        "evidence_lines": [
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Knowing the software details will help in planning the migration and ensuring a smooth transition."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

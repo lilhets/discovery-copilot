@@ -1,0 +1,147 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The patient portal must allow patients to book and move their appointments.",
+    "gold": "Referring doctors see the exam images of the patients they referred.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The patient portal must allow patients to download their prescriptions and exam results.",
+    "gold": "Referring doctors see the exam images of the patients they referred.",
+    "reviewed": true
+  },
+  "R3": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.41,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The patient portal must allow referring doctors to view exam images of the patients they referred.",
+    "gold": "Referring doctors only see the patients they referred, only for the care episode.",
+    "reviewed": true
+  },
+  "R4": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.56,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The patient portal must use the existing online booking provider's interface for appointment handling.",
+    "gold": "Use the existing online booking provider through its interface instead of replacing it."
+  },
+  "R5": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.67,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The patient portal must read prescriptions and results from the hosted patient record software via its API.",
+    "gold": "Read prescriptions and results from the vendor-hosted patient record software through its API."
+  },
+  "R6": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.5,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The patient portal must be hosted by an HDS certified provider and all data must stay within France.",
+    "gold": "Health data hosted by an HDS-certified provider (legal obligation), with data kept in France."
+  },
+  "R7": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.63,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "Patients must log in with two-factor authentication for accessing the portal.",
+    "gold": "Log every access to patient data (who, what, when) and keep the logs at least six months.",
+    "reviewed": true
+  },
+  "R8": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "Access to patient data must be logged, including who saw what and when, and logs must be kept for at least six months.",
+    "gold": "Log every access to patient data (who, what, when) and keep the logs at least six months.",
+    "reviewed": true
+  },
+  "R9": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.61,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "The patient portal is expected to be used by approximately 30,000 patients per year, with peaks on Monday mornings, around 400 referring doctors, and 140 staff.",
+    "gold": "About 30,000 patients a year if half use it, about 400 referring doctors and 140 staff; peaks on Monday mornings."
+  },
+  "R10": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.46,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The clinics must keep working even if the internet is down, and the imaging and consultations can't depend on the portal.",
+    "gold": "Portal downtime of a few hours at night is acceptable; clinics must keep working without internet, independently of the portal."
+  },
+  "R11": {
+    "gold_ids": [
+      "R15"
+    ],
+    "similarity": 0.64,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "A pilot of the patient portal in two clinics (Nantes and Angers) must be completed by June, with all nine clinics by the end of the year.",
+    "gold": "Pilot in Nantes and Angers by June, the other seven clinics by the end of the year."
+  },
+  "R12": {
+    "gold_ids": [],
+    "similarity": 0.17,
+    "shared_lines": [],
+    "predicted": "Exam images must be stored for at least twenty years, as per French medical records regulations.",
+    "gold": "Log every access to patient data (who, what, when) and keep the logs at least six months."
+  },
+  "R13": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The patient portal must handle a data volume of approximately 15 terabytes of exam images across nine clinics, with an annual growth of roughly 3 terabytes.",
+    "gold": "About 15 TB of exam images (retinal scans, OCT) in an on-site PACS in each clinic, growing by about 3 TB a year.",
+    "reviewed": true
+  }
+}

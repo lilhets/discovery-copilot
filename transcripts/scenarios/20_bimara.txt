@@ -1,0 +1,109 @@
+Scenario 20: Bimara, micro-insurance over mobile phones, Kenya
+Call: first discovery call, 40 minutes, audio only
+Participants:
+  - Presales: presales engineer
+  - Wanjiru (Co-founder and CEO, Bimara)
+  - Otieno (Lead Developer, Bimara)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Hello, I can hear you both well. No camera is fine. Who wants to start with what Bimara does?
+
+[Wanjiru] I will. We sell very small insurance policies. A motorcycle taxi rider pays 40 shillings a day from his phone, and if he is in hospital he receives money per night. We have 310,000 active policies. Most of our customers don't have a smartphone, they use a menu with a star and a hash.
+
+[Presales] And how do claims work?
+
+[Wanjiru] He sends a photo of the discharge paper, or his cousin does it for him, or an agent does it. One of our nine claims people looks at it, and we pay. We promise to pay in 72 hours. Right now we're at six days, and that's my problem.
+
+[Presales] Why six days?
+
+[Otieno] Because it's done by hand from a shared mailbox and a spreadsheet. The policy system is something I wrote four years ago, when we had 2,000 customers. It's Python, Django, with MySQL. It runs on a server in our office on Ngong Road.
+
+[Presales] One server?
+
+[Otieno] One server, one battery and one prayer. When the power goes for more than two hours, nobody in Kenya can buy a policy from us.
+
+[Wanjiru] He is not joking. It happened on a public holiday.
+
+[Presales] So what is in the project? Only claims, or the policy system too?
+
+[Wanjiru] Both. All of it. Policies, payments, claims, and the photos. I want that office machine to become a flower pot.
+
+[Presales] What do you want the claims process to look like?
+
+[Otieno] The photo comes in, something reads the hospital name, the dates, the patient name, and compares to the policy. If everything is clean and it is under 6,000 shillings, pay it. If not, a person looks.
+
+[Presales] How many claims?
+
+[Otieno] About 1,100 a week. A photo is one or two megabytes. It's not big. The volume is in the payments, 200,000 small payments every day, and they come in a wave between six and eight in the morning when the riders start.
+
+[Presales] Those come from the mobile money operator?
+
+[Otieno] Yes, they call our address for each payment, and we have to answer in a few seconds or they mark it as failed. Then the rider thinks he's not covered, and he's right to be angry.
+
+[Presales] This is health information, partly. What does the regulator say?
+
+[Wanjiru] That took me the whole of last year. We're supervised by the insurance authority, and there is the data protection law also. When you give your systems to an outside provider, you must notify them. They don't like surprises.
+
+[Presales] And have you?
+
+[Wanjiru] In May. They asked us many questions. Where will the data be, who can open it, what happens if the provider closes. In August we got the letter. No objection, with two conditions: they can have a full extract within 48 hours if they ask, and we tell them before we change country.
+
+[Presales] Does some of it have to remain in Kenya?
+
+[Wanjiru] Our lawyer asked exactly that, because everybody told us so. A man at a conference told me I'd go to prison. The answer is no, for our category what they check is the access and the contract, not the place. She wrote it down for us, I can share it.
+
+[Presales] That would be useful, thank you. So which countries did you put in the notification?
+
+[Wanjiru] South Africa or Ireland. We said either.
+
+[Otieno] I have to measure. Cape Town is closer, but not everything is available there I think. The operator doesn't care, as long as we answer fast.
+
+[Presales] We can compare both. How about your partners, the insurer behind the policies?
+
+[Wanjiru] There's a big insurer that carries the risk, and a reinsurer in Zurich. The insurer has its own systems, in its own building, very serious people with a mainframe. We send them a file on the first of the month. They don't want anything more modern than that.
+
+[Presales] And the reinsurer?
+
+[Wanjiru] They would like to look directly at the claims statistics. We haven't agreed whether they get a login or a report. I prefer a report.
+
+[Presales] Fine, that's a detail for later. Fraud, is it a concern?
+
+[Otieno] Yes. The same discharge paper with three different names. There's one clinic, I won't say which, where everybody is always sick for exactly five nights.
+
+[Presales] So duplicates and patterns across claims. Who can access the medical photos today?
+
+[Otieno] Honestly? Everybody who has the mailbox password. That has to end. Claims people only, and a trace of who opened what.
+
+[Presales] What are your targets for availability?
+
+[Otieno] The payments part, always. If claims stops for a few hours, people can wait. And I can't lose a payment, not one, because the operator will have the money and we'll have nothing written.
+
+[Presales] How big is the team?
+
+[Otieno] Three developers and me. I've used containers. The two others are juniors, good ones. Nobody here wants to be woken up by a disk.
+
+[Presales] And the budget?
+
+[Wanjiru] We raised a small round. I can put 5,000 dollars a month for everything technical, and that includes the text messages, which are expensive. If you tell me 9,000, we stop here and remain friends.
+
+[Presales] (laughs) Understood. What date do you have in mind?
+
+[Wanjiru] We launch with a riders' association in Kisumu in May, 90,000 more people. I'd like to be off the office server by the end of March.
+
+[Presales] Would you move everything in one go?
+
+[Otieno] Payments and policies first, I think. Then claims with the photo reading. But I'm open. I haven't decided if I keep MySQL either.
+
+[Presales] Any languages to consider?
+
+[Wanjiru] Swahili and English. The discharge papers are in English, with doctors' handwriting, so good luck to your machine.
+
+[Presales] We'll test it on real samples, with names removed. Could you prepare fifty?
+
+[Otieno] I can do a hundred. I'll blur them.
+
+[Presales] Perfect. And please add the letter from August and the lawyer's note. I'll come back with questions by Friday.
+
+[Wanjiru] Asante. Bye bye.

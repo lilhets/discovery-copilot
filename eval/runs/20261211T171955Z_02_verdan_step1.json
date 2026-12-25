@@ -1,0 +1,265 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": false,
+    "samples": 3,
+    "temperature": 0.5
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 7665,
+    "output_tokens": 4758
+  },
+  "latency_s": 32.36,
+  "calls": 3,
+  "samples": [
+    {
+      "valid": false,
+      "errors": [
+        "R2: cites only presales lines (L9), no customer line"
+      ],
+      "attempts": 1
+    },
+    {
+      "valid": false,
+      "errors": [
+        "R2: cites only presales lines (L9), no customer line",
+        "R3: cites only presales lines (L9), no customer line"
+      ],
+      "attempts": 1
+    },
+    {
+      "valid": false,
+      "errors": [
+        "R2: cites only presales lines (L9), no customer line",
+        "R3: cites only presales lines (L9), no customer line"
+      ],
+      "attempts": 1
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "R2: cites only presales lines (L9), no customer line"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must collect sensor data from CNC machines.",
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must analyze sensor data to predict machine failures.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie and Julien."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must alert maintenance teams when a machine failure is predicted.",
+        "evidence_lines": [
+          "L9",
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide dashboards for each plant and a group-wide dashboard.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the SAP ERP to create maintenance work orders automatically.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must integrate with the MES to know which batch is running on which machine.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically stop the spindle on certain machines if vibration exceeds a threshold, with a reaction time under 10 milliseconds and without requiring internet connectivity.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must retain sensor data for at least two years.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the sites.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All other data must be stored in France.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "integration",
+        "statement": "The system must use Active Directory for user authentication.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system will have approximately 50 internal users.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support around 400 machines across three plants, with plans to add a fourth plant in about two years.",
+        "evidence_lines": [
+          "L18",
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien and Nathalie."
+        }
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Alerts must be delivered to maintenance teams within a minute or two.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The automatic safety stop feature must have high availability and work even if the internet connection is down.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot deployment on 20 machines in the Bourges plant is expected within six months, with full deployment in other plants the following year if the pilot is successful.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

@@ -1,0 +1,122 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11010,
+    "output_tokens": 1102
+  },
+  "latency_s": 7.68,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "on_site_systems 2: words must be copied from L5 and say that it must stay. If no customer line says so, use connected_only, out_of_project or leaving"
+  ],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, or fix on_site_systems"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment is recommended to meet the requirement for data to stay within France, ideally in the office, while also providing remote access for lawyers. The document management, accounting, and billing software, as well as the email system, will remain on-premises. Remote access will be facilitated through a reliable VPN solution.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7",
+            "R29"
+          ],
+          "reason": "Data must stay within France, ideally in the office, due to professional secrecy and compliance requirements."
+        }
+      ],
+      "on_premises_parts": [
+        "document management software",
+        "accounting and billing software",
+        "email (Exchange server)"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay within France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The document management software can move to the cloud.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The decision is based on the requirement for data to stay within France and the need for remote access, but there are contradictions and assumptions that need to be confirmed."
+      },
+      "location_conflicts": [
+        {
+          "kind": "contradiction",
+          "lines": [
+            "L16",
+            "L18"
+          ],
+          "explanation": "Maître Vasseur wants data to stay in the office, but also wants remote access.",
+          "question_ids": []
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "document management software",
+        "line": "L11",
+        "words": "it's installed on the server",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "accounting and billing software",
+        "line": "L5",
+        "words": "it has the accounting and billing software",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "email (Exchange server)",
+        "line": "L5",
+        "words": "we still have our own Exchange server",
+        "reason_type": "data_rule"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "data stays in France, ideally in the office",
+        "rule_type": "own_sites",
+        "question_ids": []
+      }
+    ],
+    "contradictions": [
+      {
+        "lines": [
+          "L16",
+          "L18"
+        ],
+        "explanation": "Maître Vasseur wants data to stay in the office, but also wants remote access.",
+        "question_ids": []
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/14_vasseur.txt",
+  "step2_run": "eval/runs/20261213T143930Z_14_vasseur_step2.json"
+}

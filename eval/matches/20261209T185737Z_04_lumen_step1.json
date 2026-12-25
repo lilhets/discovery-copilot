@@ -1,0 +1,107 @@
+{
+  "R1": {
+    "similarity": 0.37,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The platform must handle the launch in Belgium and Switzerland.",
+    "gold": "Support the launch in Belgium and Switzerland next year.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R2": {
+    "similarity": 0.53,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "The platform must handle ten times the usual traffic on Black Friday, mostly between 6 and 10 pm.",
+    "gold": "Absorb about 10x normal traffic on Black Friday, concentrated in the evening.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R3": {
+    "similarity": 0.11,
+    "shared_lines": [],
+    "predicted": "The platform must handle additional traffic spikes from winter and summer sales, and from newsletters.",
+    "gold": "Other recurring peaks: winter and summer sales (a bit lower than Black Friday) and a small spike with each newsletter.",
+    "reviewed": true,
+    "gold_ids": [
+      "R13"
+    ]
+  },
+  "R4": {
+    "similarity": 0.7,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Pages must load in under two seconds, even on Black Friday.",
+    "gold": "Pages load in under 2 seconds, including at peak.",
+    "gold_ids": [
+      "R6"
+    ]
+  },
+  "R5": {
+    "similarity": 0.39,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The platform must avoid downtime during Black Friday and sales periods.",
+    "gold": "No downtime during Black Friday and sales periods; outages tolerated on normal days.",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R6": {
+    "similarity": 0.45,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "Customer data must be stored in Europe.",
+    "gold": "Customer personal data (names, addresses, emails) stored in Europe.",
+    "gold_ids": [
+      "R8"
+    ]
+  },
+  "R7": {
+    "similarity": 0.41,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The platform must be operable by a two-person team with no cloud experience.",
+    "gold": "Simple enough to be operated by a 2-person team without cloud experience.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R8": {
+    "similarity": 0.44,
+    "shared_lines": [
+      "L49"
+    ],
+    "predicted": "The platform must be ready before next Black Friday, with a target test during the summer sales in July.",
+    "gold": "Live before next Black Friday, ideally tested during the July sales.",
+    "gold_ids": [
+      "R10"
+    ]
+  },
+  "R9": {
+    "similarity": 0.09,
+    "shared_lines": [],
+    "predicted": "The budget approval requires a monthly cost and a comparison with the current hosting cost.",
+    "gold": null,
+    "reviewed": true,
+    "gold_ids": []
+  },
+  "R10": {
+    "similarity": 0.16,
+    "shared_lines": [],
+    "predicted": "The application must be migrated as it is, with modernization considered for later.",
+    "gold": "Migrate the existing PHP / MySQL application as is, without a rewrite before go-live.",
+    "reviewed": true,
+    "gold_ids": [
+      "R11"
+    ]
+  }
+}

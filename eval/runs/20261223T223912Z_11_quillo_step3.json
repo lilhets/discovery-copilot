@@ -1,0 +1,90 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3939,
+    "output_tokens": 432
+  },
+  "latency_s": 3.96,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need to maintain the same level of security for the tokenisation vault keys as currently provided by the hardware security modules in the data centers, and the requirement to keep data within the European Union, a hybrid deployment model is recommended. The tokenisation vault keys will remain on-premises, while other components will move to the cloud.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "The tokenisation vault keys must remain on-premises due to vendor-specific security requirements."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "All data must be stored in the European Union."
+        }
+      ],
+      "on_premises_parts": [
+        "tokenisation vault keys"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assume the tokenisation vault uses a standard API and the HSMs are cloud-compatible.",
+          "question_ids": [
+            "Q6"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer has clearly stated the need to maintain the same level of security for the tokenisation vault keys and the requirement to keep data within the European Union."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "tokenisation vault keys",
+        "line": "L12",
+        "words": "the auditors expect the same level in the cloud",
+        "reason_type": "vendor_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "data must be in the European Union",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt",
+  "step2_run": "eval/runs/20261213T143830Z_11_quillo_step2.json"
+}

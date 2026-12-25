@@ -1,0 +1,109 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12808,
+    "output_tokens": 1049
+  },
+  "latency_s": 5.99,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "question Q34 does not exist"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The project will use a public cloud solution for both the build pipeline and the game servers. The build pipeline will be optimized to reduce build times and enable parallel builds. The game servers will be dedicated and located in regions close to the players to ensure low latency. The solution will be managed to accommodate the limited operations experience of the team.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R8",
+            "R14"
+          ],
+          "reason": "The need to reduce build times, enable parallel builds, ensure low latency for players, and provide a managed solution due to limited operations experience."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Players mostly in Europe"
+        },
+        {
+          "region": "us-east-1",
+          "reason": "Players mostly in North America"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Perforce server may need to be moved to the cloud to avoid excessive data transfer over the internet.",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements and customer preferences for using a public cloud solution."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Perforce server",
+        "line": "L10",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "Build machines",
+        "line": "L6",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L22",
+        "rule": "Players mostly in Europe and North America",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L32",
+        "rule": "Comply with GDPR for European players",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "step2_run": "eval/runs/20261213T143907Z_13_harbec_step2.json"
+}

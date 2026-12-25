@@ -1,0 +1,171 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The system must handle a peak traffic of about 30,000 visitors on Valentine's Day and Mother's Day, concentrated over three or four days before each date.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date.",
+    "reviewed": true
+  },
+  "R2": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.76,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "Customers must be able to choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must integrate with a local courier company's API for delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back."
+  },
+  "R4": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.56,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "Payments must be processed through the payment provider's hosted page, with no card numbers visible to the customer.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop."
+  },
+  "R5": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The system must store about 25,000 customer accounts, including names, addresses, phone numbers, and personal messages.",
+    "gold": "About 25,000 customer accounts with personal data, including personal card messages."
+  },
+  "R6": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Customer data must be stored in France or at least in Europe.",
+    "gold": "Data stored in France, or at least in Europe."
+  },
+  "R7": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "Pages must load faster than the current four or five seconds at peak on mobile devices.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must remain operational during peak times, especially the three days before Valentine's Day or Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable."
+  },
+  "R9": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.46,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The system will be operated by a non-technical manager and a freelancer with knowledge of WordPress, PHP, and some server work.",
+    "gold": "Run by a non-technical manager and a freelancer who knows WordPress, PHP and some server work; nobody knows the cloud."
+  },
+  "R10": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must retain WordPress and WooCommerce, including all products and plugins.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop."
+  },
+  "R11": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.66,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The budget is about 400 euros a month, with potential increases during peak times.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today)."
+  },
+  "R12": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.69,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The system must be ready by mid-January, with at least two weeks of testing before Valentine's Day.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day."
+  },
+  "R13": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.7,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must maintain limited delivery slots per slot.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R14": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The site must survive peak traffic, which is about twenty times normal traffic, without crashing.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date.",
+    "reviewed": true
+  },
+  "R15": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "Pages must load faster on mobile, especially during peak times.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target."
+  }
+}

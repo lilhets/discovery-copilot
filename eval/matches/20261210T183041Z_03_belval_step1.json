@@ -1,0 +1,65 @@
+{
+  "R1": {
+    "similarity": 0.53,
+    "shared_lines": [
+      "L7"
+    ],
+    "predicted": "Implement a chatbot to answer drivers' recurring questions.",
+    "gold": "Chatbot on drivers' phones answering recurring questions (delivery location, customer opening hours, absent customer procedure).",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R2": {
+    "similarity": 0.29,
+    "shared_lines": [
+      "L27"
+    ],
+    "predicted": "The system must be available 24 hours a day, with a focus on the morning departures from 5 to 8.",
+    "gold": "Must be available during morning departures; no usage at night.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R3": {
+    "similarity": 0.07,
+    "shared_lines": [],
+    "predicted": "The system must ensure zero data loss.",
+    "gold": "No data loss accepted; conflicts with the lowest-cost requirement (R10).",
+    "reviewed": true,
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R4": {
+    "similarity": 0.11,
+    "shared_lines": [],
+    "predicted": "All data must be stored within the company's offices.",
+    "gold": "Data must stay in the company's offices; conflicts with removing the on-premises server (R2).",
+    "reviewed": true,
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R5": {
+    "similarity": 0.14,
+    "shared_lines": [],
+    "predicted": "The solution must be as cheap as possible.",
+    "gold": "As cheap as possible; no budget envelope or figure given.",
+    "reviewed": true,
+    "gold_ids": [
+      "R10"
+    ]
+  },
+  "R6": {
+    "similarity": 0.43,
+    "shared_lines": [
+      "L43"
+    ],
+    "predicted": "The transition to the new system should be completed before the server warranty ends in June.",
+    "gold": "Server warranty ends in June (to be confirmed), a natural deadline for the migration.",
+    "gold_ids": [
+      "R8"
+    ]
+  }
+}

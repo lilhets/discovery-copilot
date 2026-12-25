@@ -1,0 +1,338 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v5",
+  "config": {
+    "prompt_version": "step2_questions.v5",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true,
+    "refine_version": "step2_refine.v2"
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8108,
+    "output_tokens": 2424
+  },
+  "latency_s": 16.75,
+  "calls": 2,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "Influences the architecture and redundancy requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned high availability but did not provide a specific percentage."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the acceptable data loss and recovery time for the customer data stored in the EU? For example, can you lose up to 15 minutes of data, and need to recover within 1 hour?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned backups but did not specify RPO or RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you describe how the ERP in Lyon exposes its data for stock synchronization? Is it through an API, files, or database access?",
+        "missing_info": "Data exposure method of the ERP",
+        "why_it_matters": "Determines the integration approach and technology stack.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exposure",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but needs confirmation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the growth rate of the 2 terabytes of high-resolution product images? For example, how many terabytes are added per season?",
+        "missing_info": "Growth rate of product images",
+        "why_it_matters": "Influences storage sizing and scaling strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per season"
+        },
+        "assumption": "0.5 terabytes per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned growth but did not specify the rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the budget range for the project, considering the current hosting cost of 3,000 euros per month? For example, is the budget between 2,500 and 3,500 euros per month on average?",
+        "missing_info": "Budget range",
+        "why_it_matters": "Influences the choice of cloud services and managed services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros per month"
+        },
+        "assumption": "3,000 euros per month on average",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L36",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a similar budget but did not provide a range."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you provide details on the current server specifications (CPU, memory, storage) for the PHP application and MySQL database?",
+        "missing_info": "Server specifications",
+        "why_it_matters": "Necessary for proper migration planning and resource allocation.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard server configurations",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned dedicated servers but did not specify configurations."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you describe the current network links and bandwidth between your on-premises systems and the hosting provider?",
+        "missing_info": "Network links and bandwidth",
+        "why_it_matters": "Critical for assessing migration feasibility and performance.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L25"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned on-premises ERP but did not specify network details."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the acceptable data loss and recovery time for the customer data stored in the EU? For example, can you lose up to 15 minutes of data, and need to recover within 1 hour?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes of data loss, hours to recover"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned backups but did not specify RPO or RTO."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you specify the target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "Target availability percentage",
+        "why_it_matters": "Influences the architecture and redundancy requirements.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned high availability but did not provide a specific percentage."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you describe how the ERP in Lyon exposes its data for stock synchronization? Is it through an API, files, or database access?",
+        "missing_info": "Data exposure method of the ERP",
+        "why_it_matters": "Determines the integration approach and technology stack.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "API exposure",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but needs confirmation."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on the growth rate of the 2 terabytes of high-resolution product images? For example, how many terabytes are added per season?",
+        "missing_info": "Growth rate of product images",
+        "why_it_matters": "Influences storage sizing and scaling strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "terabytes per season"
+        },
+        "assumption": "0.5 terabytes per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned growth but did not specify the rate."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the budget range for the project, considering the current hosting cost of 3,000 euros per month? For example, is the budget between 2,500 and 3,500 euros per month on average?",
+        "missing_info": "Budget range",
+        "why_it_matters": "Influences the choice of cloud services and managed services.",
+        "answer_format": {
+          "type": "range",
+          "unit": "euros per month"
+        },
+        "assumption": "3,000 euros per month on average",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L36",
+          "L38"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned a similar budget but did not provide a range."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

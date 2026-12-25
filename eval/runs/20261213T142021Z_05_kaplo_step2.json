@@ -1,0 +1,155 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4338,
+    "output_tokens": 930
+  },
+  "latency_s": 6.4,
+  "calls": 1,
+  "repairs": [
+    "Q5: removed unknown requirement ids R34"
+  ],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact data loss you can accept in minutes, and the recovery time objective (RTO) in hours?",
+        "missing_info": "Exact data loss and RTO",
+        "why_it_matters": "This will determine the disaster recovery strategy and the choice of services.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the new customer?",
+        "missing_info": "Expected peak load",
+        "why_it_matters": "This will influence the sizing of the infrastructure.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Peak load of 12,000 users",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on what the security questionnaire requires as proof for backups and a disaster recovery plan?",
+        "missing_info": "Proof requirements for backups and DR plan",
+        "why_it_matters": "This will guide the implementation of the backup and DR strategy.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and DR practices will suffice",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L45"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How does the SMS provider expose its data (API, files, database access, widget) and who owns it?",
+        "missing_info": "Data exposure and ownership of SMS provider",
+        "why_it_matters": "This will influence the integration approach with the SMS provider.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The SMS provider uses a standard API",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current answer does not specify how the SMS provider exposes its data."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the current version of the Node.js application and whether it can run in the cloud?",
+        "missing_info": "Current version and cloud compatibility of Node.js application",
+        "why_it_matters": "This will influence the migration approach.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current version of the Node.js application is compatible with cloud deployment",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current answer does not specify the current version and cloud compatibility of the Node.js application."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

@@ -1,0 +1,123 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": true,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3759,
+    "output_tokens": 666
+  },
+  "latency_s": 5.35,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you provide a detailed list of all SAP interfaces, including those not explicitly mentioned?",
+        "missing_info": "full list of SAP interfaces",
+        "why_it_matters": "To ensure all integrations are accounted for in the migration plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "There are approximately forty interfaces as mentioned.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current list is vague and incomplete."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network?",
+        "missing_info": "current response times",
+        "why_it_matters": "To ensure the migration maintains or improves current performance.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "Response times are within acceptable limits as no specific numbers were provided.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current response times are vague."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the approved budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To align the migration plan with financial constraints.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The budget is sufficient to complete the migration within the given constraints.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The migration budget is still being validated."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the required performance and security.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network will be adapted to connect to the cloud.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The network design details are missing."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

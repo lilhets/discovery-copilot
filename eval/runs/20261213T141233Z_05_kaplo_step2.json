@@ -1,0 +1,324 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4522,
+    "output_tokens": 1694
+  },
+  "latency_s": 9.63,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "answered",
+      "lines": [
+        "L4",
+        "L6"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L8",
+        "L34"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "answered",
+      "lines": [
+        "L38"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L30"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "answered",
+      "lines": [
+        "L32"
+      ]
+    },
+    {
+      "topic": "OPS3",
+      "status": "gap",
+      "lines": []
+    },
+    {
+      "topic": "SEC1",
+      "status": "answered",
+      "lines": [
+        "L14",
+        "L18"
+      ]
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L10",
+        "L14"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L26"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "gap",
+      "lines": [
+        "L14"
+      ]
+    },
+    {
+      "topic": "REL1",
+      "status": "answered",
+      "lines": [
+        "L20",
+        "L22"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "vague",
+      "lines": [
+        "L24"
+      ]
+    },
+    {
+      "topic": "REL3",
+      "status": "gap",
+      "lines": [
+        "L14"
+      ]
+    },
+    {
+      "topic": "REL4",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "status": "vague",
+      "lines": [
+        "L12"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "not_relevant",
+      "lines": []
+    },
+    {
+      "topic": "PERF3",
+      "status": "answered",
+      "lines": [
+        "L10",
+        "L44"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "Stripe",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "Google Calendar",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "Outlook",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "INT1",
+      "item": "SMS provider",
+      "status": "answered",
+      "lines": [
+        "L28"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "status": "answered",
+      "lines": [
+        "L8",
+        "L34"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "answered",
+      "lines": [
+        "L40"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "not_relevant",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss in minutes for technician reports?",
+        "missing_info": "exact data loss in minutes",
+        "why_it_matters": "This will determine the RPO and influence the disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "An RPO of 5 minutes.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of concurrent users with the addition of the new large customer?",
+        "missing_info": "expected peak load",
+        "why_it_matters": "This will affect the scaling and performance requirements of the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "A doubling of the current peak load.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What specific proof does the security questionnaire require for backups and disaster recovery?",
+        "missing_info": "proof requirements for backups and disaster recovery",
+        "why_it_matters": "This will guide the implementation of backup and disaster recovery processes.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and disaster recovery documentation.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "How do you currently monitor the system, and who is alerted in case of issues?",
+        "missing_info": "monitoring and alerting details",
+        "why_it_matters": "This will inform the setup of monitoring and alerting in the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Basic monitoring with manual alerts.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The topic was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What logging and proof of compliance are required to meet legal or contractual obligations?",
+        "missing_info": "logging and proof of compliance requirements",
+        "why_it_matters": "This will determine the logging and compliance strategy for the system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard logging and compliance documentation.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current answer is too vague for design."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

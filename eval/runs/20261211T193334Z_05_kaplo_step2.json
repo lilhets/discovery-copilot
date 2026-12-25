@@ -1,0 +1,108 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4143,
+    "output_tokens": 595
+  },
+  "latency_s": 5.32,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify the exact acceptable data loss (RPO) and recovery time (RTO) for the system, especially considering the importance of technician reports?",
+        "missing_info": "exact RPO and RTO",
+        "why_it_matters": "Determines the disaster recovery strategy and infrastructure needs.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 15 minutes and RTO of 1 hour",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current vague answer ('a few minutes') does not provide enough detail for architectural decisions."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the expected peak load in terms of number of users and transactions per second with the addition of the new large customer?",
+        "missing_info": "peak load details",
+        "why_it_matters": "Necessary for accurate system sizing and performance tuning.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users and transactions per second"
+        },
+        "assumption": "Double the current load (12,000 users)",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current information ('roughly double') is too vague for precise architectural planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you provide more details on what the security questionnaire requires as proof for backups and the disaster recovery plan?",
+        "missing_info": "details on backup and DR proof requirements",
+        "why_it_matters": "Ensures the solution meets all security and compliance obligations.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard backup and DR documentation will suffice",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The lack of specific requirements could lead to non-compliance if not clarified."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}

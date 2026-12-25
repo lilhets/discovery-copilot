@@ -1,0 +1,297 @@
+{
+  "scenario": "14_vasseur",
+  "transcript": "transcripts/scenarios/14_vasseur.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Protection against ransomware: recover quickly instead of weeks without files.",
+      "evidence_quote": "I don't want that here.",
+      "evidence_lines": ["L4", "L35"],
+      "confidence": {
+        "level": "high",
+        "reason": "Main driver, stated explicitly."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Replace the seven-year-old office server: document management (case files), accounting and billing, and email.",
+      "evidence_quote": "It has the document management software, where all the case files are, the accounting and billing software, and the email, we still have our own Exchange server.",
+      "evidence_lines": ["L5"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Scope stated; target not discussed in detail."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "32 staff (12 lawyers, paralegals and assistants), 34 with the interns.",
+      "evidence_quote": "Thirty-two. Twelve lawyers, the rest are paralegals and assistants.",
+      "evidence_lines": ["L7", "L8"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Secure remote access for lawyers from home and from the courts; about 10 people outside on a normal day, half the firm on Fridays.",
+      "evidence_quote": "But Maître, you also want the lawyers to work from home and from the courts.",
+      "evidence_lines": ["L17", "L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Professional secrecy: client data must stay in France; the partner would prefer the office and distrusts American clouds.",
+      "evidence_quote": "So, the data stays in France.",
+      "evidence_lines": ["L16"],
+      "confidence": {
+        "level": "medium",
+        "reason": "France stated; contradicts the wish to keep data in the office and to work remotely."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Keep all case files for the long term (files go back to 2004).",
+      "evidence_quote": "The case files go back to 2004.",
+      "evidence_lines": ["L13"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Retention period not known exactly."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Replace the on-premises Exchange email server.",
+      "evidence_quote": "Yes, honestly, I'd love to get rid of it.",
+      "evidence_lines": ["L24"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "non_functional",
+      "category": "availability",
+      "statement": "No downtime around court filing deadlines; a few hours at other times is annoying.",
+      "evidence_quote": "If we have a filing deadline at the court, it's a disaster",
+      "evidence_lines": ["L27"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Qualitative only."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Acceptable data loss: about an hour for the office manager, nothing at all for the partner.",
+      "evidence_quote": "An hour maybe, if we have to.",
+      "evidence_lines": ["L29", "L30"],
+      "confidence": {
+        "level": "low",
+        "reason": "Two contradictory statements."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "No in-house IT: a non-technical office manager and an external contractor who comes when something breaks.",
+      "evidence_quote": "I'm not technical, I was the office manager and it fell on me.",
+      "evidence_lines": ["L32"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "About 1,500 EUR a month for the contractor today; a server replacement of about 20,000 EUR would be avoided.",
+      "evidence_quote": "Around fifteen hundred euros a month",
+      "evidence_lines": ["L38"],
+      "confidence": {
+        "level": "low",
+        "reason": "Current cost only; no envelope."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Before summer, but not in June.",
+      "evidence_quote": "Before summer, ideally. But not in June",
+      "evidence_lines": ["L40"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Approximate."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Billing is linked to the lawyers' time tracking.",
+      "evidence_quote": "The billing is linked to the time tracking",
+      "evidence_lines": ["L43"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Mentioned briefly."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "Backups on a local disk, frequency unknown and never tested; a copy safe from ransomware is needed.",
+      "evidence_quote": "I'm not sure anyone ever tested it.",
+      "evidence_lines": ["L34"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Current state stated; target not given."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "Name and version of the document management software, and whether it has a cloud version.",
+      "why_it_matters": "Decides whether it moves as is, is replaced by SaaS, or stays behind remote access.",
+      "requirement_ids": ["R2"],
+      "evidence_quote": "I don't know if they have a cloud version.",
+      "blocking": true,
+      "checklist": "INT2"
+    },
+    {
+      "id": "M2",
+      "missing_info": "Data volume (case files since 2004, email).",
+      "why_it_matters": "Sizes storage, backups and migration.",
+      "requirement_ids": ["R6"],
+      "evidence_quote": "I don't know the size, the IT contractor would know.",
+      "blocking": false,
+      "checklist": "PERF3"
+    },
+    {
+      "id": "M3",
+      "missing_info": "Where data may live: France, the office only, or a provider not subject to US law; and how that fits remote work.",
+      "why_it_matters": "Decides the deployment model and the providers allowed.",
+      "requirement_ids": ["R4", "R5"],
+      "evidence_quote": "Yes, yes, both. I want both.",
+      "blocking": true,
+      "checklist": "SEC3"
+    },
+    {
+      "id": "M4",
+      "missing_info": "Realistic RPO and RTO, given the contradiction between an hour and nothing.",
+      "why_it_matters": "Decides the backup and recovery design and its cost.",
+      "requirement_ids": ["R9", "R1"],
+      "evidence_quote": "Nothing. We can't lose anything. Ever.",
+      "blocking": true,
+      "checklist": "REL2"
+    },
+    {
+      "id": "M5",
+      "missing_info": "Legal retention periods for case files.",
+      "why_it_matters": "Sizes long-term storage and archiving.",
+      "requirement_ids": ["R6"],
+      "evidence_quote": "Ten years, twenty years, I don't remember exactly",
+      "blocking": false,
+      "checklist": "SEC3"
+    },
+    {
+      "id": "M6",
+      "missing_info": "Budget envelope for the project and running costs.",
+      "why_it_matters": "Bounds the options.",
+      "requirement_ids": ["R11"],
+      "evidence_quote": "Security has no price. Well. It has a price.",
+      "blocking": false,
+      "checklist": "COST1"
+    },
+    {
+      "id": "M7",
+      "missing_info": "How users will log in (two-factor authentication) and on which devices.",
+      "why_it_matters": "Decides the identity and remote access solution.",
+      "requirement_ids": ["R4"],
+      "evidence_quote": "Just passwords.",
+      "blocking": false,
+      "checklist": "SEC1"
+    },
+    {
+      "id": "M8",
+      "missing_info": "Whether the phone system is in scope.",
+      "why_it_matters": "Changes the project scope.",
+      "requirement_ids": [],
+      "evidence_quote": "Can you do the phones?",
+      "blocking": false,
+      "checklist": "SC2"
+    },
+    {
+      "id": "M9",
+      "missing_info": "How the lawyers' secure court portal with its USB key works from remote locations.",
+      "why_it_matters": "Remote filing must keep working.",
+      "requirement_ids": ["R4"],
+      "evidence_quote": "with a physical key, a USB key",
+      "blocking": false,
+      "checklist": "INT1"
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Typewriters and fax anecdote",
+      "reason": "Background with no effect on the design.",
+      "evidence_quote": "we had typewriters and a fax"
+    },
+    {
+      "item": "Intern anecdote",
+      "reason": "Off-topic.",
+      "evidence_quote": "she found a case from 1987"
+    }
+  ],
+  "planted_issues": [
+    {
+      "id": "C1",
+      "type": "contradiction",
+      "description": "Data in the office vs remote work from home and courts",
+      "evidence_quotes": [
+        "ideally, it stays here, in the office.",
+        "Yes, yes, both. I want both."
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "contradiction",
+      "description": "An hour of data loss vs nothing",
+      "evidence_quotes": [
+        "An hour maybe, if we have to.",
+        "Nothing. We can't lose anything. Ever."
+      ]
+    }
+  ],
+  "expected_risks": [
+    "Ransomware with backups in the same place",
+    "No in-house IT",
+    "Data location constraint contradicts remote work",
+    "Unknown software compatibility"
+  ],
+  "expected_deployment": "needs_clarification",
+  "notes": "Stress test: rambling decision maker, off-topic anecdotes, bad line, call cut short without a summary."
+}

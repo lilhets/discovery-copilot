@@ -1,0 +1,280 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true,
+    "refine": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11372,
+    "output_tokens": 2962
+  },
+  "latency_s": 17.06,
+  "calls": 3,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How does the point-of-sale system expose its data, and what is its version, licence, and cloud compatibility?",
+        "missing_info": "Point-of-sale system data exposure, version, licence, and cloud compatibility",
+        "why_it_matters": "Determines how the platform will integrate with the existing point-of-sale system and whether it can be migrated to the cloud if needed.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The point-of-sale system sends data to a central SQL Server database every night.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "low",
+          "reason": "Point-of-sale system details were not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "months"
+        },
+        "assumption": "Data will be kept for 60 months (5 years).",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How fresh does the e-commerce data need to be for the dashboards?",
+        "missing_info": "Data freshness requirement for e-commerce data",
+        "why_it_matters": "Influences the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within minutes)",
+            "Daily updates"
+          ]
+        },
+        "assumption": "Daily updates are acceptable.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data freshness requirement for e-commerce data was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you describe the network link to the server room where the SQL Server database is located?",
+        "missing_info": "Network link details to the server room",
+        "why_it_matters": "Impacts data transfer speed and reliability, which are critical for timely dashboard updates.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network link is reliable and has sufficient bandwidth.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network link details to the server room were not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not clearly defined in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "How do different types of users (store managers, head office staff, regional managers) log in to the platform?",
+        "missing_info": "Login methods for different user types",
+        "why_it_matters": "Ensures secure and appropriate access to the platform for all users.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Users will log in using their existing credentials.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Login methods for different user types were not specified in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "first_pass": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How long do you plan to keep the sales data in the platform?",
+        "missing_info": "Data retention period",
+        "why_it_matters": "Determines storage requirements and data management strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "months"
+        },
+        "assumption": "Data will be kept for 60 months (5 years).",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data retention period was not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "How fresh does the e-commerce data need to be for the dashboards?",
+        "missing_info": "Data freshness requirement for e-commerce data",
+        "why_it_matters": "Influences the data ingestion strategy and potential need for real-time or near-real-time data processing.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Real-time",
+            "Near-real-time (within minutes)",
+            "Daily updates"
+          ]
+        },
+        "assumption": "Daily updates are acceptable.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data freshness requirement for e-commerce data was not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you describe the network link to the server room where the SQL Server database is located?",
+        "missing_info": "Network link details to the server room",
+        "why_it_matters": "Impacts data transfer speed and reliability, which are critical for timely dashboard updates.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The network link is reliable and has sufficient bandwidth.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network link details to the server room were not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for the sales data?",
+        "missing_info": "RPO and RTO for sales data",
+        "why_it_matters": "Determines the backup and disaster recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "RPO and RTO were not clearly defined in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Who will be responsible for operating the platform on a day-to-day basis?",
+        "missing_info": "Day-to-day operator of the platform",
+        "why_it_matters": "Impacts the level of management and support needed for the platform.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The data team will operate the platform with help from IT.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Day-to-day operator of the platform was not clearly defined in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/09_orsel.txt",
+  "step1_run": "eval/runs/20261211T183315Z_09_orsel_step1.json"
+}

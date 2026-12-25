@@ -1,0 +1,544 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10107,
+    "output_tokens": 4835
+  },
+  "latency_s": 29.23,
+  "calls": 3,
+  "repairs": [
+    "R9: presales-only evidence, added the customer's answer L26",
+    "R17: category 'security' -> 'compliance'",
+    "R13: category 'security' -> 'compliance'",
+    "R9: presales-only evidence, added the customer's answer L26",
+    "R22: category 'security' -> 'compliance'"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Reduce the full build time of the game to less than one hour.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: If a full build take less than one hour I'm happy. Less than one hour. And we want to build many in parallel, because we have the PC version, and later the consoles, so many targets."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Enable parallel builds for multiple platforms.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: If a full build take less than one hour I'm happy. Less than one hour. And we want to build many in parallel, because we have the PC version, and later the consoles, so many targets."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Support builds for PC, PlayStation, and Xbox platforms.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: PC first, Steam. Then PlayStation and Xbox, but that's, the console part is after the launch, maybe one year after. So for now it's PC."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "Planned closed beta in January with up to five thousand players.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Chloé: Yes so the early access on Steam is planned for, uh, end of March. Before that we have a closed beta in January with maybe five thousand players, the publisher invite them. And the full launch is later in the year, we don't have the date fixed."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "Early access launch planned for end of March.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Chloé: Yes so the early access on Steam is planned for, uh, end of March. Before that we have a closed beta in January with maybe five thousand players, the publisher invite them. And the full launch is later in the year, we don't have the date fixed."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "Expected player count at early access launch ranges from five thousand to fifty thousand concurrent players.",
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Range provided, not a fixed number."
+        },
+        "evidence_quote": "Chloé: That's the big question. The publisher marketing says if it goes well, fifty thousand players at the same time on the first weekend. If it goes not well, maybe five thousand. Honestly nobody knows, it's a game, it can explode or not."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "Dedicated servers are required for multiplayer sessions to prevent cheating.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yeah. And the second thing is the servers for the game itself, the multiplayer. We need dedicated servers for the sessions, we don't want peer to peer because of cheating. And we have zero experience with that, we never run servers in production, never."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Players require a ping under sixty to seventy milliseconds for a good co-op gaming experience.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: For a co-op game like ours, under sixty, seventy milliseconds of ping it's good. Above one hundred, it start to feel bad. So we need servers close to the players, not only in Europe."
+      },
+      {
+        "id": "R9",
+        "type": "functional",
+        "category": "feature",
+        "statement": "One game session consists of four players on one server process.",
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Presales: One game session is four players on one server process? / Yanis: Yes, four players, one session. And one session is long, like one hour, two hours. The world is saved at the end and every ten minutes. If the server crash, the players lose what they did since the last save. Ten minutes it's acceptable, more it's, people get angry."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "Game sessions can last up to two hours with world saves every ten minutes.",
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yes, four players, one session. And one session is long, like one hour, two hours. The world is saved at the end and every ten minutes. If the server crash, the players lose what they did since the last save. Ten minutes it's acceptable, more it's, people get angry."
+      },
+      {
+        "id": "R11",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Use Steam for player login.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yes. The login is with Steam, that's sure, the players log with their Steam account, we don't want our own passwords."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Comply with GDPR for European players.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Chloé: They have a, a document with technical requirements, I didn't read everything. There is something about the data of the players, GDPR for the European players, and I think there is something about the uptime during the launch week. I can send it to you."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "High uptime requirement during the launch week, around ninety-nine percent.",
+        "evidence_lines": [
+          "L32",
+          "L34"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Specific percentage not remembered by the customer."
+        },
+        "evidence_quote": "Chloé: They have a, a document with technical requirements, I didn't read everything. There is something about the data of the players, GDPR for the European players, and I think there is something about the uptime during the launch week. I can send it to you. / Chloé: No, I don't remember. Ninety nine something."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The solution must be simple or managed, as the operations team has little experience.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Me. And one engine programmer who knows a bit of Linux, Mathieu. That's it. We are game developers, not, not system admins. So it must be simple. Or managed. I watched some videos about game server hosting, there is like fleets and auto scaling, that's what we need I think, but I don't know the details."
+      },
+      {
+        "id": "R15",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Deploy new versions of the game weekly during the first month post-launch.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: For the single player games, we upload to Steam, that's it. For the multiplayer, we need to deploy the server version too, and the client and server must have the same version, else they can't connect. Every patch. We think we will patch every week the first month."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "Keep using Perforce for version control.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: We keep Perforce, the team knows it, the artists know it, we don't want to change that. Jenkins, I don't care, if there is better, fine."
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Implement protection against DDoS attacks.",
+        "evidence_lines": [
+          "L49"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Cheating. That's the main thing. The servers must be authoritative, the client cannot decide. And DDoS, games are attacked a lot, especially at the launch. A friend's studio had a DDoS the first day, two days offline."
+      },
+      {
+        "id": "R18",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "Budget for build tools is around eight thousand euros a month, including licenses.",
+        "evidence_lines": [
+          "L47"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Budget is approximate and needs confirmation."
+        },
+        "evidence_quote": "Chloé: For the build part, the publisher gave a budget for tools, I think around eight thousand euros a month, but it's for everything, tools, licences, not only infrastructure. For the game servers, it depends on the players, the publisher say they pay a part, but the details are in the contract. I need to check with our CEO."
+      },
+      {
+        "id": "R19",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The game will be initially launched on PC via Steam, with PlayStation and Xbox versions planned for one year after launch.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: PC first, Steam. Then PlayStation and Xbox, but that's, the console part is after the launch, maybe one year after. So for now it's PC."
+      },
+      {
+        "id": "R20",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The game is planned for early access on Steam at the end of March, with a closed beta in January involving around five thousand players.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Chloé: Yes so the early access on Steam is planned for, uh, end of March. Before that we have a closed beta in January with maybe five thousand players, the publisher invite them. And the full launch is later in the year, we don't have the date fixed."
+      },
+      {
+        "id": "R21",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The game is expected to have between five and fifty thousand concurrent players during the first weekend of early access.",
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The exact number is uncertain, but the range is provided."
+        },
+        "evidence_quote": "Chloé: That's the big question. The publisher marketing says if it goes well, fifty thousand players at the same time on the first weekend. If it goes not well, maybe five thousand. Honestly nobody knows, it's a game, it can explode or not."
+      },
+      {
+        "id": "R22",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Players will log in using their Steam accounts.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yes. The login is with Steam, that's sure, the players log with their Steam account, we don't want our own passwords."
+      },
+      {
+        "id": "R23",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The game requires weekly patches for the first month, with matching client and server versions.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: For the single player games, we upload to Steam, that's it. For the multiplayer, we need to deploy the server version too, and the client and server must have the same version, else they can't connect. Every patch. We think we will patch every week the first month."
+      },
+      {
+        "id": "R24",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The game servers must be authoritative to prevent cheating and include DDoS protection.",
+        "evidence_lines": [
+          "L49"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Cheating. That's the main thing. The servers must be authoritative, the client cannot decide. And DDoS, games are attacked a lot, especially at the launch. A friend's studio had a DDoS the first day, two days offline."
+      },
+      {
+        "id": "R25",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for build tools is approximately eight thousand euros per month, with additional costs for game servers to be confirmed.",
+        "evidence_lines": [
+          "L47"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The budget for game servers is yet to be confirmed."
+        },
+        "evidence_quote": "Chloé: For the build part, the publisher gave a budget for tools, I think around eight thousand euros a month, but it's for everything, tools, licences, not only infrastructure. For the game servers, it depends on the players, the publisher say they pay a part, but the details are in the contract. I need to check with our CEO."
+      },
+      {
+        "id": "R26",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support building for multiple targets in parallel.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: If a full build take less than one hour I'm happy. Less than one hour. And we want to build many in parallel, because we have the PC version, and later the consoles, so many targets."
+      },
+      {
+        "id": "R27",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The primary player locations are Europe and North America, with a possible presence in Brazil.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Chloé: Mostly Europe and North America. A bit of Brazil maybe. The publisher wants Europe and North America at launch."
+      },
+      {
+        "id": "R28",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The world is saved every ten minutes during a game session.",
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yes, four players, one session. And one session is long, like one hour, two hours. The world is saved at the end and every ten minutes. If the server crash, the players lose what they did since the last save. Ten minutes it's acceptable, more it's, people get angry."
+      },
+      {
+        "id": "R29",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must include a backend for player accounts, inventory, world saves, and matchmaking.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: We don't know yet! (laughs) For now it's a file on the disk of the server. We need a backend for that, also for the accounts, the inventory of the players, the matchmaking. We were thinking to use a, like a ready service for the backend, we don't want to code everything. But we didn't choose."
+      },
+      {
+        "id": "R30",
+        "type": "functional",
+        "category": "integration",
+        "statement": "Player login must be integrated with Steam.",
+        "evidence_lines": [
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Yes. The login is with Steam, that's sure, the players log with their Steam account, we don't want our own passwords."
+      },
+      {
+        "id": "R31",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support weekly patches for the first month post-launch.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: For the single player games, we upload to Steam, that's it. For the multiplayer, we need to deploy the server version too, and the client and server must have the same version, else they can't connect. Every patch. We think we will patch every week the first month."
+      },
+      {
+        "id": "R32",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The system must ensure that client and server versions match for each patch.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: For the single player games, we upload to Steam, that's it. For the multiplayer, we need to deploy the server version too, and the client and server must have the same version, else they can't connect. Every patch. We think we will patch every week the first month."
+      },
+      {
+        "id": "R33",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The version control system Perforce must be retained.",
+        "evidence_lines": [
+          "L40"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: We keep Perforce, the team knows it, the artists know it, we don't want to change that. Jenkins, I don't care, if there is better, fine."
+      },
+      {
+        "id": "R34",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The Perforce server may need to be moved to the cloud to avoid excessive data transfer over the internet.",
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The need is clear but the decision is conditional and not final."
+        },
+        "evidence_quote": "Yanis: Hmm. Good question. If the builds are in the cloud and Perforce in the office, the build machines will download eight terabyte through our internet, that's not possible. Our internet is, I think, one gigabit fiber. Maybe we move Perforce. But the artists in the office need it fast too. I don't know. What do you think?"
+      },
+      {
+        "id": "R35",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "The system must protect against cheating and DDoS attacks.",
+        "evidence_lines": [
+          "L49"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Yanis: Cheating. That's the main thing. The servers must be authoritative, the client cannot decide. And DDoS, games are attacked a lot, especially at the launch. A friend's studio had a DDoS the first day, two days offline."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/13_harbec.txt"
+}

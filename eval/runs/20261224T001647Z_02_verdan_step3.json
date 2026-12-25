@@ -1,0 +1,146 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 10729,
+    "output_tokens": 1446
+  },
+  "latency_s": 24.4,
+  "calls": 4,
+  "checks": [
+    {
+      "system": "automatic spindle stop",
+      "question": "Does the customer say that this machine, server or site system must keep working when the internet connection is down?",
+      "proven": true,
+      "reason": "the customer clearly states that the automatic spindle stop must work even if the internet connection is down",
+      "latency_s": 1.54
+    },
+    {
+      "system": "technical drawings and machining programs",
+      "question": "Does the customer say that this data must stay on the customer's own premises, so that it is not allowed in a cloud?",
+      "proven": true,
+      "reason": "the customer clearly states a constraint that the data must never leave their sites",
+      "latency_s": 2.34
+    }
+  ],
+  "valid": false,
+  "errors": [
+    "location_rules 1: unknown rule_type data_rule"
+  ],
+  "retry_errors": [
+    "location_rules 1: unknown rule_type data_rule"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the need for the automatic spindle stop to operate without internet connectivity and the requirement for technical drawings and machining programs to remain on-premises, a hybrid deployment model is necessary. The rest of the system, including data storage and processing, will be hosted in the public cloud, with all data remaining in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R5",
+            "R6",
+            "R7",
+            "R9"
+          ],
+          "reason": "The automatic spindle stop must react in under 10 milliseconds and work without internet connectivity, and technical drawings and machining programs must never leave the sites."
+        }
+      ],
+      "on_premises_parts": [
+        "automatic spindle stop",
+        "technical drawings and machining programs"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "All other data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The legal position on sensor data allows it to be stored and processed in the cloud.",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for on-premises components and data residency, but the legal position on sensor data is still to be confirmed."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "automatic spindle stop",
+        "line": "L24",
+        "words": "A plant cannot depend on the internet to protect a machine.",
+        "strength": "must",
+        "reason_type": "works_offline"
+      },
+      {
+        "system": "technical drawings and machining programs",
+        "line": "L32",
+        "words": "must never leave our sites",
+        "strength": "must",
+        "reason_type": "data_rule"
+      },
+      {
+        "system": "SAP ERP",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "MES",
+        "line": "L38",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L32",
+        "rule": "Technical drawings and machining programs must never leave the sites.",
+        "rule_type": "data_rule",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L34",
+        "rule": "All other data must stay in France.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L36",
+        "rule": "Employees must log in using Active Directory, on-premises.",
+        "rule_type": "own_sites",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step2_run": "eval/runs/20261213T143129Z_02_verdan_step2.json"
+}

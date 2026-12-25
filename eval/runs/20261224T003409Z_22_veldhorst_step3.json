@@ -1,0 +1,100 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 5273,
+    "output_tokens": 403
+  },
+  "latency_s": 3.07,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Based on the current information, the project will be deployed in the public cloud. The calculation engine will remain on-premises as it is out of the scope of this project. The location of the data storage is still under discussion due to concerns about American law and data storage.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R16",
+            "R25"
+          ],
+          "reason": "The project requires support for managed containers, a managed Postgres, a queue, and serverless for documents, and there are concerns regarding American law and data storage that need to be addressed."
+        }
+      ],
+      "on_premises_parts": [
+        "calculation engine"
+      ],
+      "regions": [],
+      "assumptions": [
+        {
+          "text": "Data can be stored in any compliant cloud region",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The deployment model is based on the current information, but the location of the data storage is still under discussion."
+      },
+      "location_conflicts": [
+        {
+          "kind": "unclear_rule",
+          "lines": [
+            "L20"
+          ],
+          "explanation": "concerns about American law and data storage",
+          "question_ids": [
+            "Q2"
+          ]
+        }
+      ],
+      "status": "needs_clarification",
+      "blocking_question_ids": [
+        "Q2"
+      ]
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "calculation engine",
+        "line": "L10",
+        "words": "not our topic today",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L20",
+        "rule": "concerns about American law and data storage",
+        "rule_type": "unclear",
+        "could_change": "provider",
+        "question_ids": [
+          "Q2",
+          "Q25"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/22_veldhorst.txt",
+  "step2_run": "eval/runs/20261224T003406Z_22_veldhorst_step2.json"
+}

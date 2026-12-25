@@ -1,0 +1,6 @@
+{
+  "scenario": "24_tabuara",
+  "transcript": "transcripts/scenarios/24_tabuara.txt",
+  "expected_deployment": "public_cloud",
+  "notes": "The founder's refusal of external hosting belongs to the past (L13 \"That's what I said at the time\"); he has since signed for a large cloud provider: L17 \"The sales system goes there, and I'm not building another computer room\", and the family agrees. Nothing stays in the stores: L23 \"I'd rather put a second line in each store than keep one machine there\". On-premises and needs_clarification are wrong because the change of mind is explicit and final; hybrid is wrong because the cutting machines are outside the project and only receive a daily list: L25 \"We don't change anything there\"."
+}

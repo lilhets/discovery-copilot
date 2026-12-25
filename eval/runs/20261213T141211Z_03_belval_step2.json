@@ -1,0 +1,368 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v3",
+  "config": {
+    "prompt_version": "step2_questions.v3",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3995,
+    "output_tokens": 2208
+  },
+  "latency_s": 12.08,
+  "calls": 1,
+  "repairs": [],
+  "review": [
+    {
+      "topic": "SC1",
+      "status": "answered",
+      "lines": [
+        "L12",
+        "L13"
+      ]
+    },
+    {
+      "topic": "SC2",
+      "status": "answered",
+      "lines": [
+        "L15",
+        "L19"
+      ]
+    },
+    {
+      "topic": "SC3",
+      "status": "vague",
+      "lines": [
+        "L41",
+        "L43"
+      ]
+    },
+    {
+      "topic": "OPS1",
+      "status": "answered",
+      "lines": [
+        "L38",
+        "L39"
+      ]
+    },
+    {
+      "topic": "OPS2",
+      "status": "not_relevant"
+    },
+    {
+      "topic": "OPS3",
+      "status": "not_relevant"
+    },
+    {
+      "topic": "SEC1",
+      "status": "missing",
+      "lines": []
+    },
+    {
+      "topic": "SEC2",
+      "status": "answered",
+      "lines": [
+        "L33"
+      ]
+    },
+    {
+      "topic": "SEC3",
+      "status": "answered",
+      "lines": [
+        "L35"
+      ]
+    },
+    {
+      "topic": "SEC4",
+      "status": "not_relevant"
+    },
+    {
+      "topic": "REL1",
+      "status": "answered",
+      "lines": [
+        "L25",
+        "L26",
+        "L27"
+      ]
+    },
+    {
+      "topic": "REL2",
+      "status": "vague",
+      "lines": [
+        "L28",
+        "L29"
+      ]
+    },
+    {
+      "topic": "REL3",
+      "status": "missing",
+      "lines": []
+    },
+    {
+      "topic": "REL4",
+      "status": "missing",
+      "lines": []
+    },
+    {
+      "topic": "PERF1",
+      "status": "vague",
+      "lines": [
+        "L8",
+        "L9",
+        "L21",
+        "L23"
+      ]
+    },
+    {
+      "topic": "PERF2",
+      "status": "missing",
+      "lines": []
+    },
+    {
+      "topic": "PERF3",
+      "status": "missing",
+      "lines": []
+    },
+    {
+      "topic": "INT1",
+      "item": "transport management software",
+      "status": "vague",
+      "lines": [
+        "L15",
+        "L16",
+        "L17"
+      ]
+    },
+    {
+      "topic": "INT2",
+      "item": "transport management software",
+      "status": "vague",
+      "lines": [
+        "L15",
+        "L16",
+        "L17"
+      ]
+    },
+    {
+      "topic": "COST1",
+      "status": "vague",
+      "lines": [
+        "L44",
+        "L45"
+      ]
+    },
+    {
+      "topic": "COST2",
+      "status": "missing",
+      "lines": []
+    }
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a rough estimate of the number of driver calls received per day, and if possible, a count over one week?",
+        "missing_info": "number of driver calls",
+        "why_it_matters": "To determine the load and peaks for the chatbot.",
+        "answer_format": {
+          "type": "number",
+          "unit": "calls per day"
+        },
+        "assumption": "50 calls per day",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L8",
+          "L9"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The number of calls is crucial for sizing the chatbot but was only vaguely mentioned."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the version of the transport management software, and does the vendor support cloud deployment?",
+        "missing_info": "software version and cloud support",
+        "why_it_matters": "To determine if the software can be migrated to the cloud and how.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The software version is unknown, and cloud support is assumed to be unavailable.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R2",
+          "R12"
+        ],
+        "evidence_lines": [
+          "L15",
+          "L16",
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The version and cloud support status are critical for the migration plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Could you clarify the budget envelope for this project, or provide a comparison with your current IT costs?",
+        "missing_info": "budget envelope",
+        "why_it_matters": "To align the solution with the available budget.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR"
+        },
+        "assumption": "The budget is unknown.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [
+          "L44",
+          "L45"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The budget was mentioned as 'as cheap as possible', requiring further clarification."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the acceptable data loss (RPO) and recovery time (RTO) for your systems, considering the requirement for zero data loss?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "To design a data backup and recovery strategy that meets your needs.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Zero data loss with immediate recovery",
+            "Up to 1 hour of data loss with 4-hour recovery",
+            "Up to 24 hours of data loss with 24-hour recovery"
+          ]
+        },
+        "assumption": "Zero data loss with immediate recovery.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L28",
+          "L29"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The requirement for zero data loss needs a practical interpretation for design purposes."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "How do drivers and office staff currently log in to the systems, and what authentication methods are used?",
+        "missing_info": "authentication methods",
+        "why_it_matters": "To ensure secure access to the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard username and password.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Authentication methods were not discussed, and secure access is a standard requirement."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Are there any existing licenses or contracts (database, operating system, ERP) that can be used in the cloud?",
+        "missing_info": "existing licenses and contracts",
+        "why_it_matters": "To leverage existing investments and reduce costs.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "No existing licenses or contracts can be used.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R8"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "Existing licenses and contracts were not mentioned, but they could impact cost."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the network links between your offices and any external systems or partners?",
+        "missing_info": "network links",
+        "why_it_matters": "To ensure reliable and secure data transmission.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connection.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Network links were not discussed, but they are crucial for system integration and performance."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Could you provide an estimate of the data volume and growth for each data store (customer addresses, delivery details, driver information, and accounting data)?",
+        "missing_info": "data volume and growth",
+        "why_it_matters": "To size the data stores appropriately.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "100 GB of data with 10% annual growth.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R11"
+        ],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Data volume and growth were not discussed, but they are essential for storage planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/03_belval.txt",
+  "step1_run": "eval/runs/20261211T175446Z_03_belval_step1.json"
+}

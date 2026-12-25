@@ -1,0 +1,103 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.22,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The site must handle up to 20 times the normal traffic on peak days.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date."
+  },
+  "R2": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.16,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The site must load product pages faster than four or five seconds on peak days.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.17,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The site must continue to use the local courier company's API for delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back."
+  },
+  "R4": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.14,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The site must continue to use the payment provider's hosted page for payments.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop."
+  },
+  "R5": {
+    "gold_ids": [
+      "R8",
+      "R7"
+    ],
+    "similarity": 0.12,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Customer data, including personal messages, must be stored in France or Europe.",
+    "gold": "Data stored in France, or at least in Europe.",
+    "reviewed": true
+  },
+  "R6": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.2,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The solution must be able to handle up to 400 euros a month in costs, with potential increases during peak times.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today)."
+  },
+  "R7": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.19,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The solution must be ready for implementation by mid-January, with at least two weeks of testing before Valentine's Day.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day."
+  },
+  "R8": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.21,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The site must maintain the current functionality of booking limited delivery slots.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R9": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.18,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The site must continue to use WordPress and WooCommerce.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop."
+  }
+}

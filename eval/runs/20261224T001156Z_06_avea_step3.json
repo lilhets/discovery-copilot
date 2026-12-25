@@ -1,0 +1,90 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9291,
+    "output_tokens": 742
+  },
+  "latency_s": 9.71,
+  "calls": 3,
+  "checks": [
+    {
+      "system": "PACS",
+      "question": "Does the customer say that this machine, server or site system must keep working when the internet connection is down?",
+      "proven": false,
+      "reason": "the customer only describes the current situation, without mentioning any requirement for the system to work without internet connection",
+      "latency_s": 3.28
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong",
+    "on_site_systems: L6 does not prove works_offline for PACS. If another customer line proves it, cite that line. Otherwise use a reason that does not force it to stay"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the requirement for HDS certification and data location in France, a public cloud deployment model is recommended. The PACS will be accessed via API, and the portal components will be hosted in a public cloud that meets the HDS certification and data location requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "The hosting must be HDS certified and located in France."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France"
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for HDS certification and data location in France."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PACS",
+        "line": "L6",
+        "words": "stored in a PACS, an imaging server, on site in each clinic",
+        "strength": "none",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "Hosting must be HDS certified and in France",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

@@ -1,0 +1,103 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4195,
+    "output_tokens": 493
+  },
+  "latency_s": 3.79,
+  "calls": 1,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "The solution will be deployed in the public cloud, with customer data stored in an AWS Region within France or Europe to meet compliance requirements. The existing WordPress and WooCommerce setup will be migrated to a more robust hosting solution to handle peak traffic and improve mobile page load times.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R6",
+            "R8",
+            "R10",
+            "R11",
+            "R12"
+          ],
+          "reason": "The need to handle peak traffic, store customer data in a specific region, maintain existing systems, and meet budget and timeline constraints."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Customer data must be stored in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "A target of 2 seconds for page load on mobile devices.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "10,000 products and a 500 GB media library.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "50 orders per delivery slot at peak.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements and customer preferences for data location and system capabilities."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "WordPress with WooCommerce",
+        "line": "L28",
+        "words": "The team knows how to use the back office, and all our products and plugins are in it. We don't want to rebuild the shop.",
+        "strength": "must",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L16",
+        "rule": "Data must be stored in France or at least in Europe.",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/08_marin.txt",
+  "step2_run": "eval/runs/20261213T143305Z_08_marin_step2.json"
+}

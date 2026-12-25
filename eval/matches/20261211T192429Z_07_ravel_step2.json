@@ -1,0 +1,49 @@
+{
+  "Q1": {
+    "gold_ids": [
+      "M1"
+    ],
+    "label": "matched",
+    "similarity": 0.16,
+    "shared_lines": [
+      "L19"
+    ],
+    "reviewed": true
+  },
+  "Q2": {
+    "gold_ids": [
+      "M2"
+    ],
+    "label": "matched",
+    "similarity": 0.4,
+    "shared_lines": [
+      "L17"
+    ],
+    "reviewed": true
+  },
+  "Q3": {
+    "gold_ids": [
+      "M3"
+    ],
+    "label": "matched",
+    "similarity": 0.22,
+    "shared_lines": [],
+    "reviewed": true
+  },
+  "Q4": {
+    "gold_ids": [
+      "M4"
+    ],
+    "label": "matched",
+    "similarity": 0.27,
+    "shared_lines": [],
+    "reviewed": true
+  },
+  "Q5": {
+    "gold_ids": [],
+    "label": "extra_useful",
+    "similarity": 0.06,
+    "shared_lines": [],
+    "reviewed": true
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 22537,
+    "output_tokens": 5198
+  },
+  "latency_s": 32.65,
+  "calls": 5,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "How many orders can you afford to lose in case of a failure, and what is your acceptable recovery time objective (RTO)?",
+        "missing_info": "Acceptable data loss and RTO",
+        "why_it_matters": "This will determine the backup and recovery strategy, including whether a multi-region setup is needed.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "Losing up to one hour of orders is acceptable, RTO of 4 hours",
+            "Losing up to 15 minutes of orders is acceptable, RTO of 2 hours",
+            "No data loss is acceptable, RTO of 1 hour"
+          ]
+        },
+        "assumption": "Assuming an RPO of 1 hour and an RTO of 4 hours.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript shows that the customer is concerned about data loss but did not provide specific numbers."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the approved budget for this project, and how does it compare to your current hosting costs?",
+        "missing_info": "Budget amount",
+        "why_it_matters": "This will influence the choice of cloud services and the overall architecture.",
+        "answer_format": {
+          "type": "number",
+          "unit": "EUR per month"
+        },
+        "assumption": "Assuming a budget of 5,000 EUR per month, similar to current costs.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the budget is still being worked on and needs to be provided."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "For data resilience, what would be an acceptable amount of data loss (RPO) and recovery time (RTO) for orders and customer accounts?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "This will determine the backup and recovery strategy, influencing the architecture design.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The RPO and RTO are critical for designing a resilient and available system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any specific security or compliance requirements for storing customer data in Europe?",
+        "missing_info": "Security and compliance requirements",
+        "why_it_matters": "This will affect the choice of cloud regions and the implementation of security measures.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Assuming standard GDPR compliance is required.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "The topic of compliance was mentioned but not detailed in the transcript."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the current size of your MySQL database and the total size of the product photos stored on your servers?",
+        "missing_info": "Database and photo size",
+        "why_it_matters": "This information is crucial for sizing the storage and determining the migration strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Assuming a database size of 10 GB and product photos totaling 5 GB.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The transcript indicates that the database size is unknown and needs to be checked."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the expected traffic volume from Belgium and Switzerland after the launch?",
+        "missing_info": "Traffic volume in new countries",
+        "why_it_matters": "This is necessary for scaling the platform to handle the increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Assuming an additional 2,000 visitors per day from the new countries.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The transcript mentions the launch in new countries but does not provide traffic estimates."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you provide a budget range for the project, and what is the current cost of hosting the site?",
+        "missing_info": "Budget range, current hosting cost",
+        "why_it_matters": "This will help in proposing a cost-effective solution within the customer's budget.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR per month"
+        },
+        "assumption": "Budget range is 5,000 to 10,000 EUR per month",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R12"
+        ],
+        "evidence_lines": [
+          "L50",
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned they are still working on the budget."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "To ensure we meet your performance goals, could you provide an estimate of the current database size and the expected growth rate, especially considering the upcoming launch in Belgium and Switzerland?",
+        "missing_info": "Database size and growth rate",
+        "why_it_matters": "This information is crucial for proper sizing and ensuring the platform can handle increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "GB"
+        },
+        "assumption": "Current database size is 10 GB, with an expected growth rate of 20% per year.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L23",
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current database size and growth rate are essential for accurate sizing and performance planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q9",
+        "question": "Can you share the expected traffic volumes for Belgium and Switzerland, including any anticipated peaks?",
+        "missing_info": "Traffic volumes for new markets",
+        "why_it_matters": "This data is necessary for scaling the platform to handle new market demands.",
+        "answer_format": {
+          "type": "number",
+          "unit": "visitors"
+        },
+        "assumption": "Expected traffic in Belgium and Switzerland will be similar to current French traffic.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R17"
+        ],
+        "evidence_lines": [
+          "L6",
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Understanding the traffic volumes for new markets is important for accurate scaling."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt",
+  "step1_run": "eval/runs/20261211T175507Z_04_lumen_step1.json"
+}

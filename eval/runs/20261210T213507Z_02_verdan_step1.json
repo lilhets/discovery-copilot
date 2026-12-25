@@ -1,0 +1,244 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v4",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2542,
+    "output_tokens": 1466
+  },
+  "latency_s": 11.56,
+  "valid": false,
+  "errors": [
+    "R2: cites only presales lines (L9), no customer line",
+    "R3: cites only presales lines (L9), no customer line",
+    "R16: cites only presales lines (L41), no customer line"
+  ],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must collect sensor data from CNC machines.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must analyze sensor data to predict machine failures.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must alert maintenance teams when a machine failure is predicted.",
+        "evidence_lines": [
+          "L9"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R4",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must provide a dashboard per plant and one for the whole group.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R5",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must automatically stop the spindle on some machines if vibration goes above a threshold.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The automatic safety stop must react in under 10 milliseconds.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The automatic safety stop must work even if the internet connection is down.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must keep at least two years of sensor data history.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Technical drawings and machining programs for defense customers must never leave the sites.",
+        "evidence_lines": [
+          "L32"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "All data must stay in France.",
+        "evidence_lines": [
+          "L34"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system will have about 50 internal users.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must support around 400 machines across three plants.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "A pilot on 20 machines in the Bourges plant within six months.",
+        "evidence_lines": [
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Nathalie."
+        }
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must integrate with the SAP ERP and the MES.",
+        "evidence_lines": [
+          "L38"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must use Active Directory for logins.",
+        "evidence_lines": [
+          "L36"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Sophie."
+        }
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must be operated by Julien's team of five people.",
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      },
+      {
+        "id": "R17",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The solution should be managed, not built and operated by the customer.",
+        "evidence_lines": [
+          "L44"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julien."
+        }
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt"
+}

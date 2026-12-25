@@ -1,0 +1,536 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v1",
+  "config": {
+    "plan_version": "step4_plan.v1",
+    "prompt_version": "step4_architecture.v1",
+    "passages": 3,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 21548,
+    "output_tokens": 6081
+  },
+  "latency_s": 43.46,
+  "calls": 3,
+  "valid": true,
+  "errors": [],
+  "plan_retry_errors": [],
+  "retry_errors": [
+    "C1: the quote must be at least 6 words copied exactly from D19"
+  ],
+  "plan": {
+    "components": [
+      {
+        "name": "Scheduling and Dispatching",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "query": "AWS AppSync scheduling and dispatching"
+      },
+      {
+        "name": "User Management and SSO",
+        "service": "AWS IAM Identity Center",
+        "location": "aws",
+        "requirement_ids": [
+          "R7"
+        ],
+        "query": "AWS IAM Identity Center single sign-on Microsoft Entra ID"
+      },
+      {
+        "name": "Database",
+        "service": "Amazon Aurora",
+        "location": "aws",
+        "requirement_ids": [
+          "R6",
+          "R9",
+          "R10",
+          "R15"
+        ],
+        "query": "Amazon Aurora database isolation EU region"
+      },
+      {
+        "name": "Report Generation",
+        "service": "AWS Lambda",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "AWS Lambda report generation"
+      },
+      {
+        "name": "Photo Data Storage",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R16"
+        ],
+        "query": "Amazon S3 photo data storage"
+      },
+      {
+        "name": "Integration with Third-Party Services",
+        "service": "Amazon API Gateway",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "Amazon API Gateway third-party service integration"
+      },
+      {
+        "name": "Automated Deployments",
+        "service": "AWS CodePipeline",
+        "location": "aws",
+        "requirement_ids": [
+          "R12",
+          "R17"
+        ],
+        "query": "AWS CodePipeline automated deployments"
+      },
+      {
+        "name": "Monitoring and Alerts",
+        "service": "Amazon CloudWatch",
+        "location": "aws",
+        "requirement_ids": [
+          "R8",
+          "R9"
+        ],
+        "query": "Amazon CloudWatch monitoring and alerts"
+      },
+      {
+        "name": "Content Delivery",
+        "service": "Amazon CloudFront",
+        "location": "aws",
+        "requirement_ids": [
+          "R4",
+          "R5"
+        ],
+        "query": "Amazon CloudFront content delivery"
+      },
+      {
+        "name": "Budget Management",
+        "service": "AWS Budgets",
+        "location": "aws",
+        "requirement_ids": [
+          "R14",
+          "R18"
+        ],
+        "query": "AWS Budgets budget management"
+      },
+      {
+        "name": "Data Backup",
+        "service": "AWS Backup",
+        "location": "aws",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "AWS Backup data backup"
+      },
+      {
+        "name": "DDoS Protection",
+        "service": "AWS Shield",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "AWS Shield DDoS protection"
+      }
+    ]
+  },
+  "passage_ids": [
+    "D17",
+    "D19",
+    "D21",
+    "D394",
+    "D392",
+    "D391",
+    "D43",
+    "D50",
+    "D46",
+    "D455",
+    "D453",
+    "D454",
+    "D617",
+    "D616",
+    "D592",
+    "D1",
+    "D5",
+    "D8",
+    "D152",
+    "D153",
+    "D141",
+    "D138",
+    "D140",
+    "D115",
+    "D112",
+    "D113",
+    "D96",
+    "D98",
+    "D92",
+    "D74",
+    "D65",
+    "D58",
+    "D707",
+    "D703",
+    "D704"
+  ],
+  "output": {
+    "architecture": {
+      "components": [
+        {
+          "id": "C1",
+          "name": "Scheduling and Dispatching",
+          "service": "AWS AppSync",
+          "location": "aws",
+          "purpose": "Provides scheduling for companies that send technicians on site and allows dispatchers to plan the day and technicians to receive their jobs on their phones.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "citations": [
+            {
+              "passage_id": "D19",
+              "quote": "We recommend that first-time AWS AppSync users begin by reading the following sections:",
+              "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "The choice of AWS AppSync is based on the assumption that it can handle the scheduling and dispatching requirements, but this has not been explicitly confirmed."
+          }
+        },
+        {
+          "id": "C2",
+          "name": "User Management and SSO",
+          "service": "AWS IAM Identity Center",
+          "location": "aws",
+          "purpose": "Supports single sign-on with customers' identity providers, specifically Microsoft Entra ID for enterprise customers.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "citations": [
+            {
+              "passage_id": "D391",
+              "quote": "By providing one point of federation, IAM Identity Center reduces the administrative effort required to use multiple AWS managed applications and AWS accounts.",
+              "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "The choice of AWS IAM Identity Center is based on the assumption that it can integrate with Microsoft Entra ID, but this has not been explicitly confirmed."
+          }
+        },
+        {
+          "id": "C3",
+          "name": "Database",
+          "service": "Amazon Aurora",
+          "location": "aws",
+          "purpose": "Isolates each large customer's data in a dedicated database upon request and ensures data loss is minimized to a few minutes to prevent the loss of technician reports.",
+          "requirement_ids": [
+            "R6",
+            "R9",
+            "R10",
+            "R15"
+          ],
+          "citations": [
+            {
+              "passage_id": "D46",
+              "quote": "To recover your Aurora Global Database after an outage in the primary Region, use the failover mechanism.",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "The choice of Amazon Aurora is based on the assumption that it can meet the RPO and RTO requirements, but this has not been explicitly confirmed."
+          }
+        },
+        {
+          "id": "C4",
+          "name": "Report Generation",
+          "service": "AWS Lambda",
+          "location": "aws",
+          "purpose": "Generates a report at the end of a technician's job that can be sent to the customer.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citations": [
+            {
+              "passage_id": "D453",
+              "quote": "With Lambda, you can run code without provisioning or managing servers.",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Lambda is a suitable choice for generating reports as it can run code in response to events without managing servers."
+          }
+        },
+        {
+          "id": "C5",
+          "name": "Photo Data Storage",
+          "service": "Amazon S3",
+          "location": "aws",
+          "purpose": "Handles a growing volume of photo data, currently around 800 gigabytes and increasing by about 50 gigabytes per month.",
+          "requirement_ids": [
+            "R16"
+          ],
+          "citations": [
+            {
+              "passage_id": "D592",
+              "quote": "Amazon Simple Storage Service (Amazon S3) is an object storage service that offers industry-leading scalability, data availability, security, and performance.",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon S3 is a suitable choice for storing and managing large volumes of photo data."
+          }
+        },
+        {
+          "id": "C6",
+          "name": "Integration with Third-Party Services",
+          "service": "Amazon API Gateway",
+          "location": "aws",
+          "purpose": "Integrates with Stripe for billing, Google Calendar and Outlook for job synchronization, and an SMS provider for notifications to end customers.",
+          "requirement_ids": [
+            "R11"
+          ],
+          "citations": [
+            {
+              "passage_id": "D1",
+              "quote": "Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs at any scale.",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "The choice of Amazon API Gateway is based on the assumption that it can handle API-based integrations, but this has not been explicitly confirmed."
+          }
+        },
+        {
+          "id": "C7",
+          "name": "Automated Deployments",
+          "service": "AWS CodePipeline",
+          "location": "aws",
+          "purpose": "Enables automated deployments and frees up developers for product development.",
+          "requirement_ids": [
+            "R12",
+            "R17"
+          ],
+          "citations": [
+            {
+              "passage_id": "D152",
+              "quote": "AWS CodePipeline is a continuous delivery service you can use to model, visualize, and automate the steps required to release your software.",
+              "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS CodePipeline is a suitable choice for enabling automated deployments."
+          }
+        },
+        {
+          "id": "C8",
+          "name": "Monitoring and Alerts",
+          "service": "Amazon CloudWatch",
+          "location": "aws",
+          "purpose": "Guarantees 99.9% availability over the month, all the time, with penalties for failure to meet this SLA.",
+          "requirement_ids": [
+            "R8",
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D140",
+              "quote": "You can set up alarms that continuously monitor CloudWatch metrics against user-defined thresholds.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon CloudWatch is a suitable choice for monitoring and alerting to ensure high availability."
+          }
+        },
+        {
+          "id": "C9",
+          "name": "Content Delivery",
+          "service": "Amazon CloudFront",
+          "location": "aws",
+          "purpose": "Handles approximately 6,000 daily users, with peaks between 7 and 9 in the morning, and can handle a doubling of the current user load with the addition of a new large customer.",
+          "requirement_ids": [
+            "R4",
+            "R5"
+          ],
+          "citations": [
+            {
+              "passage_id": "D112",
+              "quote": "Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content.",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "Amazon CloudFront is a suitable choice for content delivery to handle high user loads."
+          }
+        },
+        {
+          "id": "C10",
+          "name": "Budget Management",
+          "service": "AWS Budgets",
+          "location": "aws",
+          "purpose": "Ensures the infrastructure budget does not exceed 4,000 euros per month for the current year.",
+          "requirement_ids": [
+            "R14",
+            "R18"
+          ],
+          "citations": [
+            {
+              "passage_id": "D92",
+              "quote": "You can use AWS Budgets to track and take action on your AWS costs and usage.",
+              "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Budgets is a suitable choice for managing and tracking infrastructure costs."
+          }
+        },
+        {
+          "id": "C11",
+          "name": "Data Backup",
+          "service": "AWS Backup",
+          "location": "aws",
+          "purpose": "Ensures data loss is minimized to a few minutes to prevent the loss of technician reports.",
+          "requirement_ids": [
+            "R9"
+          ],
+          "citations": [
+            {
+              "passage_id": "D58",
+              "quote": "AWS Backup provides a centralized backup console, a set of backup APIs, and the AWS Command Line Interface (AWS CLI) to manage backups across the AWS services that your applications use.",
+              "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+            }
+          ],
+          "confidence": {
+            "level": "medium",
+            "reason": "The choice of AWS Backup is based on the assumption that it can meet the RPO and RTO requirements, but this has not been explicitly confirmed."
+          }
+        },
+        {
+          "id": "C12",
+          "name": "DDoS Protection",
+          "service": "AWS Shield",
+          "location": "aws",
+          "purpose": "Provides protection against Distributed Denial of Service (DDoS) attacks to ensure high availability.",
+          "requirement_ids": [
+            "R8"
+          ],
+          "citations": [
+            {
+              "passage_id": "D703",
+              "quote": "AWS is committed to providing you with the tools, best practices, and services to help ensure high availability, security, and resiliency in your defense against bad actors on the internet.",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+            }
+          ],
+          "confidence": {
+            "level": "high",
+            "reason": "AWS Shield is a suitable choice for providing DDoS protection to ensure high availability."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": "C1",
+          "to": "C3",
+          "label": "data_flow"
+        },
+        {
+          "from": "C2",
+          "to": "C3",
+          "label": "user_access"
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "label": "data_source"
+        },
+        {
+          "from": "C4",
+          "to": "C6",
+          "label": "report_delivery"
+        },
+        {
+          "from": "C5",
+          "to": "C6",
+          "label": "data_integration"
+        },
+        {
+          "from": "C6",
+          "to": "C7",
+          "label": "api_deployment"
+        },
+        {
+          "from": "C7",
+          "to": "C8",
+          "label": "monitoring_setup"
+        },
+        {
+          "from": "C8",
+          "to": "C9",
+          "label": "alert_delivery"
+        },
+        {
+          "from": "C9",
+          "to": "C10",
+          "label": "cost_management"
+        },
+        {
+          "from": "C10",
+          "to": "C11",
+          "label": "budget_tracking"
+        },
+        {
+          "from": "C11",
+          "to": "C12",
+          "label": "ddos_protection"
+        }
+      ],
+      "not_covered": [
+        {
+          "requirement_id": "R13",
+          "reason": "The timeline requirement to migrate and meet the new customer's security requirements by mid-February is not explicitly covered by any component."
+        }
+      ],
+      "options": [
+        {
+          "question_ids": [
+            "Q1"
+          ],
+          "if_answer": "Different RPO and RTO",
+          "change": "Adjust the configuration of Amazon Aurora and AWS Backup to meet the new RPO and RTO requirements."
+        },
+        {
+          "question_ids": [
+            "Q2"
+          ],
+          "if_answer": "Different peak load",
+          "change": "Adjust the capacity planning for Amazon Aurora and Amazon CloudFront to handle the new peak load."
+        },
+        {
+          "question_ids": [
+            "Q5"
+          ],
+          "if_answer": "On-site photo storage",
+          "change": "Remove Amazon S3 and add an on-site storage solution for photo data."
+        }
+      ],
+      "diagram": "flowchart LR\n  subgraph aws[\"AWS\"]\n    C1[\"Scheduling and Dispatching<br/>AWS AppSync\"]\n    C2[\"User Management and SSO<br/>AWS IAM Identity Center\"]\n    C3[\"Database<br/>Amazon Aurora\"]\n    C4[\"Report Generation<br/>AWS Lambda\"]\n    C5[\"Photo Data Storage<br/>Amazon S3\"]\n    C6[\"Integration with Third-Party Services<br/>Amazon API Gateway\"]\n    C7[\"Automated Deployments<br/>AWS CodePipeline\"]\n    C8[\"Monitoring and Alerts<br/>Amazon CloudWatch\"]\n    C9[\"Content Delivery<br/>Amazon CloudFront\"]\n    C10[\"Budget Management<br/>AWS Budgets\"]\n    C11[\"Data Backup<br/>AWS Backup\"]\n    C12[\"DDoS Protection<br/>AWS Shield\"]\n  end\n  C1 -->|\"data_flow\"| C3\n  C2 -->|\"user_access\"| C3\n  C3 -->|\"data_source\"| C4\n  C4 -->|\"report_delivery\"| C6\n  C5 -->|\"data_integration\"| C6\n  C6 -->|\"api_deployment\"| C7\n  C7 -->|\"monitoring_setup\"| C8\n  C8 -->|\"alert_delivery\"| C9\n  C9 -->|\"cost_management\"| C10\n  C10 -->|\"budget_tracking\"| C11\n  C11 -->|\"ddos_protection\"| C12"
+    }
+  },
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step3_run": "eval/runs/20261224T003739Z_05_kaplo_step3.json"
+}

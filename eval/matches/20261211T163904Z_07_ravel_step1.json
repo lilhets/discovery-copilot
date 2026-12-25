@@ -1,0 +1,124 @@
+{
+  "R1": {
+    "similarity": 0.3,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "Migrate SAP ECC 6.0 and its Oracle database to the cloud with minimal changes.",
+    "gold": "Move SAP ECC 6.0 as it is (same version, Oracle database if possible); S/4HANA conversion is a separate later program.",
+    "gold_ids": [
+      "R1"
+    ]
+  },
+  "R2": {
+    "similarity": 0.57,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "SAP must have no more than one hour of downtime during month-end closing.",
+    "gold": "At most one hour of SAP downtime during month-end closing (first three working days of each month).",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R3": {
+    "similarity": 0.55,
+    "shared_lines": [
+      "L13"
+    ],
+    "predicted": "SAP must have at most 15 minutes of data loss and restart within 4 hours in case of disaster.",
+    "gold": "Disaster recovery at least as good as today: at most 15 minutes of data loss and SAP restarted within 4 hours.",
+    "gold_ids": [
+      "R5"
+    ]
+  },
+  "R4": {
+    "similarity": 0.41,
+    "shared_lines": [
+      "L19"
+    ],
+    "predicted": "SAP must integrate with around forty systems, including warehouse management, EDI, banks, and payroll provider.",
+    "gold": "Keep SAP's interfaces working: warehouse management, EDI with customers, banks, payroll provider (about forty).",
+    "gold_ids": [
+      "R7"
+    ]
+  },
+  "R5": {
+    "similarity": 0.44,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "Maintain two Active Directory domains as they are after migration.",
+    "gold": "Keep the two Active Directory domains as they are; merging them is a separate project.",
+    "gold_ids": [
+      "R8"
+    ]
+  },
+  "R6": {
+    "similarity": 0.37,
+    "shared_lines": [
+      "L21"
+    ],
+    "predicted": "Migrate approximately 30 terabytes of file shares from the current Windows servers.",
+    "gold": "About 30 TB of file shares used daily by the plants.",
+    "reviewed": true,
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R7": {
+    "similarity": 0.84,
+    "shared_lines": [
+      "L25"
+    ],
+    "predicted": "Reuse existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server.",
+    "gold": "Reuse existing Windows Server and SQL Server licences (Enterprise Agreements with Software Assurance).",
+    "gold_ids": [
+      "R11"
+    ]
+  },
+  "R8": {
+    "similarity": 0.31,
+    "shared_lines": [
+      "L31"
+    ],
+    "predicted": "All data must be stored within the European Union.",
+    "gold": "Data must stay in the European Union (audited by defence-sector customers).",
+    "gold_ids": [
+      "R13"
+    ]
+  },
+  "R9": {
+    "similarity": 0.68,
+    "shared_lines": [
+      "L33"
+    ],
+    "predicted": "Implement encryption of data at rest, multi-factor authentication for administrator access, and provide audit logs.",
+    "gold": "Encryption at rest, MFA for administrators, and audit logs that can be given to an auditor.",
+    "gold_ids": [
+      "R14"
+    ]
+  },
+  "R10": {
+    "similarity": 0.39,
+    "shared_lines": [
+      "L35"
+    ],
+    "predicted": "The total annual cost of the cloud solution must not exceed 1.9 million euros.",
+    "gold": "Running cost no higher than today's 1.9 million EUR a year for the data center.",
+    "gold_ids": [
+      "R15"
+    ]
+  },
+  "R11": {
+    "similarity": 0.59,
+    "shared_lines": [
+      "L37"
+    ],
+    "predicted": "The migration must be completed by the end of August, with SAP moving during a quiet period, not at month-end or in December.",
+    "gold": "Out of the Lyon data center by the end of August (lease ends in September); SAP moved in a quiet period, not at month end or in December.",
+    "gold_ids": [
+      "R16"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.86,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "Every store manager sees yesterday's sales, stock and margin for their store before the store opens, so by 8 in the morning.",
+    "gold": "Store managers see yesterday's sales, stock and margin for their store by 8 am; head office sees the whole network."
+  },
+  "R2": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.8,
+    "shared_lines": [
+      "L4"
+    ],
+    "predicted": "The head office sees the whole network of store data.",
+    "gold": "Store managers see yesterday's sales, stock and margin for their store by 8 am; head office sees the whole network."
+  },
+  "R3": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.42,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The platform must integrate with the existing Power BI tool for reporting.",
+    "gold": "Keep Power BI as the reporting tool."
+  },
+  "R4": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.67,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The platform must gather data from three main sources: the point-of-sale system, the e-commerce platform, and the loyalty program.",
+    "gold": "Ingest point-of-sale data from the central SQL Server database (loaded nightly), e-commerce data from the SaaS API, and loyalty program data."
+  },
+  "R5": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.49,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The platform must handle approximately 30 gigabytes of sales data per month and a total of about 2 terabytes of historical data.",
+    "gold": "About 30 GB of sales lines a month; five years of history, just under 2 TB."
+  },
+  "R6": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L14",
+      "L16"
+    ],
+    "predicted": "The platform must apply consent for using loyalty program data and stop using data within 48 hours if consent is withdrawn.",
+    "gold": "Use loyalty data for marketing only with consent; a withdrawal must apply within 48 hours."
+  },
+  "R7": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "All data must be stored within the European Union.",
+    "gold": "Data stored in the European Union."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.37,
+    "shared_lines": [
+      "L22"
+    ],
+    "predicted": "The data team should be able to write their transformations in SQL.",
+    "gold": "Three analysts (strong SQL, Power BI, some Python) write transformations in SQL themselves, without depending on a vendor."
+  },
+  "R9": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.29,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The platform should be as managed as possible to minimize dependency on IT.",
+    "gold": "Platform as managed as possible; IT has little time."
+  },
+  "R10": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The budget for the platform is around 15,000 euros a month, all included.",
+    "gold": "About 15,000 EUR a month for the platform, all included."
+  },
+  "R11": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.74,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The store dashboards should be live for the start of the new fiscal year in April.",
+    "gold": "Store dashboards live for the start of the fiscal year in April."
+  },
+  "R12": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The platform should support 150 users, including 85 store managers, 40 people at head office, and regional managers.",
+    "gold": "About 150 users: 85 store managers, about 40 at head office, plus regional managers."
+  },
+  "R13": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.48,
+    "shared_lines": [
+      "L20"
+    ],
+    "predicted": "The platform must be ready for demand forecasting per store and per product, though the forecasting itself is not part of this project.",
+    "gold": "Ready for demand forecasting by future data scientists; forecasting itself is out of this project."
+  }
+}

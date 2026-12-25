@@ -1,0 +1,271 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6063,
+    "output_tokens": 3774
+  },
+  "latency_s": 25.42,
+  "calls": 3,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The platform must connect to the card networks through the acquiring partner, the SEPA transfer system through the bank, and the merchants' e-commerce plugins through the public API.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: The card networks through our acquiring partner, the SEPA transfer system through our bank, and the merchants' e-commerce plugins through our public API. Those connections must keep working during the migration, we can't stop payments."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The platform must keep Kubernetes as the orchestration system.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: 25 engineers, including a platform team of five. They know Kubernetes very well, Terraform, and PostgreSQL. We want to keep Kubernetes, so we can move our services without rewriting them."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The platform processes about 2 million transactions a month today, growing by about 8% a month, with a plan to reach 10 million a month within two years.",
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: About 2 million transactions a month today. It's growing by about 8% a month. Our plan says 10 million a month within two years."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "The payment authorisation API must answer in under 300 milliseconds for 99% of requests.",
+        "evidence_lines": [
+          "L6"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: Our payment authorisation API must answer in under 300 milliseconds for 99% of requests. Merchants' checkouts time out otherwise."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The payment API must have 99.95% availability, and the merchant dashboard can be less, with 99.5% availability being fine.",
+        "evidence_lines": [
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: 99.95% for the payment API, that's in our merchant contracts. The merchant dashboard can be less, 99.5% is fine."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The platform must be able to recover from the loss of a whole region, with zero data loss for payments and the payment service must be back within one hour.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Leila: We must be able to recover from the loss of a whole region. For payments, zero data loss: a confirmed transaction can never disappear. And the payment service must be back within one hour."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "compliance",
+        "statement": "The platform must be PCI DSS level 1 compliant, with card numbers stored in a tokenisation vault and everything else only seeing tokens. The vault and its keys are the most sensitive part, and today the keys are in hardware security modules in the data centers.",
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: We're PCI DSS level 1. We store card numbers in a tokenisation vault, everything else only sees tokens. The vault and its keys are the most sensitive part. Today the keys are in hardware security modules in our data centers, and the auditors expect the same level in the cloud."
+      },
+      {
+        "id": "R8",
+        "type": "functional",
+        "category": "compliance",
+        "statement": "The platform must comply with DORA, the European regulation on digital operational resilience, which requires notifying the ACPR before outsourcing a critical function to a cloud provider and having an exit plan.",
+        "evidence_lines": [
+          "L14"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Leila: DORA, the European regulation on digital operational resilience, applies to us. Before we outsource a critical function to a cloud provider, we must notify our supervisor, the ACPR, and we need an exit plan: a documented way to leave the provider if we have to."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "All data must be stored in the European Union, and audit logs, which record who accessed what, must be kept for five years and be impossible to alter.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Leila: In the European Union. And our audit logs, who accessed what, must be kept for five years and be impossible to alter."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "There must be no planned downtime on the payment API during the migration, although the dashboard can have a maintenance window at night.",
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: No planned downtime on the payment API, no. The dashboard can have a maintenance window at night."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The platform is run by 25 engineers, including a platform team of five who are knowledgeable in Kubernetes, Terraform, and PostgreSQL.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: 25 engineers, including a platform team of five. They know Kubernetes very well, Terraform, and PostgreSQL. We want to keep Kubernetes, so we can move our services without rewriting them."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget for infrastructure is around 60,000 euros a month for the first year, with a projection needed for 10 million transactions a month.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Antoine: Around 60,000 euros a month for infrastructure in the first year. Our CFO wants a projection for 10 million transactions a month as well."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The migration of payments cannot happen before September, while the dashboard and internal tools could move from April. The notification to the ACPR must be filed before any production workload moves.",
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Leila: The notification to the ACPR has to be filed before any production workload moves. I'd say we can't move payments before September. The dashboard and the internal tools could move first, from April."
+      },
+      {
+        "id": "R14",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The platform must maintain connections to the acquirer, the bank, and the merchant API during the migration, with no planned downtime for payments.",
+        "evidence_lines": [
+          "L18",
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Antoine."
+        },
+        "evidence_quote": "Antoine: The card networks through our acquiring partner, the SEPA transfer system through our bank, and the merchants' e-commerce plugins through our public API. Those connections must keep working during the migration, we can't stop payments. / Antoine: No planned downtime on the payment API, no. The dashboard can have a maintenance window at night."
+      },
+      {
+        "id": "R15",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must support online and in-store card payments, and receiving transfers.",
+        "evidence_lines": [
+          "L2"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Antoine."
+        },
+        "evidence_quote": "Antoine: We're a licensed payment institution. Small businesses use us to accept card payments online and in store, and to receive transfers. We run everything today on our own Kubernetes clusters in two data centers in the Paris region. We want to move to the cloud, mainly to grow faster and stop managing hardware."
+      },
+      {
+        "id": "R16",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must keep using Kubernetes to allow for service migration without rewriting.",
+        "evidence_lines": [
+          "L22"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Antoine."
+        },
+        "evidence_quote": "Antoine: 25 engineers, including a platform team of five. They know Kubernetes very well, Terraform, and PostgreSQL. We want to keep Kubernetes, so we can move our services without rewriting them."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/11_quillo.txt"
+}

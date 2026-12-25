@@ -1,0 +1,112 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.24,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The solution must integrate with the existing ERP system for near real-time stock synchronization.",
+    "gold": "Sync stock from the on-premises warehouse ERP (Lyon) to the shop in near real time, instead of every 15 minutes."
+  },
+  "R2": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.28,
+    "shared_lines": [
+      "L11"
+    ],
+    "predicted": "The web shop must remain operational during peak sales periods, such as Black Friday.",
+    "gold": "The shop must stay up during sales peaks. Short night-time downtime is acceptable the rest of the year."
+  },
+  "R3": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L15"
+    ],
+    "predicted": "Product pages should load in under two seconds, especially on mobile devices.",
+    "gold": "Product pages must load in under two seconds, including on mobile."
+  },
+  "R4": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.4,
+    "shared_lines": [
+      "L17"
+    ],
+    "predicted": "The system must store approximately 2 terabytes of high-resolution product images, with growth expected every season.",
+    "gold": "About 2 TB of high resolution product images, growing every season."
+  },
+  "R5": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.59,
+    "shared_lines": [
+      "L23"
+    ],
+    "predicted": "Customer data must be stored within the EU to comply with GDPR regulations.",
+    "gold": "Customer data must stay in the EU (GDPR)."
+  },
+  "R6": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.33,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The solution should be managed services to reduce the need for in-house server management.",
+    "gold": "Use managed services as much as possible. The three-person team does not want to manage servers."
+  },
+  "R7": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.55,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "The solution should be live by September of the following year to allow for testing before the next Black Friday.",
+    "gold": "Live by September next year, a couple of months before the next Black Friday."
+  },
+  "R8": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.3,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "The average monthly budget for hosting should remain around 3,000 euros, with some flexibility during peak times.",
+    "gold": "Roughly the current 3,000 EUR per month on average. Higher cost during peaks is acceptable, doubling all year is not."
+  },
+  "R9": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.39,
+    "shared_lines": [
+      "L41"
+    ],
+    "predicted": "The existing PHP application should be migrated as is, without a complete rewrite.",
+    "gold": "Migrate the existing PHP / MySQL web shop as is, without a rewrite."
+  },
+  "R10": {
+    "gold_ids": [
+      "R2"
+    ],
+    "similarity": 0.65,
+    "shared_lines": [
+      "L9"
+    ],
+    "predicted": "The system must handle normal daily traffic of around 40,000 visits and peak traffic of up to 400,000 visits during sales events.",
+    "gold": "Around 40,000 visits per day normally, up to about 400,000 per day (10x) during Black Friday and sales, mostly in the evening."
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "scenario": "13_harbec",
+  "transcript": "transcripts/scenarios/13_harbec.txt",
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Build pipeline for the Unreal Engine 5 game: a full build in under one hour (about four hours today on six office PCs).",
+      "evidence_quote": "If a full build take less than one hour I'm happy.",
+      "evidence_lines": ["L12", "L6"],
+      "confidence": {
+        "level": "high",
+        "reason": "Target stated explicitly."
+      }
+    },
+    {
+      "id": "R2",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Run several builds in parallel for several target platforms (PC first, consoles about a year after launch).",
+      "evidence_quote": "we want to build many in parallel",
+      "evidence_lines": ["L12", "L14"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R3",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Dedicated, authoritative game servers for four-player co-op sessions, no peer to peer (anti-cheat).",
+      "evidence_quote": "we don't want peer to peer because of cheating",
+      "evidence_lines": ["L8", "L49"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R4",
+      "type": "non_functional",
+      "category": "scale",
+      "statement": "Closed beta in January with about 5,000 players; early access between 5,000 and 50,000 concurrent players on the first weekend.",
+      "evidence_quote": "fifty thousand players at the same time on the first weekend",
+      "evidence_lines": ["L19", "L17"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Range given, very uncertain."
+      }
+    },
+    {
+      "id": "R5",
+      "type": "non_functional",
+      "category": "latency",
+      "statement": "Players in Europe and North America at launch; ping under about 60 to 70 ms, above 100 ms feels bad.",
+      "evidence_quote": "under sixty, seventy milliseconds of ping it's good",
+      "evidence_lines": ["L24", "L22"],
+      "confidence": {
+        "level": "high",
+        "reason": "Figures given."
+      }
+    },
+    {
+      "id": "R6",
+      "type": "non_functional",
+      "category": "data",
+      "statement": "World saved every ten minutes and at session end; losing more than ten minutes of progress is not acceptable.",
+      "evidence_quote": "Ten minutes it's acceptable, more it's, people get angry.",
+      "evidence_lines": ["L26"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R7",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Game backend for player accounts, inventory, world saves and matchmaking, preferably a ready-made service.",
+      "evidence_quote": "We need a backend for that, also for the accounts, the inventory of the players, the matchmaking.",
+      "evidence_lines": ["L28"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Need clear, solution not chosen."
+      }
+    },
+    {
+      "id": "R8",
+      "type": "functional",
+      "category": "integration",
+      "statement": "Players log in with their Steam account; no own passwords.",
+      "evidence_quote": "the players log with their Steam account",
+      "evidence_lines": ["L30"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R9",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Operated by two people (CTO and one engine programmer) with little operations experience: simple or managed services.",
+      "evidence_quote": "So it must be simple. Or managed.",
+      "evidence_lines": ["L36"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R10",
+      "type": "functional",
+      "category": "feature",
+      "statement": "Weekly patches in the first month; client and server versions must always match.",
+      "evidence_quote": "We think we will patch every week the first month.",
+      "evidence_lines": ["L38"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R11",
+      "type": "non_functional",
+      "category": "other",
+      "statement": "Keep Perforce as version control (depot about 8 TB and growing); Jenkins can be replaced.",
+      "evidence_quote": "We keep Perforce, the team knows it",
+      "evidence_lines": ["L40", "L10"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R12",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Protection against DDoS attacks, especially at launch.",
+      "evidence_quote": "And DDoS, games are attacked a lot, especially at the launch.",
+      "evidence_lines": ["L49"],
+      "confidence": {
+        "level": "high",
+        "reason": "Stated explicitly."
+      }
+    },
+    {
+      "id": "R13",
+      "type": "non_functional",
+      "category": "users",
+      "statement": "About ten remote freelancers (Montreal, Lisbon) need faster access to Perforce.",
+      "evidence_quote": "we have like ten people remote, in Montreal and in Lisbon",
+      "evidence_lines": ["L45"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Stated; no target given."
+      }
+    },
+    {
+      "id": "R14",
+      "type": "non_functional",
+      "category": "timeline",
+      "statement": "Closed beta in January, Steam early access at the end of March.",
+      "evidence_quote": "the early access on Steam is planned for, uh, end of March.",
+      "evidence_lines": ["L17"],
+      "confidence": {
+        "level": "high",
+        "reason": "Dates given."
+      }
+    },
+    {
+      "id": "R15",
+      "type": "non_functional",
+      "category": "compliance",
+      "statement": "Player data under GDPR for European players (publisher requirements document).",
+      "evidence_quote": "GDPR for the European players",
+      "evidence_lines": ["L32"],
+      "confidence": {
+        "level": "medium",
+        "reason": "Mentioned; details in a document not yet shared."
+      }
+    },
+    {
+      "id": "R16",
+      "type": "non_functional",
+      "category": "budget",
+      "statement": "Tools budget of about 8,000 EUR a month covering tools and licences, not only infrastructure; game server costs partly paid by the publisher, to confirm.",
+      "evidence_quote": "I think around eight thousand euros a month, but it's for everything",
+      "evidence_lines": ["L47"],
+      "confidence": {
+        "level": "low",
+        "reason": "Approximate and not specific to infrastructure."
+      }
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "M1",
+      "missing_info": "The publisher's technical requirements: uptime during launch week, player data rules.",
+      "why_it_matters": "May impose availability targets, regions or data handling.",
+      "requirement_ids": ["R15"],
+      "evidence_quote": "Ninety nine something.",
+      "blocking": true,
+      "checklist": "REL1"
+    },
+    {
+      "id": "M2",
+      "missing_info": "Where Perforce should run, given cloud builds, office artists and remote freelancers.",
+      "why_it_matters": "Decides the build architecture and the network design.",
+      "requirement_ids": ["R11", "R13"],
+      "evidence_quote": "Maybe we move Perforce.",
+      "blocking": true,
+      "checklist": "REL4"
+    },
+    {
+      "id": "M3",
+      "missing_info": "Infrastructure budget for builds and for game servers, and the publisher's share.",
+      "why_it_matters": "Bounds the server fleet and build capacity.",
+      "requirement_ids": ["R16"],
+      "evidence_quote": "I need to check with our CEO.",
+      "blocking": false,
+      "checklist": "COST1"
+    },
+    {
+      "id": "M4",
+      "missing_info": "Expected player load by region and over time (beyond the 5,000 to 50,000 range).",
+      "why_it_matters": "Sizes the server fleets per region and the scaling rules.",
+      "requirement_ids": ["R4"],
+      "evidence_quote": "Honestly nobody knows",
+      "blocking": false,
+      "checklist": "PERF1"
+    },
+    {
+      "id": "M5",
+      "missing_info": "Acceptable data loss for player accounts and inventory (beyond world saves).",
+      "why_it_matters": "Decides the backend database resilience.",
+      "requirement_ids": ["R7"],
+      "blocking": false,
+      "checklist": "REL2"
+    },
+    {
+      "id": "M6",
+      "missing_info": "How many builds per day and per platform, and the build machine specifications today.",
+      "why_it_matters": "Sizes and costs the build fleet.",
+      "requirement_ids": ["R1", "R2"],
+      "blocking": false,
+      "checklist": "PERF3"
+    }
+  ],
+  "should_not_extract": [
+    {
+      "item": "Player stats website and leaderboards",
+      "reason": "Explicitly for later.",
+      "evidence_quote": "like a website with the stats of the players, leaderboards"
+    },
+    {
+      "item": "Console crossplay",
+      "reason": "Not for early access.",
+      "evidence_quote": "And maybe crossplay with the consoles."
+    },
+    {
+      "item": "AI voices",
+      "reason": "Explicitly not now.",
+      "evidence_quote": "maybe one day for the voices of the characters"
+    }
+  ],
+  "expected_risks": [
+    "Huge uncertainty on player numbers",
+    "Team of two with no production operations experience",
+    "DDoS at launch",
+    "Perforce location and bandwidth for cloud builds"
+  ],
+  "expected_deployment": "public_cloud",
+  "notes": "Stress test: non-native English, automatic transcription errors, rambling. Two distinct workloads in one call."
+}

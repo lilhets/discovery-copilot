@@ -1,0 +1,64 @@
+{
+  "Q1": {
+    "gold_ids": [
+      "M1"
+    ],
+    "label": "matched",
+    "similarity": 0.21,
+    "shared_lines": [
+      "L24"
+    ]
+  },
+  "Q2": {
+    "gold_ids": [
+      "M2"
+    ],
+    "label": "matched",
+    "similarity": 0.36,
+    "shared_lines": []
+  },
+  "Q3": {
+    "gold_ids": [
+      "M3"
+    ],
+    "label": "matched",
+    "similarity": 0.14,
+    "shared_lines": []
+  },
+  "Q4": {
+    "gold_ids": [],
+    "label": "extra_useful",
+    "similarity": 0.06,
+    "shared_lines": []
+  },
+  "Q5": {
+    "gold_ids": [],
+    "label": "already_answered",
+    "similarity": 0.06,
+    "shared_lines": []
+  },
+  "Q6": {
+    "gold_ids": [],
+    "label": "extra_useful",
+    "similarity": 0.03,
+    "shared_lines": []
+  },
+  "Q7": {
+    "gold_ids": [],
+    "label": "extra_useful",
+    "similarity": 0.0,
+    "shared_lines": []
+  },
+  "Q8": {
+    "gold_ids": [],
+    "label": "off_topic",
+    "similarity": 0.0,
+    "shared_lines": []
+  },
+  "Q9": {
+    "gold_ids": [],
+    "label": "already_answered",
+    "similarity": 0.05,
+    "shared_lines": []
+  }
+}

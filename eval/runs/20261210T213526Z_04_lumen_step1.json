@@ -1,0 +1,249 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v4",
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 2498,
+    "output_tokens": 1487
+  },
+  "latency_s": 11.37,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "non_functional",
+        "category": "availability",
+        "statement": "The system must remain operational during Black Friday and sales periods without downtime.",
+        "evidence_lines": [
+          "L4",
+          "L6",
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: Last Black Friday the site went down for almost two hours in the evening, right at the peak. We estimate we lost around 80,000 euros in sales, plus a lot of negative comments on social media. We don't want to go through that again. / Claire: A Black Friday without incident, and pages that stay fast. Also we're launching in Belgium and Switzerland next year, so the platform has to follow. / Presales: If the site is down for an hour on a normal Tuesday, what happens? / Claire: It's annoying but not dramatic. On Black Friday or during the sales, it's a disaster. Those periods have to hold."
+      },
+      {
+        "id": "R2",
+        "type": "non_functional",
+        "category": "latency",
+        "statement": "Pages must load in under two seconds, even during peak times.",
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: I'd like pages to load in under two seconds, even on Black Friday."
+      },
+      {
+        "id": "R3",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The platform must support the launch in Belgium and Switzerland next year.",
+        "evidence_lines": [
+          "L6",
+          "L20"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: A Black Friday without incident, and pages that stay fast. Also we're launching in Belgium and Switzerland next year, so the platform has to follow. / Claire: France only for now. Belgium and Switzerland next year, as I said."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The system must store orders and customer accounts, including names, addresses, and emails.",
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Orders and customer accounts, so names, addresses, emails."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Customer data must be stored in Europe.",
+        "evidence_lines": [
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: I'd prefer it stays in Europe, all our customers are European."
+      },
+      {
+        "id": "R6",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must support browsing the catalog, searching, creating an account, and checkout.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Browse the catalog, search, create an account, checkout. There's also a back office where our team manages products and orders."
+      },
+      {
+        "id": "R7",
+        "type": "functional",
+        "category": "feature",
+        "statement": "The system must include a back office for managing products and orders.",
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Browse the catalog, search, create an account, checkout. There's also a back office where our team manages products and orders."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "other",
+        "statement": "The system must integrate with the existing payment provider, emailing tool, and warehouse software.",
+        "evidence_lines": [
+          "L41"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: The payment provider, our emailing tool, and the warehouse software through a file export every night."
+      },
+      {
+        "id": "R9",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "The system must be operated by a two-person team with no cloud experience.",
+        "evidence_lines": [
+          "L43"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Me and one developer. Nobody here really knows the cloud, so it can't be something too complex to operate."
+      },
+      {
+        "id": "R10",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The system must be ready before next Black Friday, with a target test during the summer sales in July.",
+        "evidence_lines": [
+          "L49"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: It has to be ready before next Black Friday, so end of November next year. Ideally we'd test it during the summer sales in July."
+      },
+      {
+        "id": "R11",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The budget must be approved by Paul, the CEO, with a comparison to the current hosting cost.",
+        "evidence_lines": [
+          "L51",
+          "L53"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: We're still working on that with Paul, our CEO. We'll come back to you on that. / Claire: Paul signs. He'll want a monthly cost and a comparison with what we pay the hoster today."
+      },
+      {
+        "id": "R12",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle normal daily traffic of around 5,000 visitors and ten times that on Black Friday.",
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: A normal day we have around 5,000 visitors. On Black Friday we get maybe ten times our usual traffic, mostly between 6 and 10 pm."
+      },
+      {
+        "id": "R13",
+        "type": "non_functional",
+        "category": "scale",
+        "statement": "The system must handle additional peaks during winter and summer sales, and small spikes from newsletters.",
+        "evidence_lines": [
+          "L18"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Claire: The winter and summer sales, a bit lower than Black Friday. And each newsletter creates a small spike."
+      },
+      {
+        "id": "R14",
+        "type": "non_functional",
+        "category": "feature",
+        "statement": "The existing PHP application must be migrated as it is, with no immediate rewrite planned.",
+        "evidence_lines": [
+          "L12",
+          "L55"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Move it first. We don't have time to rewrite it before next November. Maybe later. / Karim: Just that we keep the application as it is for now."
+      },
+      {
+        "id": "R15",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The catalog contains approximately 12,000 products.",
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: About 12,000 products. The database, I'd have to check. The product photos are on the same servers."
+      },
+      {
+        "id": "R16",
+        "type": "non_functional",
+        "category": "feature",
+        "statement": "Customers log in using email and password, managed directly in the application.",
+        "evidence_lines": [
+          "L39"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by the customer."
+        },
+        "evidence_quote": "Karim: Email and password, managed directly in the application."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/04_lumen.txt"
+}

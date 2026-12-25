@@ -1,0 +1,158 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3525,
+    "output_tokens": 1021
+  },
+  "latency_s": 8.1,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you specify a target availability percentage for the website, especially during peak sales periods?",
+        "missing_info": "target availability percentage",
+        "why_it_matters": "This will guide the choice of architecture and redundancy measures to ensure the website remains operational during critical times.",
+        "answer_format": {
+          "type": "range",
+          "unit": "%"
+        },
+        "assumption": "99.9% availability during peak sales periods",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer mentioned the site cannot go down during sales but did not provide a specific availability target."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What is the acceptable Recovery Point Objective (RPO) and Recovery Time Objective (RTO) for your data in case of a failure?",
+        "missing_info": "RPO and RTO",
+        "why_it_matters": "These metrics will determine the backup and disaster recovery strategies needed for the system.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "RPO of 1 hour and RTO of 4 hours",
+            "RPO of 0 hours and RTO of 1 hour",
+            "Other (please specify)"
+          ]
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "The customer did not mention specific RPO and RTO values, which are critical for designing a resilient system."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you confirm the exact location where the customer data must be stored to comply with GDPR regulations?",
+        "missing_info": "exact location for customer data storage",
+        "why_it_matters": "This will influence the choice of cloud providers and data centers that comply with GDPR.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Customer data must be stored within the EU",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned GDPR compliance but did not specify the exact location within the EU."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide more details on how the ERP can expose stock data for near real-time synchronization?",
+        "missing_info": "details on ERP stock data exposure",
+        "why_it_matters": "This will determine the integration approach and technology needed to achieve near real-time stock synchronization.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP has an API for stock data exposure",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned an API but was unsure of the details, which are necessary for integration planning."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you specify the expected growth rate of the 2 terabytes of product images per season?",
+        "missing_info": "growth rate of product images",
+        "why_it_matters": "This will help in planning storage solutions and scaling the system to accommodate future growth.",
+        "answer_format": {
+          "type": "range",
+          "unit": "GB"
+        },
+        "assumption": "10% growth per season",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R3"
+        ],
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The customer mentioned growth but did not specify a rate, which is important for capacity planning."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

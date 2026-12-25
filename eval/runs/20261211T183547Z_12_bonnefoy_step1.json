@@ -1,0 +1,166 @@
+{
+  "step": "step1_requirements",
+  "prompt_version": "step1_requirements.v5",
+  "config": {
+    "prompt_version": "step1_requirements.v5",
+    "structured_output": false,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 6204,
+    "output_tokens": 2284
+  },
+  "latency_s": 15.12,
+  "calls": 3,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "requirements": [
+      {
+        "id": "R1",
+        "type": "functional",
+        "category": "feature",
+        "statement": "Salespeople need access to quotes and customer files from their tablets at customers' homes.",
+        "evidence_lines": [
+          "L6",
+          "L7",
+          "L8"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julie."
+        },
+        "evidence_quote": "Julie: Bernard and the two salespeople make quotes for custom kitchens and wardrobes. They often go to customers' homes, and they can't open the files there. They call me and I read them the information. That's the real problem for me. / Presales: So the salespeople need access to quotes and customer files from outside the office? / Julie: Yes, from their tablets, at the customer's home."
+      },
+      {
+        "id": "R2",
+        "type": "functional",
+        "category": "feature",
+        "statement": "A customer app is needed for customers to follow their project.",
+        "evidence_lines": [
+          "L9",
+          "L10",
+          "L11"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Bernard requests a modern app for customers, but the specifics are to be defined."
+        },
+        "evidence_quote": "Bernard: And an app for the customers. Something modern, where they can see their project. / Presales: What should customers be able to do in that app? / Bernard: See their project. I don't know, something nice. You're the experts."
+      },
+      {
+        "id": "R3",
+        "type": "functional",
+        "category": "integration",
+        "statement": "The workshop computer must continue to send cutting programs to the CNC machine without internet.",
+        "evidence_lines": [
+          "L13",
+          "L15"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Bernard."
+        },
+        "evidence_quote": "Bernard: That one doesn't move. The CNC must keep working even if the internet is down. If the machine stops, ten people stop working. / Bernard: Well, everything except the workshop. You see what I mean."
+      },
+      {
+        "id": "R4",
+        "type": "non_functional",
+        "category": "users",
+        "statement": "Five people use the office systems.",
+        "evidence_lines": [
+          "L17"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Julie."
+        },
+        "evidence_quote": "Julie: Bernard, me, the two salespeople, and the accountant who comes twice a month. Five people."
+      },
+      {
+        "id": "R5",
+        "type": "non_functional",
+        "category": "data",
+        "statement": "The server is full and there is no backup.",
+        "evidence_lines": [
+          "L19",
+          "L27"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Julie states the server is full and there is no backup, but the exact amount of data is unknown."
+        },
+        "evidence_quote": "Julie: I have no idea. The server is full, I know that, the IT guy who comes said so last month. / Julie: We'd redo the quotes from that day. It would be painful but not the end of the world. Losing the customer files completely, that would be a catastrophe. We have no backup at the moment, I think."
+      },
+      {
+        "id": "R6",
+        "type": "non_functional",
+        "category": "compliance",
+        "statement": "Kitchen designs should not be hosted on an American server.",
+        "evidence_lines": [
+          "L23"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Bernard."
+        },
+        "evidence_quote": "Bernard: I don't want our designs on an American server. Our kitchen designs are our know-how."
+      },
+      {
+        "id": "R7",
+        "type": "non_functional",
+        "category": "budget",
+        "statement": "The solution should not cost more than the current spending on computers.",
+        "evidence_lines": [
+          "L29",
+          "L31"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Bernard states the budget should not exceed current spending, but the exact amount is unknown."
+        },
+        "evidence_quote": "Bernard: Budget is not a problem if it works. / Bernard: Well, we can't spend more than we do now on computers. Margins are tight in furniture."
+      },
+      {
+        "id": "R8",
+        "type": "non_functional",
+        "category": "timeline",
+        "statement": "The project should start after the trade show in October.",
+        "evidence_lines": [
+          "L36",
+          "L37"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Explicitly stated by Bernard."
+        },
+        "evidence_quote": "Julie: Not before the trade show in October, though. We're overloaded until then, and we need the quotes for the show. / Bernard: Right, after the show then."
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/12_bonnefoy.txt"
+}

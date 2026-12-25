@@ -1,0 +1,168 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9397,
+    "output_tokens": 2035
+  },
+  "latency_s": 13.08,
+  "calls": 2,
+  "repairs": [
+    "Q5: removed unknown requirement ids R20",
+    "Q5: removed unknown requirement ids R20"
+  ],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 2
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the data volume per machine, including the size of one reading and the total data produced per day?",
+        "missing_info": "data volume per machine",
+        "why_it_matters": "This is crucial for sizing the data storage and processing components.",
+        "answer_format": {
+          "type": "number",
+          "unit": "bytes per reading and GB per day"
+        },
+        "assumption": "Assuming 1 KB per reading and 100 GB per machine per day.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R1",
+          "R8"
+        ],
+        "evidence_lines": [
+          "L29",
+          "L30"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Julien mentioned he would ask the machine vendor for this information."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you confirm the legal position on sensor data, specifically whether it can be stored and processed in the cloud or must remain on-premises?",
+        "missing_info": "legal position on sensor data",
+        "why_it_matters": "This will determine whether the solution can be cloud-based or must be on-premises.",
+        "answer_format": {
+          "type": "choice",
+          "options": [
+            "cloud",
+            "on-premises"
+          ]
+        },
+        "assumption": "Assuming sensor data can be stored and processed in the cloud.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L33",
+          "L34",
+          "L50"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Sophie mentioned this needs to be checked with the legal team."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "How long can the dashboards be unavailable before it becomes a problem?",
+        "missing_info": "acceptable dashboard downtime",
+        "why_it_matters": "This will influence the design of the dashboard availability and redundancy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "hours"
+        },
+        "assumption": "Assuming 1 hour of acceptable downtime.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Nathalie mentioned it's not dramatic as long as the local safety stop keeps working."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "What is the budget envelope for the pilot project?",
+        "missing_info": "pilot budget",
+        "why_it_matters": "This will guide the selection of technologies and services within the budget constraints.",
+        "answer_format": {
+          "type": "range",
+          "unit": "EUR"
+        },
+        "assumption": "Assuming a budget of 50,000 to 100,000 EUR.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R15"
+        ],
+        "evidence_lines": [
+          "L48"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Nathalie mentioned the budget depends on the proposal."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "What is the expected growth rate of data volume as new plants and machines are added?",
+        "missing_info": "data growth rate",
+        "why_it_matters": "This will influence the scalability and future-proofing of the solution.",
+        "answer_format": {
+          "type": "number",
+          "unit": "percent per year"
+        },
+        "assumption": "Assuming a 10% annual growth rate.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R14"
+        ],
+        "evidence_lines": [
+          "L20"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Nathalie mentioned opening a fourth plant in about two years."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step1_run": "eval/runs/20261211T175430Z_02_verdan_step1.json"
+}

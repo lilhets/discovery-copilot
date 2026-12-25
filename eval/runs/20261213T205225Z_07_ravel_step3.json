@@ -1,0 +1,214 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v1",
+  "config": {
+    "prompt_version": "step3_deployment.v1",
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9282,
+    "output_tokens": 2389
+  },
+  "latency_s": 11.66,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "status": "needs_clarification",
+      "summary": "The proposed model is to migrate everything to AWS, with data stored in an EU region to meet compliance requirements. The model is subject to change based on the answers to the blocking questions, particularly regarding network design and response time requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R12"
+          ],
+          "reason": "Data must be stored in the European Union."
+        },
+        {
+          "requirement_ids": [
+            "R13"
+          ],
+          "reason": "Data at rest must be encrypted, administrator access must use multi-factor authentication, and audit logs must be available."
+        },
+        {
+          "requirement_ids": [
+            "R2"
+          ],
+          "reason": "SAP ECC 6.0 must be migrated as is, with the least change possible."
+        },
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The Oracle database must be migrated if possible."
+        },
+        {
+          "requirement_ids": [
+            "R4"
+          ],
+          "reason": "SAP must have at most one hour of downtime during month-end closing."
+        },
+        {
+          "requirement_ids": [
+            "R5"
+          ],
+          "reason": "The disaster recovery target is to lose at most 15 minutes of data and to restart SAP within 4 hours."
+        },
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "The plants must maintain today's response time over the MPLS network."
+        },
+        {
+          "requirement_ids": [
+            "R7"
+          ],
+          "reason": "SAP must exchange data with the warehouse management system, EDI with big customers, banks, and the payroll provider."
+        },
+        {
+          "requirement_ids": [
+            "R8"
+          ],
+          "reason": "Two Active Directory domains must be kept as they are."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "The file servers hold about 30 terabytes of data."
+        },
+        {
+          "requirement_ids": [
+            "R10"
+          ],
+          "reason": "About fifteen SQL Server databases must be migrated, most under 100 gigabytes."
+        },
+        {
+          "requirement_ids": [
+            "R11"
+          ],
+          "reason": "The running cost in the cloud must not exceed 1.9 million euros a year."
+        },
+        {
+          "requirement_ids": [
+            "R14"
+          ],
+          "reason": "The platform must look as familiar as possible to the operations team."
+        },
+        {
+          "requirement_ids": [
+            "R15"
+          ],
+          "reason": "The SAP database is approximately 4 terabytes in size."
+        },
+        {
+          "requirement_ids": [
+            "R16"
+          ],
+          "reason": "There are around 1,200 named users of the SAP system, with about 400 connected simultaneously on a normal day."
+        },
+        {
+          "requirement_ids": [
+            "R17"
+          ],
+          "reason": "The SAP system must be migrated as it is, without conversion to S/4HANA."
+        },
+        {
+          "requirement_ids": [
+            "R18"
+          ],
+          "reason": "The target for data loss is at most 15 minutes."
+        },
+        {
+          "requirement_ids": [
+            "R19"
+          ],
+          "reason": "The target for restart time after a disaster is within 4 hours."
+        },
+        {
+          "requirement_ids": [
+            "R20"
+          ],
+          "reason": "The existing Microsoft Enterprise Agreements with Software Assurance for Windows Server and SQL Server must be reused."
+        },
+        {
+          "requirement_ids": [
+            "R21"
+          ],
+          "reason": "Email and the plants' own industrial systems are out of scope."
+        },
+        {
+          "requirement_ids": [
+            "R22"
+          ],
+          "reason": "Olivier's team, consisting of twelve people, will operate the platform after the move. They need training and the platform should look familiar at first."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "Data must be stored in the European Union."
+        }
+      ],
+      "blocking_question_ids": [
+        "Q4"
+      ],
+      "assumptions": [
+        {
+          "text": "A partial list of SAP interfaces is available.",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "The current response times are unknown, and any degradation is unacceptable.",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "The migration budget is still being validated.",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "The method of data exposure is not specified.",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "The specific hardware requirements are not detailed.",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "The version and license information are not detailed.",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "The login methods are not detailed.",
+          "question_ids": [
+            "Q8"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The model is based on the requirements provided, but there are blocking questions that could change the model if the answers reveal constraints that cannot be met in the cloud."
+      }
+    }
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step2_run": "eval/runs/20261213T143247Z_07_ravel_step2.json"
+}

@@ -1,0 +1,79 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v5",
+  "config": {
+    "prompt_version": "step3_deployment.v5",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 2
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 8750,
+    "output_tokens": 709
+  },
+  "latency_s": 4.98,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, or fix on_site_systems"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need to ensure the website stays up during peak traffic times, handle high-resolution product images, and comply with GDPR regulations, a public cloud deployment model is recommended. The web shop will be migrated to the cloud for scalability, reliability, and managed services.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R3",
+            "R5"
+          ],
+          "reason": "The system must ensure the website stays up during peak traffic times (R1), handle approximately 2 terabytes of high-resolution product images (R3), and store customer data within the EU to comply with GDPR regulations (R5)."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-central-1",
+          "reason": "To comply with GDPR regulations and keep customer data within the EU."
+        }
+      ],
+      "assumptions": [],
+      "confidence": {
+        "level": "high",
+        "reason": "The customer clearly stated the need to ensure the website stays up during peak traffic times, handle high-resolution product images, and comply with GDPR regulations."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "ERP",
+        "line": "L25",
+        "words": "",
+        "reason_type": "connected_only"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "customer data must stay in the EU",
+        "rule_type": "region",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step2_run": "eval/runs/20261213T143059Z_01_ludora_step2.json"
+}

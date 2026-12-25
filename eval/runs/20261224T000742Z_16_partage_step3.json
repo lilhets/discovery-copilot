@@ -1,0 +1,92 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9830,
+    "output_tokens": 827
+  },
+  "latency_s": 13.57,
+  "calls": 2,
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "Given the need for stock management to work offline in warehouses and the requirement for data to stay in Europe, a public cloud solution with appropriate regional data storage is recommended. The system will be designed to handle offline scenarios for warehouse operations.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R3"
+          ],
+          "reason": "The system must handle bad or missing network connections in warehouses."
+        },
+        {
+          "requirement_ids": [
+            "R9"
+          ],
+          "reason": "The system must comply with GDPR and the federation's data charter, ensuring data stays in Europe."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in Europe."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming data must stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on the need for offline capabilities in warehouses and the regional data storage requirement, with some assumptions that need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "warehouse stock management",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "strength": "wish",
+        "reason_type": "offline_app"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

@@ -1,0 +1,163 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v2",
+  "config": {
+    "prompt_version": "step3_deployment.v2",
+    "retry": true,
+    "repair": true,
+    "review": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3318,
+    "output_tokens": 865
+  },
+  "latency_s": 6.6,
+  "calls": 1,
+  "valid": true,
+  "errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "A hybrid deployment model will be used, where the patient portal and related services will be hosted in the AWS cloud, while the PACS systems and clinic operations will remain on-premises. This ensures compliance with HDS certification and data residency requirements, while allowing for the benefits of cloud hosting for the portal.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6"
+          ],
+          "reason": "The hosting of health data must be done by a provider certified HDS and must be located in France."
+        },
+        {
+          "requirement_ids": [
+            "R11"
+          ],
+          "reason": "The clinics must keep working even if the internet is down."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS systems",
+        "Clinic operations"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Retention period of 20 years",
+          "question_ids": [
+            "Q1"
+          ]
+        },
+        {
+          "text": "No budget constraint",
+          "question_ids": [
+            "Q2"
+          ]
+        },
+        {
+          "text": "Moderate traffic with peaks on Monday mornings",
+          "question_ids": [
+            "Q3"
+          ]
+        },
+        {
+          "text": "Images are pulled on demand",
+          "question_ids": [
+            "Q4"
+          ]
+        },
+        {
+          "text": "RPO of 1 hour and RTO of 4 hours",
+          "question_ids": [
+            "Q5"
+          ]
+        },
+        {
+          "text": "PACS exposes data via API",
+          "question_ids": [
+            "Q6"
+          ]
+        },
+        {
+          "text": "Standard server sizing",
+          "question_ids": [
+            "Q7"
+          ]
+        },
+        {
+          "text": "Standard network links",
+          "question_ids": [
+            "Q8"
+          ]
+        },
+        {
+          "text": "Standard login method",
+          "question_ids": [
+            "Q9"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for HDS certification and data residency, but some assumptions about traffic, budget, and technical details need confirmation."
+      },
+      "blocking_question_ids": [],
+      "status": "proposed"
+    }
+  },
+  "question_review": [
+    {
+      "question_id": "Q1",
+      "other_answer": "Retention period of 10 years",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q2",
+      "other_answer": "Budget constraint of $50,000 per clinic per year",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q3",
+      "other_answer": "High traffic with concurrent users exceeding 1,000",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q4",
+      "other_answer": "Images are pulled in bulk nightly",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q5",
+      "other_answer": "RPO of 0 hours and RTO of 1 hour",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q6",
+      "other_answer": "PACS cannot run in the cloud",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q7",
+      "other_answer": "Custom server sizing required",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q8",
+      "other_answer": "Custom network links required",
+      "model_then": "hybrid"
+    },
+    {
+      "question_id": "Q9",
+      "other_answer": "Custom login method required",
+      "model_then": "hybrid"
+    }
+  ],
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

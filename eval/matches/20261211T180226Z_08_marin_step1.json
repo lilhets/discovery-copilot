@@ -1,0 +1,180 @@
+{
+  "R1": {
+    "gold_ids": [
+      "R3"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The system must handle a significant increase in traffic, particularly around Valentine's Day and Mother's Day, which see traffic around twenty times higher than normal.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date."
+  },
+  "R2": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.76,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "Customers must be able to choose a bouquet, pick a delivery date and a two-hour delivery slot, pay, and track the delivery.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R3": {
+    "gold_ids": [
+      "R5"
+    ],
+    "similarity": 0.52,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "The system must integrate with a local courier company's API for delivery status updates.",
+    "gold": "Keep the courier company integration: orders sent through its API, delivery status received back."
+  },
+  "R4": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.54,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "Payments must be processed through the payment provider's hosted page, ensuring card numbers are not seen by the company.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop."
+  },
+  "R5": {
+    "gold_ids": [
+      "R7"
+    ],
+    "similarity": 0.27,
+    "shared_lines": [
+      "L14"
+    ],
+    "predicted": "The system must store approximately 25,000 customer accounts, including names, addresses, phone numbers, and personal messages.",
+    "gold": "About 25,000 customer accounts with personal data, including personal card messages."
+  },
+  "R6": {
+    "gold_ids": [
+      "R8"
+    ],
+    "similarity": 0.6,
+    "shared_lines": [
+      "L16"
+    ],
+    "predicted": "Customer data must be stored in France or at least in Europe.",
+    "gold": "Data stored in France, or at least in Europe."
+  },
+  "R7": {
+    "gold_ids": [
+      "R9"
+    ],
+    "similarity": 0.32,
+    "shared_lines": [
+      "L20",
+      "L22"
+    ],
+    "predicted": "Pages must load faster than the current four or five seconds at peak times, especially on mobile devices.",
+    "gold": "Pages load faster than today on mobile (product pages take 4 to 5 seconds at peak); no precise target."
+  },
+  "R8": {
+    "gold_ids": [
+      "R10"
+    ],
+    "similarity": 0.4,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The system must ensure high availability, especially during the three days before Valentine's Day or Mother's Day.",
+    "gold": "No downtime during the three days before Valentine's Day or Mother's Day; an hour on a normal day is survivable."
+  },
+  "R9": {
+    "gold_ids": [
+      "R1"
+    ],
+    "similarity": 0.38,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "The system must retain the existing WordPress and WooCommerce setup, including all products and plugins.",
+    "gold": "Keep WordPress and WooCommerce (back office, products, plugins) and move them off shared hosting, without rebuilding the shop."
+  },
+  "R10": {
+    "gold_ids": [
+      "R12"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L30"
+    ],
+    "predicted": "The budget for the solution is approximately 400 euros per month, with potential increases during peak times.",
+    "gold": "About 400 EUR a month, more during peaks if really needed (30 EUR a month today)."
+  },
+  "R11": {
+    "gold_ids": [
+      "R13"
+    ],
+    "similarity": 0.69,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "The solution must be ready by mid-January, with at least two weeks of testing before the next Valentine's Day.",
+    "gold": "Ready by mid-January at the latest, with at least two weeks of testing before Valentine's Day."
+  },
+  "R12": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.57,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must handle the current e-commerce functionality including product selection, delivery date and slot booking, payment, and delivery tracking.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R13": {
+    "gold_ids": [
+      "R6"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L12"
+    ],
+    "predicted": "The system must integrate with a payment provider's hosted page for processing payments.",
+    "gold": "Payments through the provider's hosted page; card numbers never reach the shop."
+  },
+  "R14": {
+    "gold_ids": [
+      "R4"
+    ],
+    "similarity": 0.66,
+    "shared_lines": [
+      "L8"
+    ],
+    "predicted": "The system must allow for limited delivery slots per time slot.",
+    "gold": "Customers choose a bouquet, a delivery date and a two-hour slot, pay and track delivery; each slot has a limited number of deliveries."
+  },
+  "R15": {
+    "gold_ids": [
+      "R3",
+      "R2"
+    ],
+    "similarity": 0.58,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "The system must handle normal traffic of about 1,500 visitors per day and peak traffic of about 30,000 visitors concentrated over three or four days before Valentine's Day and Mother's Day.",
+    "gold": "About twenty times normal traffic for Valentine's Day and Mother's Day, over three or four days before each date."
+  },
+  "R16": {
+    "gold_ids": [
+      "R11"
+    ],
+    "similarity": 0.45,
+    "shared_lines": [
+      "L26"
+    ],
+    "predicted": "The system must be maintained by a non-technical manager and a freelancer with knowledge in WordPress, PHP, and some server work.",
+    "gold": "Run by a non-technical manager and a freelancer who knows WordPress, PHP and some server work; nobody knows the cloud."
+  }
+}

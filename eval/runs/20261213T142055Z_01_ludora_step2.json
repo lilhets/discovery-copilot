@@ -1,0 +1,187 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v4",
+  "config": {
+    "prompt_version": "step2_questions.v4",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4109,
+    "output_tokens": 1251
+  },
+  "latency_s": 9.06,
+  "calls": 1,
+  "repairs": [],
+  "review": null,
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Can you confirm the version of the PHP application and whether it can run in the cloud?",
+        "missing_info": "PHP application version and cloud compatibility",
+        "why_it_matters": "To ensure a smooth migration and to identify any potential issues with running the application in the cloud.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The PHP application is compatible with cloud environments.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L4",
+          "L41",
+          "L43"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The version and cloud compatibility of the PHP application were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Can you provide more details on the ERP system, such as its name, version, and how it exposes its data (API, files, database access, widget)?",
+        "missing_info": "ERP system details and data exposure method",
+        "why_it_matters": "To understand the integration requirements and potential challenges with the ERP system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The ERP system has an API for data exposure.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The ERP system details and data exposure method were not fully discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Can you specify the acceptable data loss (RPO) and recovery time (RTO) for the customer data stored in the MySQL database?",
+        "missing_info": "RPO and RTO for customer data",
+        "why_it_matters": "To design an appropriate backup and disaster recovery strategy for the customer data.",
+        "answer_format": {
+          "type": "range",
+          "unit": "hours"
+        },
+        "assumption": "RPO of 1 hour and RTO of 4 hours",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R4"
+        ],
+        "evidence_lines": [
+          "L31",
+          "L32"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The RPO and RTO for customer data were not specified in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide a more specific target for the website's availability during peak traffic times, such as a percentage or a specific downtime limit?",
+        "missing_info": "Specific availability target during peak traffic times",
+        "why_it_matters": "To design a system that meets the customer's expectations for availability during critical periods.",
+        "answer_format": {
+          "type": "range",
+          "unit": "percentage"
+        },
+        "assumption": "99.9% availability during peak traffic times",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R1",
+          "R11"
+        ],
+        "evidence_lines": [
+          "L12",
+          "L13"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The specific availability target during peak traffic times was not provided in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "Can you confirm the current inventory and sizing of the dedicated servers, including CPU, memory, and storage?",
+        "missing_info": "Inventory and sizing of dedicated servers",
+        "why_it_matters": "To plan the migration and ensure the new system can handle the current workload.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The dedicated servers have standard configurations for their time.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L4"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The inventory and sizing of the dedicated servers were not discussed in the call."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "Can you confirm the network links between the on-premises ERP in Lyon and the new cloud-based system?",
+        "missing_info": "Network links between on-premises ERP and cloud-based system",
+        "why_it_matters": "To ensure a smooth integration and data synchronization between the ERP and the new system.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard internet connectivity between the on-premises ERP and the cloud-based system.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R6",
+          "R12",
+          "R13"
+        ],
+        "evidence_lines": [
+          "L25",
+          "L28"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The network links between the on-premises ERP and the cloud-based system were not discussed in the call."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/01_ludora.txt",
+  "step1_run": "eval/runs/20261211T175401Z_01_ludora_step1.json"
+}

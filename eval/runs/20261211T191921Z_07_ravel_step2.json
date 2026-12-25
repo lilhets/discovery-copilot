@@ -1,0 +1,125 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v1",
+  "config": {
+    "prompt_version": "step2_questions.v1",
+    "hints": false,
+    "retry": true,
+    "samples": 1,
+    "temperature": 0.0,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3730,
+    "output_tokens": 709
+  },
+  "latency_s": 7.49,
+  "calls": 1,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Could you provide a complete list of all SAP interfaces, including those not explicitly mentioned?",
+        "missing_info": "complete list of SAP interfaces",
+        "why_it_matters": "The design must accommodate all integrations to ensure seamless operation post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "There are approximately forty interfaces based on initial information.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R7"
+        ],
+        "evidence_lines": [
+          "L19"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current list is incomplete and necessary for accurate design."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What are the current response times from the plants to SAP over the MPLS network?",
+        "missing_info": "current response times",
+        "why_it_matters": "To ensure the migration maintains or improves current performance levels.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "Response times are within acceptable limits based on user complaints.",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R6"
+        ],
+        "evidence_lines": [
+          "L16"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary to validate performance requirements post-migration."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What is the validated budget for the migration project?",
+        "missing_info": "migration budget",
+        "why_it_matters": "To ensure the project stays within financial constraints and to plan resource allocation.",
+        "answer_format": {
+          "type": "number",
+          "unit": "euros"
+        },
+        "assumption": "The budget is sufficient to cover the migration costs within the given constraints.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L35"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "Budget details are necessary for financial planning but can be assumed until confirmed."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Could you describe the current network design and how it will be adapted for the cloud migration?",
+        "missing_info": "network design to the cloud",
+        "why_it_matters": "To ensure the network design supports the required performance, security, and compliance post-migration.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "The current MPLS network will be adapted to connect to the cloud with minimal changes.",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "high",
+          "reason": "Necessary to validate network requirements and design post-migration."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/07_ravel.txt",
+  "step1_run": "eval/runs/20261211T175612Z_07_ravel_step1.json"
+}

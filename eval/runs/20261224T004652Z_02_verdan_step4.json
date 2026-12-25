@@ -1,0 +1,144 @@
+{
+  "step": "step4_architecture",
+  "prompt_version": "step4_architecture.v2",
+  "config": {
+    "plan_version": "step4_plan.v2",
+    "prompt_version": "step4_architecture.v2",
+    "passages": 5,
+    "retry": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 3904,
+    "output_tokens": 1412
+  },
+  "latency_s": 7.24,
+  "calls": 2,
+  "valid": false,
+  "errors": [
+    "plan: component 12: an aws component needs a service from the catalogue"
+  ],
+  "plan_retry_errors": [
+    "component 12: an aws component needs a service from the catalogue"
+  ],
+  "retry_errors": [],
+  "plan": {
+    "components": [
+      {
+        "name": "Data Collection from CNC Machines",
+        "service": "AWS IoT SiteWise",
+        "location": "aws",
+        "requirement_ids": [
+          "R1"
+        ],
+        "query": "AWS IoT SiteWise data collection from CNC machines"
+      },
+      {
+        "name": "Data Analysis for Predictive Maintenance",
+        "service": "Amazon SageMaker AI",
+        "location": "aws",
+        "requirement_ids": [
+          "R2"
+        ],
+        "query": "Amazon SageMaker AI for predictive maintenance"
+      },
+      {
+        "name": "Alerting Maintenance Teams",
+        "service": "Amazon SNS",
+        "location": "aws",
+        "requirement_ids": [
+          "R3"
+        ],
+        "query": "Amazon SNS for alerting maintenance teams"
+      },
+      {
+        "name": "Dashboards for Monitoring",
+        "service": "Amazon QuickSight",
+        "location": "aws",
+        "requirement_ids": [
+          "R4"
+        ],
+        "query": "Amazon QuickSight for dashboards"
+      },
+      {
+        "name": "Automatic Spindle Stop",
+        "service": "AWS IoT Greengrass",
+        "location": "on_premises",
+        "requirement_ids": [
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "query": "AWS IoT Greengrass for automatic spindle stop"
+      },
+      {
+        "name": "Data Retention",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R8"
+        ],
+        "query": "Amazon S3 for data retention"
+      },
+      {
+        "name": "Compliance for Technical Drawings and Machining Programs",
+        "service": null,
+        "location": "on_premises",
+        "requirement_ids": [
+          "R9"
+        ],
+        "query": "Compliance for technical drawings and machining programs"
+      },
+      {
+        "name": "Data Residency in France",
+        "service": "Amazon S3",
+        "location": "aws",
+        "requirement_ids": [
+          "R10"
+        ],
+        "query": "Amazon S3 data residency in France"
+      },
+      {
+        "name": "Integration with SAP ERP",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R11"
+        ],
+        "query": "AWS AppSync for integration with SAP ERP"
+      },
+      {
+        "name": "Integration with MES",
+        "service": "AWS AppSync",
+        "location": "aws",
+        "requirement_ids": [
+          "R12"
+        ],
+        "query": "AWS AppSync for integration with MES"
+      },
+      {
+        "name": "User Authentication with Active Directory",
+        "service": "AWS Directory Service",
+        "location": "on_premises",
+        "requirement_ids": [
+          "R17"
+        ],
+        "query": "AWS Directory Service for Active Directory integration"
+      },
+      {
+        "name": "Managed Service Preference",
+        "service": null,
+        "location": "aws",
+        "requirement_ids": [
+          "R19"
+        ],
+        "query": "Managed service preference"
+      }
+    ]
+  },
+  "passage_ids": [],
+  "output": null,
+  "transcript": "transcripts/scenarios/02_verdan.txt",
+  "step3_run": "eval/runs/20261224T003819Z_02_verdan_step3.json"
+}

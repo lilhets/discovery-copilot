@@ -1,0 +1,67 @@
+Scenario 13: Studio Harbec, independent video game studio
+Type: stress test (automatic speech-to-text, non-native speakers, rambling, technical customer)
+Call: first discovery call, 70 minutes, video, transcribed automatically without correction
+Participants:
+  - Presales: presales engineer
+  - Yanis (CTO and co-founder, Studio Harbec)
+  - Chloé (Producer, Studio Harbec)
+All companies and people in this transcript are fictional.
+
+---
+
+[Presales] Okay I think we're recording, can you hear me well? Good. So thanks for the time, the idea is really to understand your project, no slides, and at the end I do a small summary.
+[Yanis] Yes yes we hear you. Sorry, Chloé is coming, she is in another meeting, she will join in five minutes maybe.
+[Presales] No problem. Maybe you can start, what is Studio Harbec doing?
+[Yanis] So, um, we are a game studio in Bordeaux, we are like 45 people now. We did two games on Steam before, single player games, small ones. And now we are doing our first, uh, multiplayer game. It's a co-op survival game, four players together, and it's the big project of the studio, like, everything is on this one, the publisher put a lot of money.
+[Presales] Okay. And why are we talking today, what's the trigger?
+[Yanis] Two things actually. First the build, the build of the game. Today we compile the game on our own machines in the office, we have like six big PCs under the desks for that, and a full build of the game take almost four hours. Four hours. So the artists change something in the morning and they see it in the game the next day. It's, it's killing us honestly.
+[Presales] Four hours for a full build, okay.
+[Yanis] Yeah. And the second thing is the servers for the game itself, the multiplayer. We need dedicated servers for the sessions, we don't want peer to peer because of cheating. And we have zero experience with that, we never run servers in production, never.
+[Presales] So two topics: the build pipeline, and the game servers for the multiplayer. Let's take them one at the time. On the build side, what do you use today?
+[Yanis] Unreal engine five. The source code and the assets are on Perforce, the Perforce server is also in the office, in the, how you say, the small room with the network things. And then we have Jenkin's that launch the builds on the six PCs. The assets are big, the depot is, uh, I think around eight tera bite now. Maybe more. It grows a lot when the artists push the new levels.
+[Presales] And what would good look like for the build?
+[Yanis] If a full build take less than one hour I'm happy. Less than one hour. And we want to build many in parallel, because we have the PC version, and later the consoles, so many targets.
+[Presales] Many targets, okay. Which platforms exactly?
+[Yanis] PC first, Steam. Then PlayStation and Xbox, but that's, the console part is after the launch, maybe one year after. So for now it's PC.
+[Chloé] Hello, sorry sorry, I'm here. The other meeting was, yeah. Did I miss a lot?
+[Presales] Hi Chloé, no worries. Yanis explained the build problem and the game servers. Maybe you can tell me about the launch, the timeline?
+[Chloé] Yes so the early access on Steam is planned for, uh, end of March. Before that we have a closed beta in January with maybe five thousand players, the publisher invite them. And the full launch is later in the year, we don't have the date fixed.
+[Presales] And how many players do you expect at early access?
+[Chloé] That's the big question. The publisher marketing says if it goes well, fifty thousand players at the same time on the first weekend. If it goes not well, maybe five thousand. Honestly nobody knows, it's a game, it can explode or not.
+[Yanis] And it's the problem with the servers, if we have too much servers we pay for nothing, if we have not enough the players can't play and they write bad reviews on Steam, and the reviews in the first week, they kill a game.
+[Presales] Understood. Where are your players?
+[Chloé] Mostly Europe and North America. A bit of Brazil maybe. The publisher wants Europe and North America at launch.
+[Presales] And for the gameplay, what latency do players need?
+[Yanis] For a co-op game like ours, under sixty, seventy milliseconds of ping it's good. Above one hundred, it start to feel bad. So we need servers close to the players, not only in Europe.
+[Presales] One game session is four players on one server process?
+[Yanis] Yes, four players, one session. And one session is long, like one hour, two hours. The world is saved at the end and every ten minutes. If the server crash, the players lose what they did since the last save. Ten minutes it's acceptable, more it's, people get angry.
+[Presales] Where is that save stored?
+[Yanis] We don't know yet! (laughs) For now it's a file on the disk of the server. We need a backend for that, also for the accounts, the inventory of the players, the matchmaking. We were thinking to use a, like a ready service for the backend, we don't want to code everything. But we didn't choose.
+[Presales] So player accounts, inventory, world saves and matchmaking are still open.
+[Yanis] Yes. The login is with Steam, that's sure, the players log with their Steam account, we don't want our own passwords.
+[Presales] Okay. Chloé, do you know if the publisher has requirements, for example on data or on the contract?
+[Chloé] They have a, a document with technical requirements, I didn't read everything. There is something about the data of the players, GDPR for the European players, and I think there is something about the uptime during the launch week. I can send it to you.
+[Presales] That would help a lot. Do you know what uptime they ask for?
+[Chloé] No, I don't remember. Ninety nine something.
+[Presales] Okay, I'll wait for the document. On the team side, who would operate all this?
+[Yanis] Me. And one engine programmer who knows a bit of Linux, Mathieu. That's it. We are game developers, not, not system admins. So it must be simple. Or managed. I watched some videos about game server hosting, there is like fleets and auto scaling, that's what we need I think, but I don't know the details.
+[Presales] Got it. And how do you deploy a new version of the game today?
+[Yanis] For the single player games, we upload to Steam, that's it. For the multiplayer, we need to deploy the server version too, and the client and server must have the same version, else they can't connect. Every patch. We think we will patch every week the first month.
+[Presales] Weekly patches, client and server must match. Okay. Anything you want to keep, or something you don't want?
+[Yanis] We keep Perforce, the team knows it, the artists know it, we don't want to change that. Jenkins, I don't care, if there is better, fine.
+[Chloé] And no Unity, we are on Unreal! (laughs) Sorry, private joke.
+[Presales] (laughs) Noted. And the Perforce server, would you move it, or keep it in the office?
+[Yanis] Hmm. Good question. If the builds are in the cloud and Perforce in the office, the build machines will download eight terabyte through our internet, that's not possible. Our internet is, I think, one gigabit fiber. Maybe we move Perforce. But the artists in the office need it fast too. I don't know. What do you think?
+[Presales] We'll look at the options. Do the artists all work from the office?
+[Chloé] Mostly, but we have like ten people remote, in Montreal and in Lisbon. Freelancers. They complain that Perforce is slow from there.
+[Presales] Good to know. Let's talk budget. Is there an envelope?
+[Chloé] For the build part, the publisher gave a budget for tools, I think around eight thousand euros a month, but it's for everything, tools, licences, not only infrastructure. For the game servers, it depends on the players, the publisher say they pay a part, but the details are in the contract. I need to check with our CEO.
+[Presales] Okay, so the budget needs confirmation. Anything else on security?
+[Yanis] Cheating. That's the main thing. The servers must be authoritative, the client cannot decide. And DDoS, games are attacked a lot, especially at the launch. A friend's studio had a DDoS the first day, two days offline.
+[Presales] Understood, protection against DDoS at launch. Anything else, maybe for later?
+[Chloé] Later we want a, like a website with the stats of the players, leaderboards. And maybe crossplay with the consoles. But not for early access.
+[Yanis] And the AI, everybody talk about AI, maybe one day for the voices of the characters. Not now.
+[Presales] Okay, out of scope for now. Let me summarise. Two parts. First, the build pipeline for Unreal Engine five: today four hours on six local PCs with Jenkins and an eight terabyte Perforce depot in the office; target under one hour, with parallel builds for several platforms, PC first. Perforce stays as the tool, where it runs is open. Second, dedicated game servers for a four-player co-op game: closed beta in January with about five thousand players, early access end of March with between five and fifty thousand players at the same time, players in Europe and North America, ping under about sixty to seventy milliseconds, world saves every ten minutes, Steam login, authoritative servers and DDoS protection, weekly patches with client and server versions matching. The team is two people with little operations experience, so managed services. The publisher's requirements and the budget are to be confirmed. Is that right?
+[Yanis] Yes, it's that. Perfect.
+[Chloé] Yes. I send you the publisher document today.
+[Presales] Great. On my side I'll come back with questions and a first architecture for both parts.

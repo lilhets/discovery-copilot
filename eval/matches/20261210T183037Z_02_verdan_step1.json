@@ -1,0 +1,112 @@
+{
+  "R1": {
+    "similarity": 0.23,
+    "shared_lines": [
+      "L6"
+    ],
+    "predicted": "Predict machine failures to reduce unplanned downtime by 30%.",
+    "gold": "Predict machine failures a few days in advance and alert maintenance teams.",
+    "gold_ids": [
+      "R2"
+    ]
+  },
+  "R2": {
+    "similarity": 0.3,
+    "shared_lines": [
+      "L10"
+    ],
+    "predicted": "Provide alerts and dashboards for about 50 internal users.",
+    "gold": "Dashboards per plant and one consolidated group dashboard.",
+    "gold_ids": [
+      "R3"
+    ]
+  },
+  "R3": {
+    "similarity": 0.52,
+    "shared_lines": [
+      "L24"
+    ],
+    "predicted": "The automatic safety stop must react in under 10 milliseconds and work without internet.",
+    "gold": "Automatic spindle stop when vibration exceeds a threshold, running locally in the plant.",
+    "gold_ids": [
+      "R6"
+    ]
+  },
+  "R4": {
+    "similarity": 0.25,
+    "shared_lines": [
+      "L32"
+    ],
+    "predicted": "Technical drawings and machining programs for defense customers must never leave the sites.",
+    "gold": "Technical drawings and machining programs for defense customers never leave the company's sites.",
+    "gold_ids": [
+      "R14"
+    ]
+  },
+  "R5": {
+    "similarity": 0.19,
+    "shared_lines": [
+      "L34"
+    ],
+    "predicted": "Sensor readings must not reveal which part is being machined, and the rest of the data must stay in France.",
+    "gold": "All other data stays in France.",
+    "gold_ids": [
+      "R15"
+    ]
+  },
+  "R6": {
+    "similarity": 0.61,
+    "shared_lines": [
+      "L36"
+    ],
+    "predicted": "Employees must log in to applications through Active Directory, on-premises.",
+    "gold": "Authentication through the existing on-premises Active Directory, no separate accounts.",
+    "gold_ids": [
+      "R16"
+    ]
+  },
+  "R7": {
+    "similarity": 0.36,
+    "shared_lines": [
+      "L38"
+    ],
+    "predicted": "The solution must connect to the SAP ERP and MES systems, both on-premises.",
+    "gold": "Automatically create maintenance work orders in the on-premises SAP ERP.",
+    "gold_ids": [
+      "R4"
+    ]
+  },
+  "R8": {
+    "similarity": 0.7,
+    "shared_lines": [
+      "L18"
+    ],
+    "predicted": "The solution must handle sensor readings from around 400 machines, with each machine sending readings every second.",
+    "gold": "Around 400 machines sending readings every second.",
+    "gold_ids": [
+      "R9"
+    ]
+  },
+  "R9": {
+    "similarity": 0.73,
+    "shared_lines": [
+      "L46"
+    ],
+    "predicted": "Start with a pilot on 20 machines in the Bourges plant within six months.",
+    "gold": "Pilot on 20 machines in the Bourges plant within six months, other plants next year.",
+    "gold_ids": [
+      "R18"
+    ]
+  },
+  "R10": {
+    "similarity": 0.62,
+    "shared_lines": [
+      "L28"
+    ],
+    "predicted": "Keep sensor data for at least two years to train the models properly.",
+    "gold": "Keep at least two years of sensor history for model training.",
+    "gold_ids": [
+      "R13"
+    ]
+  }
+}

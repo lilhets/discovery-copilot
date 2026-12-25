@@ -1,0 +1,97 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 4541,
+    "output_tokens": 457
+  },
+  "latency_s": 3.83,
+  "calls": 2,
+  "checks": [
+    {
+      "system": "PACS",
+      "question": "Does the customer say that this machine, server or site system must keep working when the internet connection is down?",
+      "proven": true,
+      "reason": "the customer clearly states that the clinics must keep working even if the internet is down",
+      "latency_s": 0.6
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "hybrid",
+      "summary": "Given the requirement for the clinics to continue operating without internet access, a hybrid deployment model is necessary. The PACS, which stores critical imaging data, must remain on-site to ensure offline functionality. The rest of the portal can be hosted in a public cloud, provided it meets the HDS certification and is located in France.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R6",
+            "R11"
+          ],
+          "reason": "The hosting of health data must be done by a provider certified HDS and must be located in France. The clinics must keep working even if the internet is down."
+        }
+      ],
+      "on_premises_parts": [
+        "PACS"
+      ],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "Data must stay in France and be hosted by an HDS certified provider."
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "The PACS exposes data via API and can run in the cloud.",
+          "question_ids": [
+            "Q6"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "Clear requirements for on-site PACS and certified hosting in France."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "PACS",
+        "line": "L22",
+        "words": "the clinics themselves must keep working even if the internet is down",
+        "strength": "must",
+        "reason_type": "works_offline"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L12",
+        "rule": "hosting of health data must be done by a provider certified HDS and must be located in France",
+        "rule_type": "certification",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/06_avea.txt",
+  "step2_run": "eval/runs/20261213T143233Z_06_avea_step2.json"
+}

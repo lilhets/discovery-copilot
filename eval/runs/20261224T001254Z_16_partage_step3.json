@@ -1,0 +1,94 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v6",
+  "config": {
+    "prompt_version": "step3_deployment.v6",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 9845,
+    "output_tokens": 817
+  },
+  "latency_s": 22.71,
+  "calls": 2,
+  "checks": [],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "on_site_systems 1: L18 is a presales line, cite the customer",
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment model is recommended to meet the requirements for stock visibility across distribution centres, family registration, time slot booking, and volunteer management. The system will be hosted in an AWS region within Europe to comply with data storage regulations.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R4",
+            "R6",
+            "R7",
+            "R9"
+          ],
+          "reason": "The system must provide stock visibility, allow volunteers to manage stock and register families, enable families to book time slots, manage a volunteer schedule, and comply with GDPR and the federation's data charter."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "data must stay in Europe"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "Assuming the federation's data charter requires data to stay in Europe and only coordinators see income information until confirmed.",
+          "question_ids": [
+            "Q3"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The public cloud model meets all requirements, with the region chosen to comply with data storage regulations. Some assumptions about data location and access controls are pending confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "warehouse stock management",
+        "line": "L19",
+        "words": "Ideally it works without network and it syncs after.",
+        "strength": "wish",
+        "reason_type": "offline_app"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L25",
+        "rule": "data must stay in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/16_partage.txt",
+  "step2_run": "eval/runs/20261213T144007Z_16_partage_step2.json"
+}

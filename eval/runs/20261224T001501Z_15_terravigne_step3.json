@@ -1,0 +1,121 @@
+{
+  "step": "step3_deployment",
+  "prompt_version": "step3_deployment.v7",
+  "config": {
+    "prompt_version": "step3_deployment.v7",
+    "verify_prompt": "step3_verify.v1",
+    "retry": true,
+    "repair": true,
+    "status_rule": "evidence",
+    "check_words": true,
+    "rule_version": 3
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 11570,
+    "output_tokens": 1138
+  },
+  "latency_s": 12.82,
+  "calls": 3,
+  "checks": [
+    {
+      "system": "Sensors",
+      "question": "Does the customer say that this machine, server or site system must keep working when the internet connection is down?",
+      "proven": false,
+      "reason": "the customer explains that the sensors have a buffer to store readings temporarily when the network is down, but does not state it as an obligation or a fact that the system must keep working indefinitely without internet connection.",
+      "latency_s": 0.66
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "retry_errors": [
+    "model is hybrid but no on-site system has a reason that forces it to stay: the model should be public_cloud, with a matching summary. Change on_site_systems only if a customer line proves it wrong",
+    "on_site_systems: L14 does not prove works_offline for Sensors. Read the other customer lines: if one proves it, keep the reason, cite that line and copy its words. Otherwise set reason_type to one of connected_only, leaving, offline_app, out_of_project, with empty words and the strength none"
+  ],
+  "repairs": [],
+  "output": {
+    "deployment": {
+      "model": "public_cloud",
+      "summary": "A public cloud deployment model is recommended to scale the platform and handle increased sensor data. European data will be hosted in a European region to comply with data residency requirements.",
+      "drivers": [
+        {
+          "requirement_ids": [
+            "R2",
+            "R5"
+          ],
+          "reason": "The platform must scale to handle increased sensor data (R2) and European data must reside in Europe (R5)."
+        }
+      ],
+      "on_premises_parts": [],
+      "regions": [
+        {
+          "region": "eu-west-3",
+          "reason": "European data residency requirement"
+        }
+      ],
+      "assumptions": [
+        {
+          "text": "European data must stay in Europe, Chile's data location is flexible",
+          "question_ids": [
+            "Q1"
+          ]
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "reason": "The choice is based on clear requirements for scaling and data residency, but the exact delay for frost alerts and the peak traffic during harvest are assumptions that need confirmation."
+      },
+      "location_conflicts": [],
+      "status": "proposed",
+      "blocking_question_ids": []
+    }
+  },
+  "facts": {
+    "on_site_systems": [
+      {
+        "system": "Sensors",
+        "line": "L14",
+        "words": "",
+        "strength": "none",
+        "reason_type": "leaving"
+      },
+      {
+        "system": "Gateway",
+        "line": "L8",
+        "words": "",
+        "strength": "none",
+        "reason_type": "connected_only"
+      },
+      {
+        "system": "Irrigation model",
+        "line": "L30",
+        "words": "",
+        "strength": "none",
+        "reason_type": "out_of_project"
+      }
+    ],
+    "location_rules": [
+      {
+        "line": "L23",
+        "rule": "European customers' data in Europe",
+        "rule_type": "region",
+        "could_change": "none",
+        "question_ids": []
+      },
+      {
+        "line": "L24",
+        "rule": "Chilean data location to be clarified",
+        "rule_type": "unclear",
+        "could_change": "region",
+        "question_ids": [
+          "Q1"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/15_terravigne.txt",
+  "step2_run": "eval/runs/20261213T143947Z_15_terravigne_step2.json"
+}

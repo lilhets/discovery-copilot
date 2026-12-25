@@ -1,0 +1,228 @@
+{
+  "step": "step2_questions",
+  "prompt_version": "step2_questions.v2",
+  "config": {
+    "prompt_version": "step2_questions.v2",
+    "hints": true,
+    "retry": true,
+    "samples": 3,
+    "temperature": 0.5,
+    "repair": true
+  },
+  "provider": "bedrock",
+  "model": "eu.amazon.nova-pro-v1:0",
+  "usage": {
+    "input_tokens": 12522,
+    "output_tokens": 2812
+  },
+  "latency_s": 17.65,
+  "calls": 3,
+  "repairs": [],
+  "samples": [
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "attempts": 1
+    }
+  ],
+  "valid": true,
+  "errors": [],
+  "output": {
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "To clarify the acceptable data loss, could you specify the maximum amount of data loss in minutes that would be acceptable for technician reports?",
+        "missing_info": "exact RPO",
+        "why_it_matters": "This will determine the backup and recovery strategy.",
+        "answer_format": {
+          "type": "number",
+          "unit": "minutes"
+        },
+        "assumption": "RPO of 5 minutes",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [
+          "R9"
+        ],
+        "evidence_lines": [
+          "L24"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current statement is too vague to design a backup strategy."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "What specific requirements does the security questionnaire have for backups and disaster recovery that we need to meet?",
+        "missing_info": "backup and DR requirements",
+        "why_it_matters": "This will guide the design of the backup and disaster recovery plan.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Standard industry practices for backups and DR",
+        "priority": "high",
+        "blocking": true,
+        "requirement_ids": [],
+        "evidence_lines": [
+          "L14",
+          "L46"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current information is insufficient to design a compliant backup and DR plan."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Are there any specific compliance or regulatory requirements beyond data residency in the EU that we need to consider?",
+        "missing_info": "additional compliance requirements",
+        "why_it_matters": "This will affect the choice of services and regions for deployment.",
+        "answer_format": {
+          "type": "text"
+        },
+        "assumption": "Only EU data residency requirement",
+        "priority": "medium",
+        "blocking": true,
+        "requirement_ids": [
+          "R10"
+        ],
+        "evidence_lines": [
+          "L26"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current information is limited to data residency."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Can you provide an estimate of the peak load in terms of number of users and transactions per second that the system will experience with the addition of the new large customer?",
+        "missing_info": "peak load details",
+        "why_it_matters": "This is crucial for sizing the infrastructure to handle the increased load.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users and transactions per second"
+        },
+        "assumption": "Double the current peak load",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current requirement is too vague for accurate sizing."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q5",
+        "question": "To clarify the expected peak load with the new customer, could you provide an estimate of the number of concurrent users during the morning peak after the new customer is onboarded?",
+        "missing_info": "peak load with new customer",
+        "why_it_matters": "This will help in determining the necessary scaling and resource allocation for the system.",
+        "answer_format": {
+          "type": "number",
+          "unit": "users"
+        },
+        "assumption": "Peak load will double the current 6,000 daily users.",
+        "priority": "high",
+        "blocking": false,
+        "requirement_ids": [
+          "R5"
+        ],
+        "evidence_lines": [
+          "L12"
+        ],
+        "confidence": {
+          "level": "high",
+          "reason": "The current peak load is known, but the impact of the new customer is not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q6",
+        "question": "What is the expected latency for user requests, especially during peak times?",
+        "missing_info": "latency requirements",
+        "why_it_matters": "This will influence the choice of infrastructure and deployment model.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "Standard web application latency expectations",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "medium",
+          "reason": "Latency is a common requirement but was not explicitly mentioned."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q7",
+        "question": "Can you detail the expected growth rate of photo data beyond the current 50 gigabytes per month, especially with the new customer?",
+        "missing_info": "expected growth rate of photo data",
+        "why_it_matters": "This will impact storage planning and cost estimations.",
+        "answer_format": {
+          "type": "number",
+          "unit": "gigabytes per month"
+        },
+        "assumption": "Growth rate will remain at 50 gigabytes per month.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [
+          "R16"
+        ],
+        "evidence_lines": [
+          "L10"
+        ],
+        "confidence": {
+          "level": "medium",
+          "reason": "The current growth rate is known, but the impact of the new customer is not specified."
+        },
+        "status": "open"
+      },
+      {
+        "id": "Q8",
+        "question": "Are there any latency requirements for the system, particularly during peak usage times?",
+        "missing_info": "latency requirements",
+        "why_it_matters": "This will influence the choice of technology and infrastructure to ensure optimal performance.",
+        "answer_format": {
+          "type": "number",
+          "unit": "milliseconds"
+        },
+        "assumption": "No specific latency requirements are needed.",
+        "priority": "medium",
+        "blocking": false,
+        "requirement_ids": [],
+        "evidence_lines": [],
+        "confidence": {
+          "level": "low",
+          "reason": "Latency was not discussed in the transcript, but it is a common requirement for such systems."
+        },
+        "status": "open"
+      }
+    ]
+  },
+  "raw_text": null,
+  "transcript": "transcripts/scenarios/05_kaplo.txt",
+  "step1_run": "eval/runs/20261211T175525Z_05_kaplo_step1.json"
+}
